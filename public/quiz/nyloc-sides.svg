@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="Side view of a nyloc nut, with its flat side on the left and its nylon side on the right">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="130" y="52" width="70" height="96" fill="#c9ced6"/><line x1="130" y1="78" x2="200" y2="78"/><line x1="130" y1="122" x2="200" y2="122"/><path d="M200 60 L228 67 L228 133 L200 140 Z" fill="#c9ced6"/><rect x="200" y="78" width="16" height="44" fill="#2d6fbf" stroke-width="2"/><line x1="60" y1="100" x2="118" y2="100" stroke="#5a6372"/><path d="M118 100 L108 94 L108 106 Z" fill="#5a6372" stroke="#5a6372"/><line x1="300" y1="100" x2="242" y2="100" stroke="#5a6372"/><path d="M242 100 L252 94 L252 106 Z" fill="#5a6372" stroke="#5a6372"/><text x="70" y="85" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="start">Flat side</text><text x="298" y="85" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="end">Nylon side</text><text x="180" y="180" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="middle">Nyloc nut, side view</text>
+</g>
+</svg>

@@ -1,13 +1,75 @@
 // Questions for /guidebook-quiz, from REV Robotics' FRC Guidebook V2.0 (2026).
 // `page` is the page number printed on the guidebook's page.
 // `answer` is the index of the correct option.
-// `core: true` questions are about the Gearbox Ratios chart; every quick round gets one.
+// `core` groups ("gears": the Gearbox Ratios chart, "screws": hardware identification):
+// every quick round gets one question from each group.
+// `image` is a picture in public/quiz/, shown above the answers, with its `imageAlt`.
 export const guidebookUrl = "https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf";
 
 export const quizSections = [
 	{
 		name: "Hardware and Tools",
 		questions: [
+			{
+				q: "What kind of screw is this?",
+				image: "/quiz/button-head.svg",
+				imageAlt: "A screw with a low, rounded dome head and a hex socket",
+				options: ["Button head", "Socket head cap", "Hex cap", "Flat head"],
+				answer: 0,
+				explain: "A button head has a low, rounded dome and a hex socket. Its short, low-profile head is what you usually want for brackets on extrusion.",
+				page: "4",
+				core: "screws",
+			},
+			{
+				q: "What kind of screw is this?",
+				image: "/quiz/socket-head-cap.svg",
+				imageAlt: "A screw with a tall cylinder head, knurled sides and a hex socket",
+				options: ["Button head", "Socket head cap", "Hex cap", "Carriage bolt"],
+				answer: 1,
+				explain: "A socket head cap screw has a tall, round head with a hex socket. It sticks up further than a button head.",
+				page: "4",
+				core: "screws",
+			},
+			{
+				q: "What kind of screw is this?",
+				image: "/quiz/hex-cap.svg",
+				imageAlt: "A screw with a six-sided head and no socket",
+				options: ["Button head", "Socket head cap", "Hex cap", "Set screw"],
+				answer: 2,
+				explain: "A hex cap screw has a six-sided head with no socket. You turn it with a wrench or nut driver instead of a hex key.",
+				page: "4",
+				core: "screws",
+			},
+			{
+				q: "In the picture, which screw is the button head?",
+				image: "/quiz/screw-lineup.svg",
+				imageAlt: "Three screws labeled A, B and C. A has a tall round head, B has a six-sided head, C has a low rounded dome head",
+				options: ["A", "B", "C", "None of them"],
+				answer: 2,
+				explain: "C is the button head, with its low dome. A is a socket head cap screw and B is a hex cap screw.",
+				page: "4",
+				core: "screws",
+			},
+			{
+				q: "What kind of nut is this?",
+				image: "/quiz/nyloc-nut.svg",
+				imageAlt: "A hex nut with a blue nylon collar on one side",
+				options: ["Nyloc nut", "Regular hex nut", "Wing nut", "Coupling nut"],
+				answer: 0,
+				explain: "The colored nylon collar gives it away. It grips the threads so the nut won't shake loose.",
+				page: "4",
+				core: "screws",
+			},
+			{
+				q: "What is this fastener?",
+				image: "/quiz/pop-rivet.svg",
+				imageAlt: "A fastener with a flange, a short hollow body and a long thin mandrel through it",
+				options: ["A pop rivet", "A shoulder bolt", "A set screw", "A shaft collar"],
+				answer: 0,
+				explain: "A rivet tool pulls the mandrel until it snaps. That squishes the body so it holds both pieces together, and the mandrel is thrown away.",
+				page: "11",
+				core: "screws",
+			},
 			{
 				q: "What does #10-32 mean on a bolt?",
 				options: [
@@ -38,6 +100,8 @@ export const quizSections = [
 				answer: 1,
 				explain: "Thread the screw through the flat, threaded side first so the nylon collar engages the threads properly.",
 				page: "11",
+				image: "/quiz/nyloc-sides.svg",
+				imageAlt: "Side view of a nyloc nut, with its flat side on the left and its nylon side on the right",
 			},
 			{
 				q: "When attaching a bracket to aluminum extrusion, which screw is generally needed?",
@@ -220,7 +284,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Intakes and flywheels need speed more than torque, so they sit at the low end of the chart, from 1:1 to about 5:1.",
 				page: "19",
-				core: true,
+				core: "gears",
 			},
 			{
 				q: "On the Gearbox Ratios chart, which mechanisms need the highest ratios, from about 10:1 up to 100:1 and beyond?",
@@ -228,7 +292,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Elevators and arms lift weight against gravity, so they need the most torque and the highest ratios.",
 				page: "19",
-				core: true,
+				core: "gears",
 			},
 			{
 				q: "What range does the Gearbox Ratios chart suggest for a drivetrain?",
@@ -236,7 +300,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Drivetrains sit in the middle of the chart, about 4:1 to 13:1, trading some speed for the torque to push.",
 				page: "19",
-				core: true,
+				core: "gears",
 			},
 			{
 				q: "Moving right on the Gearbox Ratios chart, from 5:1 to 20:1, gives a mechanism:",
@@ -244,7 +308,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The ranges are for a NEO 2.0, so check your motor's load ratings too.",
 				page: "19",
-				core: true,
+				core: "gears",
 			},
 		],
 	},

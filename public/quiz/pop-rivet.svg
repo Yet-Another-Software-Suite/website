@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="A fastener with a flange, a short hollow body and a long thin mandrel through it">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="96" y="60" width="16" height="80" rx="3" fill="#c9ced6"/><rect x="112" y="84" width="92" height="32" fill="#e9ecf0"/><rect x="40" y="94" width="56" height="12" fill="#8f98a3"/><rect x="112" y="94" width="104" height="12" fill="#8f98a3" opacity="0.55"/><circle cx="214" cy="100" r="9" fill="#8f98a3"/><text x="68" y="80" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="middle">Mandrel</text><text x="158" y="140" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="middle">Body</text><text x="104" y="162" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="middle">Flange</text>
+</g>
+</svg>

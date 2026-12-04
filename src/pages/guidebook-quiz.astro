@@ -54,11 +54,14 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 			<ol id="quiz" class="space-y-6" data-quick={quickCount}>
 				{questions.map((question, index) => (
-					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core ? "true" : undefined}>
+					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core}>
 						<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">
 							<span class="number"></span>{question.section}
 						</p>
 						<h2 class="font-bold text-ink text-lg mb-4">{question.q}</h2>
+						{question.image && (
+							<img src={question.image} alt={question.imageAlt} width="360" height="200" loading="lazy" class="quiz-image" />
+						)}
 						<div class="options grid gap-2">
 							{question.options.map((option, optionIndex) => (
 								<button type="button" class="option" data-correct={optionIndex === question.answer ? "true" : "false"}>
@@ -190,10 +193,10 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	function start() {
 		cards.forEach(resetCard);
 		if (mode === "quick") {
-			// Every quick round includes a Gearbox Ratios chart question.
-			const core = shuffle(cards.filter((card) => card.dataset.core))[0];
-			const rest = shuffle(cards.filter((card) => card !== core)).slice(0, quickCount - 1);
-			active = shuffle([core, ...rest]);
+			// Every quick round includes a Gearbox Ratios chart question and a hardware identification question.
+			const picks = ["gears", "screws"].map((group) => shuffle(cards.filter((card) => card.dataset.core === group))[0]);
+			const rest = shuffle(cards.filter((card) => !picks.includes(card))).slice(0, quickCount - picks.length);
+			active = shuffle([...picks, ...rest]);
 		} else {
 			active = shuffle(cards);
 		}
@@ -449,6 +452,15 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	.option.is-wrong {
 		border-color: #ef4444;
 		background: rgba(239, 68, 68, 0.08);
+	}
+	.quiz-image {
+		display: block;
+		width: 100%;
+		max-width: 360px;
+		height: auto;
+		margin: 0 0 1rem;
+		border: 1px solid var(--color-graphite-border);
+		border-radius: 12px;
 	}
 	.question[hidden] {
 		display: none;

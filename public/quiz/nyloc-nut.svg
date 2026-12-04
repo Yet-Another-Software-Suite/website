@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="A hex nut with a blue nylon collar on one side">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="80" y="56" width="60" height="88" fill="#c9ced6"/><line x1="80" y1="80" x2="140" y2="80"/><line x1="80" y1="120" x2="140" y2="120"/><path d="M140 64 L164 70 L164 130 L140 136 Z" fill="#c9ced6"/><rect x="140" y="80" width="14" height="40" fill="#2d6fbf" stroke-width="2"/><polygon points="329.0,100.0 307.0,138.1 263.0,138.1 241.0,100.0 263.0,61.9 307.0,61.9" fill="#c9ced6"/><circle cx="285" cy="100" r="26" fill="#2d6fbf"/><circle cx="285" cy="100" r="15" fill="#ffffff"/><text x="122" y="180" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="middle">Side</text><text x="285" y="180" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5a6372" stroke="none" text-anchor="middle">End</text>
+</g>
+</svg>
