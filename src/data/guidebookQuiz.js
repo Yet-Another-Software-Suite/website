@@ -117,9 +117,9 @@ export const quizSections = [
 				q: "What does #10-32 mean on a bolt?",
 				options: [
 					"A #10 (about 3/16in) diameter with 32 threads per inch",
-					"A 10mm diameter that is 32mm long",
-					"A 1/4in diameter with 32 threads per inch",
-					"A #10 head on a bolt that is 32mm long",
+					"A 10mm (about 3/8in) diameter that is 32mm long",
+					"A 1/4in diameter with 32 threads per inch of length",
+					"A #10 hex head size on a bolt that is 32mm long",
 				],
 				answer: 0,
 				explain: "Hardware is sized by diameter and threads per inch. #10-32 is about 3/16in across with 32 threads per inch. A 1/4-20 bolt is 1/4in across with 20 threads per inch.",
@@ -150,7 +150,7 @@ export const quizSections = [
 			},
 			{
 				q: "When attaching a bracket to aluminum extrusion, which screw is generally needed?",
-				options: ["A long hex cap screw", "A long socket head cap screw", "A short screw with a low-profile button head", "A wood screw"],
+				options: ["A long hex cap screw, so it reaches the far wall", "A long socket head cap screw with a tall head", "A short screw with a low-profile button head", "A wood screw that cuts its own threads in the slot"],
 				answer: 2,
 				explain: "Shorter screws with a low-profile head, like a button head, are generally used for brackets on extrusion. Longer screws are for control system parts and thicker materials.",
 				page: "4",
@@ -178,10 +178,10 @@ export const quizSections = [
 			{
 				q: "Why does REV's ION Build System have 3-4-5 brackets?",
 				options: [
-					"They are lighter than 45 degree brackets",
+					"They are lighter than 45 degree brackets of the same thickness",
 					"So the holes on all three sides of a right triangle stay on pitch",
-					"They are required by FRC rules",
-					"They only fit on T-slot extrusion",
+					"FRC rules require a triangle brace at every frame corner",
+					"They only fit on T-slot extrusion, not on tube or channel",
 				],
 				answer: 1,
 				explain: "A 45-45-90 triangle has a hypotenuse with an irrational length, so its holes miss the pattern. Sides in a 3-4-5 ratio keep every hole on pitch.",
@@ -206,9 +206,9 @@ export const quizSections = [
 				q: "Why are plywood and cardboard great for prototyping?",
 				options: [
 					"They're easy to get, so you can test a design cheaply before building it in final material",
-					"They're stronger than aluminum",
-					"They're required on competition robots",
-					"They conduct electricity",
+					"They're stronger than aluminum for their weight, so prototypes survive testing",
+					"They're required on competition robots, so a prototype can go straight onto the robot",
+					"They conduct electricity, so you can test wiring and sensors on them before the real build",
 				],
 				answer: 0,
 				explain: "Teams check that a mechanism fits with a cheap prototype first, then build it in the final material. That saves money on every iteration.",
@@ -222,7 +222,7 @@ export const quizSections = [
 		questions: [
 			{
 				q: "Torque and speed are inverse. What does that mean?",
-				options: ["When one goes up, the other goes down", "They always change together", "They are unrelated", "Only speed can be changed"],
+				options: ["When one goes up, the other goes down", "They always change together, in the same direction", "They are unrelated, so gearing only changes one", "Only speed can be changed by gearing, not torque"],
 				answer: 0,
 				explain: "Transforming motion trades speed for torque or torque for speed. Gain one and you give up the other.",
 				page: "12",
@@ -239,10 +239,10 @@ export const quizSections = [
 			{
 				q: "Why is a D-shaft generally not recommended?",
 				options: [
-					"It's too heavy",
+					"It's too heavy for most mechanisms compared to a hex shaft",
 					"Its set screws can fail under high torque and need re-tightening",
-					"It only works with belts",
-					"It isn't allowed in FRC",
+					"It only works with belts and pulleys, not gears or sprockets",
+					"It isn't allowed in FRC, because its flat side is a pinch point",
 				],
 				answer: 1,
 				explain: "A D-shaft relies on set screws pressing on its flat side. They can fail under high torque and need re-tightening.",
@@ -267,10 +267,10 @@ export const quizSections = [
 			{
 				q: "How should a properly tensioned chain be?",
 				options: [
-					"As tight as possible",
+					"As tight as possible, so it can never skip a tooth",
 					"Not tight, but not so loose it skips teeth or falls off",
-					"Loose enough to sag to the floor",
-					"It doesn't matter",
+					"Loose enough to sag, so it doesn't load the bearings",
+					"It doesn't matter, as long as the sprockets line up",
 				],
 				answer: 1,
 				explain: "A tight chain wastes energy and wears parts out. A loose chain can slip off or skip teeth.",
@@ -287,14 +287,14 @@ export const quizSections = [
 			},
 			{
 				q: "What pitch do REV's RT25 belts have?",
-				options: ["5mm, like HTD belts", "1/4in, the same as #25 chain", "1/2in", "3/8in"],
+				options: ["5mm, the same as HTD belts", "1/4in, the same as #25 chain", "1/2in, the same as #50 chain", "3/8in, the same as #35 chain"],
 				answer: 1,
 				explain: "RT25 belts share #25 chain's 1/4in pitch, so the two can be swapped 1:1 on REV's MAX Pattern.",
 				page: "17",
 			},
 			{
 				q: "Besides changing speed and torque, gears are also used to:",
-				options: ["Change the direction of rotation", "Store energy", "Measure angle", "Stop a shaft"],
+				options: ["Change the direction of rotation", "Store energy for later, like a spring", "Measure the angle of a mechanism", "Keep a shaft from sliding along its length"],
 				answer: 0,
 				explain: "Gears are compact and can reverse the direction of rotation.",
 				page: "17",
@@ -323,10 +323,10 @@ export const quizSections = [
 			{
 				q: "In REV's MAXPlanetary (or any stackable planetary gearbox), where does the highest ratio cartridge go?",
 				options: [
-					"Next to the output shaft",
+					"Next to the output shaft, with the rest in ascending order",
 					"Next to the motor, with the rest in descending order",
-					"Anywhere in the stack",
-					"In the middle of the stack",
+					"Anywhere in the stack, since the overall ratio is the same",
+					"In the middle of the stack, to balance the load on both ends",
 				],
 				answer: 1,
 				explain: "Put the highest ratio cartridge next to the motor, then mount the others in descending order.",
@@ -397,7 +397,7 @@ export const quizSections = [
 			},
 			{
 				q: "What happens when a shaft goes through too many bearings?",
-				options: ["It becomes overconstrained and can bind", "It spins faster", "It becomes captured", "It needs fewer spacers"],
+				options: ["It becomes overconstrained and can bind", "It spins faster because the load is shared", "It becomes captured, which is the best setup", "It needs fewer spacers to stay aligned"],
 				answer: 0,
 				explain: "Every bearing adds a constraint. Too many can bind the shaft, stress the actuators and damage parts.",
 				page: "20",
@@ -405,7 +405,7 @@ export const quizSections = [
 			},
 			{
 				q: "What keeps gears and sprockets aligned on a shaft?",
-				options: ["Tape", "Spacers and shaft collars", "More chain", "Rivets"],
+				options: ["Tape wrapped around the shaft", "Spacers and shaft collars", "Tension from the chain or belt", "Rivets through the shaft"],
 				answer: 1,
 				explain: "Spacers and shaft collars hold parts in line and keep the shaft from sliding out.",
 				page: "21",
@@ -420,7 +420,7 @@ export const quizSections = [
 			},
 			{
 				q: "A ratchet allows motion in how many directions?",
-				options: ["None", "One, using a pawl and gear", "Two", "Any direction"],
+				options: ["None, it locks the shaft in place", "One, using a pawl and gear", "Two, using a pawl and a spring", "Any direction, like a clutch"],
 				answer: 1,
 				explain: "A ratchet's pawl lets the gear turn one way and wedges in its teeth to stop the other way.",
 				page: "22",
@@ -460,7 +460,7 @@ export const quizSections = [
 			},
 			{
 				q: "What is a downside of a mecanum drivetrain?",
-				options: ["It can't drive forward", "It's easier to push around because the wheels are rollers", "It needs eight motors", "It can't turn"],
+				options: ["It can't drive straight forward without strafing at the same time", "It's easier to push around because the wheels are rollers", "It needs eight motors, two for each wheel", "It can't turn in place, only drive and strafe"],
 				answer: 1,
 				explain: "Mecanum is very maneuverable, but its rollers make the robot easier to push.",
 				page: "27",
@@ -485,10 +485,10 @@ export const quizSections = [
 			{
 				q: "What does the absolute encoder on a swerve module tell your code?",
 				options: [
-					"How fast the drive wheel is spinning",
+					"How fast the drive wheel is spinning, measured at the wheel itself",
 					"Which way the wheel is pointing, even right after the robot turns on",
-					"How far the robot has driven",
-					"The battery voltage",
+					"How far the robot has driven since the start of the match",
+					"The battery voltage the module sees, so it can limit current",
 				],
 				answer: 1,
 				explain: "The absolute encoder on the steering measures the angle the wheel has pivoted to. Because it's absolute, it knows that angle the moment the robot powers on, so your code can aim every wheel without lining them up by hand first.",
@@ -502,7 +502,7 @@ export const quizSections = [
 		questions: [
 			{
 				q: "Mechanisms interact with game elements in three ways. What are they?",
-				options: ["Collect, Circulate, Deposit", "Lift, Drop, Spin", "Drive, Turn, Stop", "Grab, Hold, Throw"],
+				options: ["Collect, Circulate, Deposit", "Detect, Approach, Release", "Lift, Rotate, Release", "Grab, Balance, Throw"],
 				answer: 0,
 				explain: "Collecting picks a game element up, circulating moves it inside the robot and depositing scores or leaves it.",
 				page: "29",
@@ -520,9 +520,9 @@ export const quizSections = [
 				q: "A flywheel slows down as it launches game elements. Which two fixes does the guidebook give?",
 				options: [
 					"Add mass to the flywheel, or use closed loop (PID) control",
-					"Use a smaller motor, or remove the hood",
-					"Spin it slower, or add a ratchet",
-					"Use a dead axle, or add more bearings",
+					"Use a smaller, faster motor, or remove the hood entirely",
+					"Spin it slower between shots, or add a ratchet to the shaft",
+					"Use a dead axle, or add more bearings to the flywheel shaft",
 				],
 				answer: 0,
 				explain: "Heavier wheels store more energy, and closed loop control brings the speed back up between shots.",
@@ -531,7 +531,7 @@ export const quizSections = [
 			},
 			{
 				q: "On a single flywheel launcher, what sets how much a game element is compressed?",
-				options: ["The battery voltage", "The space between the hood and the flywheel", "The robot's weight", "The bumper color"],
+				options: ["The battery voltage when the shot is fired", "The space between the hood and the flywheel", "How much the robot weighs, pressing it down", "The size of the bumper gap it enters through"],
 				answer: 1,
 				explain: "The gap between the hood and the flywheel sets the squish. Compression, flywheel speed and hood angle shape the shot.",
 				page: "32",
@@ -546,7 +546,7 @@ export const quizSections = [
 			},
 			{
 				q: "Why does a four bar arm keep a bucket of water from spilling?",
-				options: ["Its end stays parallel to the main support", "It moves faster", "It has more joints", "It uses pneumatics"],
+				options: ["Its end stays parallel to the main support", "It moves faster than a single-pivot arm", "It has more joints, so they absorb the sloshing", "It uses pneumatics to hold the bucket level"],
 				answer: 0,
 				explain: "The opposite bars stay parallel, so whatever is on the end keeps its orientation.",
 				page: "38",
@@ -555,10 +555,10 @@ export const quizSections = [
 			{
 				q: "What makes a virtual four bar arm \"virtual\"?",
 				options: [
-					"It only exists in CAD",
+					"It only exists in CAD, and is built as a single arm",
 					"One side of the linkage is a chain or belt instead of a bar",
-					"It has no motor",
-					"It's controlled by vision",
+					"It has no motor, and is moved by springs or gas shocks instead",
+					"It's controlled by vision, which keeps its end level in software",
 				],
 				answer: 1,
 				explain: "A chain or belt replaces one bar. It's usually lighter than extrusion.",
@@ -572,14 +572,14 @@ export const quizSections = [
 		questions: [
 			{
 				q: "What can a servo motor do that a plain DC motor can't do on its own?",
-				options: ["Move to a specific angle", "Spin", "Use electricity", "Turn a gear"],
+				options: ["Move to a specific angle", "Spin continuously in both directions", "Run on electricity from the battery", "Turn a gear or a pulley"],
 				answer: 0,
 				explain: "Servos can be told to move to a specific angle. Some can also run continuously.",
 				page: "39",
 			},
 			{
 				q: "What does a brushless motor need to run?",
-				options: ["Only a battery", "A motor controller designed for brushless motors", "Brushes", "A pneumatic tank"],
+				options: ["Only a battery and a breaker, wired straight to it", "A motor controller designed for brushless motors", "Brushes that are replaced every few events", "A pneumatic tank to cool its windings"],
 				answer: 1,
 				explain: "Without brushes to sequence the power, a brushless motor needs a matching motor controller to commutate it.",
 				page: "39",
@@ -593,7 +593,7 @@ export const quizSections = [
 			},
 			{
 				q: "What is special about a pneumatic cylinder's output?",
-				options: ["It's binary: fully extended or fully retracted", "It can stop anywhere", "It spins", "It measures distance"],
+				options: ["It's binary: fully extended or fully retracted", "It can stop anywhere along its stroke", "It spins, like a motor with no gearbox", "It measures distance, like an encoder"],
 				answer: 0,
 				explain: "A cylinder is either extended or retracted, which is great for repeating the same motion, like deploying an intake.",
 				page: "40",
