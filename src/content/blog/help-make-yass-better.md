@@ -11,7 +11,7 @@ imageAlt: "Rivet, the YASS frog mascot, standing beside three potted plants: a s
 >
 > Dr. Seuss, *The Lorax*
 
-YASS was founded by four FRC teams: BroncBotz 3481, Grease Monkeys 457, RoboRaiders 3561 and Camber Robotics 9658. Now more than 500 teams run it on their robots. Every line of the libraries, the tools, their docs and their examples was written by students and mentors who gave up their own time to make FRC programming easier for everyone else.
+YASS was started because one mentor wanted to make things easier for his students. Now more than 500 teams run it on their robots. Every line of the libraries, the tools, their docs and their examples was written by students and mentors who gave up their own time to make FRC programming easier for everyone else.
 
 That's the whole secret: YASS gets better when someone who uses it cares enough to make it better.
 
