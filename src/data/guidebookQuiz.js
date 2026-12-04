@@ -65,6 +65,17 @@ export const quizSections = [
 				core: "screws",
 			},
 			{
+				q: "In the picture, which part is the shaft collar?",
+				image: "/quiz/collar-bolt-nut.svg",
+				imageAlt: "Three parts labeled A, B and C. A is a bolt with a six-sided head, B is a six-sided nut with a small threaded hole, C is a round ring with a large hex hole and a clamp screw across a slot",
+				options: ["A", "B", "C", "None of them"],
+				keepOrder: true,
+				answer: 2,
+				explain: "C is the shaft collar: a round ring with a big bore that slides over the shaft and a screw that clamps it in place. It keeps parts from sliding along the shaft. A is a bolt, and B is a nut, with a small threaded hole for a bolt.",
+				page: "21",
+				core: "screws",
+			},
+			{
 				q: "What kind of nut is this?",
 				image: "/quiz/nyloc-nut.svg",
 				imageAlt: "A hex nut with a blue nylon collar on one side",
