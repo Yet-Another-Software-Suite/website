@@ -73,7 +73,11 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 							<p class="verdict font-bold mb-1"></p>
 							<p class="text-dim">{question.explain}</p>
 							<p class="font-mono text-xs text-faint mt-2">
-								<a href={guidebookUrl} target="_blank" rel="noopener noreferrer" class="hover:text-yass-600 underline underline-offset-2">Guidebook page {question.page}</a>
+								{question.page ? (
+									<a href={guidebookUrl} target="_blank" rel="noopener noreferrer" class="hover:text-yass-600 underline underline-offset-2">Guidebook page {question.page}</a>
+								) : (
+									<span>Bonus: shop basics beyond the guidebook</span>
+								)}
 							</p>
 						</div>
 					</li>

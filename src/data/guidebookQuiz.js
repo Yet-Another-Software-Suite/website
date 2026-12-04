@@ -1,5 +1,6 @@
 // Questions for /guidebook-quiz, from REV Robotics' FRC Guidebook V2.0 (2026).
-// `page` is the page number printed on the guidebook's page.
+// `page` is the page number printed on the guidebook's page. Questions without one
+// cover shop basics the guidebook doesn't, like washers.
 // `answer` is the index of the correct option.
 // `core` groups ("gears": the Gearbox Ratios chart, "screws": hardware identification):
 // every quick round gets one question from each group.
@@ -58,6 +59,15 @@ export const quizSections = [
 				answer: 0,
 				explain: "The colored nylon collar gives it away. It grips the threads so the nut won't shake loose.",
 				page: "4",
+				core: "screws",
+			},
+			{
+				q: "What is this part?",
+				image: "/quiz/flat-washer.svg",
+				imageAlt: "A thin flat metal ring with a hole in the middle",
+				options: ["A flat washer", "A nyloc nut", "A spacer", "A shaft collar"],
+				answer: 0,
+				explain: "A flat washer is a thin ring that goes under a screw head or nut. It spreads the clamping force over a bigger area so the part underneath doesn't get crushed or scratched. A spacer is much thicker, and a shaft collar clamps onto a shaft.",
 				core: "screws",
 			},
 			{
