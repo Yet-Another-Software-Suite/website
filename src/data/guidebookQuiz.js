@@ -292,14 +292,6 @@ export const quizSections = [
 				page: "17",
 			},
 			{
-				q: "Two of REV's ION gears fit 2in center-to-center on REV's MAX Pattern when their teeth add up to:",
-				options: ["60", "72", "80", "100"],
-				answer: 2,
-				explain: "Any two ION gears that add up to 80 teeth, like 20T + 60T or 40T + 40T, sit 2in apart on the MAX Pattern.",
-				page: "18",
-				topic: "center-distance",
-			},
-			{
 				q: "Two gears have a module of 1. One has 20 teeth and the other has 40. What is their center-to-center distance?",
 				options: ["20mm", "30mm", "60mm", "40mm"],
 				answer: 1,
