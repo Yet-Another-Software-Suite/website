@@ -54,7 +54,7 @@ This is where a spinning motor becomes a robot that does something. It's also ex
 - **1/2in hex** is the most common shaft in FRC.
 - **Rounded hex** has its corners rounded to 13.75mm so it slides into parts easily.
 - **D-shafts** rely on set screws, which can fail under high torque. Avoid them.
-- **15T spline** is 8mm across, the same size as 8mm motor outputs.
+- **15T spline** is 8mm across, like a NEO 2.0's output.
 
 **Chain, belts and gears:**
 
@@ -82,7 +82,7 @@ The right ratio is the difference between an arm that lifts and an arm that stal
 - **Drivetrains:** about 4:1 to 13:1.
 - **Elevators and arms:** about 10:1 to 100:1 and up. More torque.
 
-A higher ratio means more torque and less speed. Other motors need different ratios, so check their load ratings. The NEO 2.0 isn't in the 2026 game manual's motor list, so always check the current list (R501) before you buy a motor.
+A higher ratio means more torque and less speed. Other motors need different ratios, so check their load ratings.
 
 ## Supporting, constraining and stopping motion (pages 20 to 22)
 
