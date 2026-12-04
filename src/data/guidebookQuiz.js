@@ -52,11 +52,16 @@ export const quizSections = [
 		name: "Structure",
 		questions: [
 			{
-				q: "MAXTube's #10 clearance holes are spaced on what pitch?",
-				options: ["1/4in", "1/2in", "1in", "2in"],
-				answer: 1,
-				explain: "All 1in and smaller sides of MAXTube have #10 clearance holes on a 1/2in pitch.",
-				page: "6",
+				q: "What is the big advantage of patterned extrusion?",
+				options: [
+					"Its pre-drilled holes let you change a design without machining new parts",
+					"It bends easily to fit any shape",
+					"It doesn't need any hardware",
+					"It's the only extrusion allowed in FRC",
+				],
+				answer: 0,
+				explain: "A fixed pattern of holes means fast iteration. Make sure the patterned extrusion you use is compatible across your robot.",
+				page: "5",
 			},
 			{
 				q: "Which type of extrusion lets you place brackets anywhere and is a great option for linear motion?",
@@ -66,12 +71,12 @@ export const quizSections = [
 				page: "5",
 			},
 			{
-				q: "Why does the ION Build System have 3-4-5 brackets?",
+				q: "On patterned extrusion, why build a right triangle with sides in a 3-4-5 ratio?",
 				options: [
-					"They are lighter than 45 degree brackets",
-					"So the holes on all three sides of a right triangle stay on pitch",
-					"They are required by FRC rules",
-					"They only fit on T-slot extrusion",
+					"It's lighter than a 45-45-90 triangle",
+					"So the holes on all three sides stay on pitch",
+					"It's required by FRC rules",
+					"It only works on T-slot extrusion",
 				],
 				answer: 1,
 				explain: "A 45-45-90 triangle has a hypotenuse with an irrational length, so its holes miss the pattern. Sides in a 3-4-5 ratio keep every hole on pitch.",
@@ -81,7 +86,7 @@ export const quizSections = [
 				q: "What can happen if you over-tighten a bolt through a tube?",
 				options: ["The tube can crush or deform", "The bolt gets stronger", "The tube moves onto pitch", "Nothing, tighter is always better"],
 				answer: 0,
-				explain: "Over-tightening can crush the tube. For heavy-duty joints, support the tube from the inside, like with a MAXTube Internal Support.",
+				explain: "Over-tightening can crush the tube. For heavy-duty joints, support the tube from the inside.",
 				page: "10",
 			},
 			{
@@ -130,10 +135,10 @@ export const quizSections = [
 				page: "12",
 			},
 			{
-				q: "The 15T spline shaft has what outer diameter, which matches motor outputs like the NEO 2.0?",
+				q: "What is the outer diameter of a 15T spline shaft?",
 				options: ["1/2in", "8mm", "13.75mm", "1.125in"],
 				answer: 1,
-				explain: "15T spline is 8mm across and spreads the load over 15 teeth.",
+				explain: "15T spline is 8mm across, matching 8mm motor outputs, and spreads the load over 15 teeth.",
 				page: "13",
 			},
 			{
@@ -163,10 +168,15 @@ export const quizSections = [
 				page: "16",
 			},
 			{
-				q: "What pitch do RT25 belts have?",
-				options: ["5mm, like HTD belts", "1/4in, the same as #25 chain", "1/2in", "3/8in"],
-				answer: 1,
-				explain: "RT25 belts share #25 chain's 1/4in pitch, so the two can be swapped 1:1 on the MAX Pattern.",
+				q: "What is the biggest difference between belts and chain?",
+				options: [
+					"Belts come in set sizes, so new spacing or pulleys usually means a new belt",
+					"Belts can only turn one direction",
+					"Belts are always heavier than chain",
+					"Belts don't need pulleys",
+				],
+				answer: 0,
+				explain: "Chain can be shortened or lengthened by its links. A belt can't, so plan its spacing before you build.",
 				page: "17",
 			},
 			{
@@ -177,10 +187,10 @@ export const quizSections = [
 				page: "17",
 			},
 			{
-				q: "Two ION gears fit 2in center-to-center on the MAX Pattern when their teeth add up to:",
-				options: ["60", "72", "80", "100"],
-				answer: 2,
-				explain: "Any two ION gears that add up to 80 teeth, like 20T + 60T or 40T + 40T, sit 2in apart on the MAX Pattern.",
+				q: "How do you find a gear's pitch diameter from its module and number of teeth?",
+				options: ["Module x number of teeth", "Module + number of teeth", "Number of teeth / 2", "Module x 2"],
+				answer: 0,
+				explain: "Pitch diameter = module x teeth. Add half of each gear's pitch diameter to get the center-to-center distance.",
 				page: "18",
 			},
 			{
@@ -196,7 +206,7 @@ export const quizSections = [
 		name: "Gearboxes",
 		questions: [
 			{
-				q: "In a MAXPlanetary (or any planetary) gearbox, where does the highest ratio cartridge go?",
+				q: "In a stackable planetary gearbox, where does the highest ratio stage go?",
 				options: [
 					"Next to the output shaft",
 					"Next to the motor, with the rest in descending order",
@@ -204,14 +214,14 @@ export const quizSections = [
 					"In the middle of the stack",
 				],
 				answer: 1,
-				explain: "Put the highest ratio cartridge next to the motor, then mount the others in descending order.",
+				explain: "Put the highest ratio stage next to the motor, then mount the others in descending order.",
 				page: "19",
 			},
 			{
-				q: "What is the overall ratio of 3:1, 4:1 and 5:1 cartridges stacked together?",
+				q: "What is the overall ratio of 3:1, 4:1 and 5:1 stages stacked together?",
 				options: ["12:1", "20:1", "60:1", "35:1"],
 				answer: 2,
-				explain: "Multiply each cartridge's ratio: 3 x 4 x 5 = 60:1.",
+				explain: "Multiply each stage's ratio: 3 x 4 x 5 = 60:1.",
 				page: "19",
 			},
 			{
@@ -242,7 +252,7 @@ export const quizSections = [
 				q: "Moving right on the Gearbox Ratios chart, from 5:1 to 20:1, gives a mechanism:",
 				options: ["More speed and less torque", "More torque and less speed", "More speed and more torque", "No change"],
 				answer: 1,
-				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The ranges are for a NEO 2.0, so check your motor's load ratings too.",
+				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The ranges are for one motor and gearbox, so check your own motor's ratings too.",
 				page: "19",
 				core: true,
 			},
@@ -436,10 +446,10 @@ export const quizSections = [
 				page: "39",
 			},
 			{
-				q: "Which of these is a racehorse class motor?",
-				options: ["Kraken X60", "CIM", "NEO 550", "NEO Vortex"],
-				answer: 2,
-				explain: "Racehorse motors, like the NEO 550 and Minion, are small and light. The others are workhorse motors.",
+				q: "Which job is a racehorse class motor best for?",
+				options: ["An intake or conveyor in a tight space", "A drivetrain", "A heavy arm", "A flywheel launcher"],
+				answer: 0,
+				explain: "Racehorse motors are small and light, great for intakes, conveyors and tight spaces. Drivetrains, flywheels and arms need workhorse motors.",
 				page: "40",
 			},
 			{
