@@ -13,7 +13,7 @@ Every robot that has ever won a match started as a pile of parts and a team that
 - **Builders:** it's the playbook for a robot that stays together. You'll learn why chain jumps, why shafts bind and how to pick the right gear ratio before you cut a single tube.
 - **Programmers:** your code drives these mechanisms. Once you know why an arm needs 50:1 and a flywheel needs 1:1, tuning stops being guesswork. Good code can't save a robot that binds, but code written by someone who understands the mechanism makes a good robot great.
 
-The best teams have builders who think about code and programmers who think about mechanisms. Reading this together is how that starts.
+The best teams have builders who think about code and programmers who think about mechanisms, maybe even the legendary programmer who can tell a nut from a bolt from a shaft collar without bugging someone from the mechanical team. Reading this together is how that starts.
 
 **It's one of the most important things your team can read this season.** This post walks you through every section, and when you're ready, the quiz is waiting:
 
@@ -28,20 +28,26 @@ Every robot is held together one bolt at a time. Get this right and your robot s
 - **Hardware is sized by diameter and threads per inch.** #10-32 is about 3/16in across with 32 threads per inch. 1/4-20 is 1/4in across with 20.
 - **Pick one standard**, like #10-32, and use it across the whole robot.
 - **Button head screws** are short and low-profile, for brackets on extrusion. Low heads matter for the rules too: anything sticking out more than 0.25in counts as part of your robot's frame outline (2026 rule R101).
-- **Nyloc nuts** resist vibration. Thread the screw through the flat side first so the nylon collar grips (page 11).
+
+**Nuts:**
+
+- **Regular nuts** are plain all-metal hex nuts. They're quick to spin on, but nothing locks them in place, so a vibrating robot can shake them loose.
+- **Nyloc nuts** have a nylon collar at one end that grips the screw's threads, so they resist vibration. That grip means you'll need a wrench to tighten them.
 
 ## Structure (pages 5 to 11)
 
-The frame everything else hangs on. A strong structure is why a robot still drives in the last match of the day.
+The frame everything else is mounted to. Robots with a weak core structure risk leaving broken parts on the field.
 
-- **Patterned extrusion** has a fixed grid of holes. Great for drivetrains and fast iteration.
-- **T-slot extrusion** lets brackets go anywhere and is good for linear motion.
 - **Plain stock** gives you the most freedom, but needs precise machining.
-- **REV's MAXTube** has #10 clearance holes on a **1/2in pitch**. Other brands use their own patterns.
 - **REV's 3-4-5 brackets** keep every hole of a right triangle on pitch. A 45-45-90 triangle can't.
-- **Don't over-tighten** a bolt through a tube. It can crush.
 - **Polycarbonate** doesn't conduct electricity, so it's ideal for mounting electronics. The rules require wiring and electronics to be electrically isolated from the frame (2026 rule R611).
 - **Bumpers:** the guidebook says 3/4in plywood is often required. The 2026 rules are more open: any backing at least 4.5in tall works, with at least 2.25in of foam padding (R402). Plywood is still the classic choice.
+
+**Extrusion:**
+
+- **Patterned extrusion** (vendor-agnostic) has a fixed grid of holes. Good for any part of the robot, and great for fast iteration.
+- **T-slot extrusion** lets brackets go anywhere and is good for linear motion.
+- **MAXTube** (REV-specific) is REV's patterned tube. Its holes are #10 clearance on a **1/2in pitch**. Other brands use their own patterns.
 
 ## Transmitting and transforming motion (pages 12 to 18)
 
