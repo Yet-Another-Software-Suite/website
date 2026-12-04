@@ -49,9 +49,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 					<button type="button" class="mode-btn" data-mode="quick" aria-pressed="true">Quick: {quickCount} questions</button>
 					<button type="button" class="mode-btn" data-mode="full" aria-pressed="false">Full: all {questions.length}</button>
 				</div>
-				<p class="font-mono text-sm text-ink" aria-live="polite">
-					Score <span id="score">0</span> / <span id="answered">0</span>{" "}<span class="text-faint">&middot; <span id="remaining">{quickCount}</span> to go</span>
-				</p>
+				<p id="bar-status" class="font-mono text-sm text-ink" aria-live="polite">Score 0 / 0 &middot; {quickCount} to go</p>
 			</div>
 
 			<ol id="quiz" class="space-y-6" data-quick={quickCount}>
@@ -79,6 +77,19 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 				))}
 			</ol>
 
+			<div id="submit-panel" class="hidden mt-10 bg-graphite-panel border border-graphite-border rounded-sm p-6 text-center">
+				<p class="text-ink font-bold mb-1">Done? Submit to see your score.</p>
+				<p id="submit-note" class="text-sm text-dim mb-5"></p>
+				<div class="flex flex-wrap justify-center gap-3">
+					<button type="button" id="submit-quiz" class="submit-btn font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
+						Submit for grading
+					</button>
+					<button type="button" id="next-unanswered" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
+						Go to the next unanswered question
+					</button>
+				</div>
+			</div>
+
 			<div id="results" class="hidden relative overflow-hidden mt-10 bg-graphite-panel border border-yass-600 rounded-sm p-6 sm:p-8 text-center" aria-live="polite">
 				<div id="confetti" class="confetti" aria-hidden="true"></div>
 				<img id="reward-rivet" src={hardHatRivet.src} alt="Rivet in a hard hat, cheering you on" style="--gw: 31; --gh: 36" data-hat={hardHatRivet.src} data-grad={gradRivet.src} class="rivet-sprite hidden mx-auto mb-4 pixelated reward-pop" />
@@ -86,6 +97,10 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 				<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">Your score</p>
 				<p class="text-4xl sm:text-5xl font-bold text-yass-600 mb-3"><span id="final-score"></span></p>
 				<p id="final-message" class="text-dim mb-6"></p>
+				<div id="missed" class="hidden text-left mb-8">
+					<p class="font-mono text-xs uppercase tracking-wider text-faint mb-3">What you missed</p>
+					<ol id="missed-list" class="space-y-3"></ol>
+				</div>
 				<div class="flex flex-wrap justify-center gap-3">
 					<button type="button" id="retry" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
 						Try again
@@ -141,9 +156,11 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	const quiz = document.getElementById("quiz") as HTMLOListElement;
 	const cards = Array.from(quiz.querySelectorAll<HTMLLIElement>(".question"));
 	const quickCount = Number(quiz.dataset.quick);
-	const scoreEl = document.getElementById("score")!;
-	const answeredEl = document.getElementById("answered")!;
-	const remainingEl = document.getElementById("remaining")!;
+	const barStatus = document.getElementById("bar-status")!;
+	const submitPanel = document.getElementById("submit-panel")!;
+	const submitButton = document.getElementById("submit-quiz") as HTMLButtonElement;
+	// The full round is graded on submit; the quick round gives feedback right away.
+	let submitted = false;
 	const results = document.getElementById("results")!;
 	const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".mode-btn"));
 	let mode = "quick";
@@ -162,7 +179,8 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		const options = card.querySelector(".options")!;
 		for (const button of shuffle(Array.from(options.children) as HTMLButtonElement[])) {
 			button.disabled = false;
-			button.classList.remove("is-correct", "is-wrong", "is-missed");
+			button.classList.remove("is-correct", "is-wrong", "is-missed", "is-selected");
+			button.setAttribute("aria-pressed", "false");
 			options.appendChild(button);
 		}
 		card.querySelector(".feedback")!.classList.add("hidden");
@@ -185,6 +203,9 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 			quiz.appendChild(card);
 		});
 		for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+		submitted = false;
+		submitPanel.classList.toggle("hidden", mode !== "full");
+		document.getElementById("missed")!.classList.add("hidden");
 		results.classList.add("hidden");
 		document.getElementById("certificate-panel")!.classList.add("hidden");
 		document.getElementById("confetti")!.replaceChildren();
@@ -194,9 +215,20 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	function update() {
 		const answered = active.filter((card) => card.dataset.result);
 		const score = answered.filter((card) => card.dataset.result === "right").length;
-		scoreEl.textContent = String(score);
-		answeredEl.textContent = String(answered.length);
-		remainingEl.textContent = String(active.length - answered.length);
+		if (mode === "full" && !submitted) {
+			const chosen = active.filter((card) => card.querySelector(".is-selected")).length;
+			const left = active.length - chosen;
+			barStatus.textContent = `Answered ${chosen} / ${active.length}`;
+			submitButton.disabled = left > 0;
+			document.getElementById("next-unanswered")!.classList.toggle("hidden", left === 0);
+			document.getElementById("submit-note")!.textContent = left > 0
+				? `Answer all ${active.length} questions to submit. ${left} to go. You can change any answer until you submit.`
+				: "Every question is answered. You can still change any answer before you submit.";
+			return;
+		}
+		barStatus.textContent = mode === "full"
+			? `Score ${score} / ${active.length}`
+			: `Score ${score} / ${answered.length} \u00b7 ${active.length - answered.length} to go`;
 		if (answered.length === active.length) {
 			const percent = Math.round((score / active.length) * 100);
 			document.getElementById("final-score")!.textContent = `${score} / ${active.length}`;
@@ -232,10 +264,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		}
 	}
 
-	quiz.addEventListener("click", (event) => {
-		const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".option");
-		if (!button || button.disabled) return;
-		const card = button.closest<HTMLLIElement>(".question")!;
+	function grade(card: HTMLLIElement, button: HTMLButtonElement) {
 		const right = button.dataset.correct === "true";
 		for (const option of card.querySelectorAll<HTMLButtonElement>(".option")) {
 			option.disabled = true;
@@ -248,7 +277,66 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		verdict.textContent = right ? "Correct!" : "Not quite. The correct answer is highlighted.";
 		verdict.className = `verdict font-bold mb-1 ${right ? "text-yass-600" : "text-red-500"}`;
 		feedback.classList.remove("hidden");
+	}
+
+	quiz.addEventListener("click", (event) => {
+		const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".option");
+		if (!button || button.disabled) return;
+		const card = button.closest<HTMLLIElement>(".question")!;
+		if (mode === "full") {
+			// Pick (or change) an answer; nothing is graded until submit.
+			for (const option of card.querySelectorAll<HTMLButtonElement>(".option")) {
+				option.classList.toggle("is-selected", option === button);
+				option.setAttribute("aria-pressed", String(option === button));
+			}
+		} else {
+			grade(card, button);
+		}
 		update();
+	});
+
+	submitButton.addEventListener("click", () => {
+		if (submitButton.disabled) return;
+		submitted = true;
+		submitPanel.classList.add("hidden");
+		const missedList = document.getElementById("missed-list")!;
+		missedList.replaceChildren();
+		for (const card of active) {
+			const chosen = card.querySelector<HTMLButtonElement>(".is-selected")!;
+			chosen.classList.remove("is-selected");
+			grade(card, chosen);
+			if (card.dataset.result === "wrong") {
+				const item = document.createElement("li");
+				const link = document.createElement("a");
+				link.href = "#";
+				link.className = "block bg-graphite border border-graphite-border rounded-sm p-3 hover:border-yass-600 transition-colors";
+				const q = document.createElement("span");
+				q.className = "block text-ink font-semibold text-sm";
+				q.textContent = `${card.querySelector(".number")!.textContent}${card.querySelector("h2")!.textContent}`;
+				const yours = document.createElement("span");
+				yours.className = "block text-sm text-red-500 mt-1";
+				yours.textContent = `Your answer: ${chosen.textContent!.trim()}`;
+				const correct = document.createElement("span");
+				correct.className = "block text-sm text-yass-600 mt-0.5";
+				correct.textContent = `Right answer: ${card.querySelector<HTMLButtonElement>('.option[data-correct="true"]')!.textContent!.trim()}`;
+				link.append(q, yours, correct);
+				link.addEventListener("click", (e) => {
+					e.preventDefault();
+					card.scrollIntoView({ behavior: "smooth", block: "center" });
+				});
+				item.appendChild(link);
+				missedList.appendChild(item);
+			}
+		}
+		document.getElementById("missed")!.classList.toggle("hidden", missedList.children.length === 0);
+		update();
+		results.scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+
+	document.getElementById("next-unanswered")!.addEventListener("click", () => {
+		const next = active.find((card) => !card.querySelector(".is-selected"));
+		next?.scrollIntoView({ behavior: "smooth", block: "center" });
+		next?.querySelector<HTMLButtonElement>(".option")?.focus({ preventScroll: true });
 	});
 
 	for (const button of modeButtons) {
@@ -348,6 +436,15 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		border-color: var(--color-yass-600);
 		background: var(--color-yass-soft);
 		font-weight: 600;
+	}
+	.option.is-selected {
+		border-color: var(--color-yass-600);
+		box-shadow: inset 0 0 0 1px var(--color-yass-600);
+		font-weight: 600;
+	}
+	.submit-btn:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
 	}
 	.option.is-wrong {
 		border-color: #ef4444;
