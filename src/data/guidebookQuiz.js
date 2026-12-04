@@ -4,6 +4,8 @@
 // `answer` is the index of the correct option.
 // `core` groups ("gears": the Gearbox Ratios chart, "screws": hardware identification):
 // every quick round gets one question from each group.
+// `topic` groups questions that ask about the same thing, like the four on nyloc nuts.
+// A quick round asks at most one question per topic and per `core` group.
 // `keepOrder: true` keeps the options in order, for lettered answers like A, B, C.
 // `image` is a picture in public/quiz/, shown above the answers, with its `imageAlt`.
 export const guidebookUrl = "https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf";
@@ -21,6 +23,7 @@ export const quizSections = [
 				explain: "A button head has a low, rounded dome and a hex socket. Its short, low-profile head is what you usually want for brackets on extrusion.",
 				page: "4",
 				core: "screws",
+				topic: "screw-heads",
 			},
 			{
 				q: "What kind of screw is this?",
@@ -31,6 +34,7 @@ export const quizSections = [
 				explain: "A socket head cap screw has a tall, round head with a hex socket. It sticks up further than a button head.",
 				page: "4",
 				core: "screws",
+				topic: "screw-heads",
 			},
 			{
 				q: "What kind of screw is this?",
@@ -41,6 +45,7 @@ export const quizSections = [
 				explain: "A hex cap screw has a six-sided head with no socket. You turn it with a wrench or nut driver instead of a hex key.",
 				page: "4",
 				core: "screws",
+				topic: "screw-heads",
 			},
 			{
 				q: "In the picture, which screw is the button head?",
@@ -52,6 +57,7 @@ export const quizSections = [
 				explain: "C is the button head, with its low dome. A is a socket head cap screw and B is a hex cap screw.",
 				page: "4",
 				core: "screws",
+				topic: "screw-heads",
 			},
 			{
 				q: "Which of these is a nyloc nut, and which is a regular nut?",
@@ -63,6 +69,7 @@ export const quizSections = [
 				explain: "B has a nylon collar that grips the threads so it won't shake loose. A is a regular hex nut with nothing to stop it loosening from vibration, which is why the guidebook suggests nyloc nuts.",
 				page: "4",
 				core: "screws",
+				topic: "nyloc",
 			},
 			{
 				q: "In the picture, which part is the shaft collar?",
@@ -74,6 +81,7 @@ export const quizSections = [
 				explain: "C is the shaft collar: a round ring with a big bore that slides over the shaft and a screw that clamps it in place. It keeps parts from sliding along the shaft. A is a bolt, and B is a nut, with a small threaded hole for a bolt.",
 				page: "21",
 				core: "screws",
+				topic: "shaft-collars",
 			},
 			{
 				q: "What kind of nut is this?",
@@ -84,6 +92,7 @@ export const quizSections = [
 				explain: "The colored nylon collar gives it away. It grips the threads so the nut won't shake loose.",
 				page: "4",
 				core: "screws",
+				topic: "nyloc",
 			},
 			{
 				q: "What is this part?",
@@ -122,6 +131,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Nyloc nuts have a nylon collar that grips the threads, so they resist vibration.",
 				page: "4",
+				topic: "nyloc",
 			},
 			{
 				q: "Which way should a screw go into a nyloc nut?",
@@ -136,6 +146,7 @@ export const quizSections = [
 				page: "11",
 				image: "/quiz/nyloc-sides.svg",
 				imageAlt: "Side view of a nyloc nut, with its flat side on the left and its nylon side on the right",
+				topic: "nyloc",
 			},
 			{
 				q: "When attaching a bracket to aluminum extrusion, which screw is generally needed?",
@@ -143,6 +154,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Shorter screws with a low-profile head, like a button head, are generally used for brackets on extrusion. Longer screws are for control system parts and thicker materials.",
 				page: "4",
+				topic: "screw-heads",
 			},
 		],
 	},
@@ -188,6 +200,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Polycarbonate is strong, flexible and doesn't conduct electricity, which makes it ideal for mounting electronics.",
 				page: "7",
+				topic: "materials",
 			},
 			{
 				q: "Why are plywood and cardboard great for prototyping?",
@@ -200,6 +213,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Teams check that a mechanism fits with a cheap prototype first, then build it in the final material. That saves money on every iteration.",
 				page: "7",
+				topic: "materials",
 			},
 		],
 	},
@@ -212,6 +226,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Transforming motion trades speed for torque or torque for speed. Gain one and you give up the other.",
 				page: "12",
+				topic: "torque-speed",
 			},
 			{
 				q: "What is the most common shaft for transmitting motion in FRC?",
@@ -219,6 +234,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "The six sides of a 1/2in hex shaft transfer torque reliably to wheels, gears, sprockets and more.",
 				page: "12",
+				topic: "shafts",
 			},
 			{
 				q: "Why is a D-shaft generally not recommended?",
@@ -231,6 +247,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "A D-shaft relies on set screws pressing on its flat side. They can fail under high torque and need re-tightening.",
 				page: "12",
+				topic: "shafts",
 			},
 			{
 				q: "The 15T spline shaft has what outer diameter, which matches motor outputs like REV's NEO 2.0?",
@@ -238,6 +255,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "15T spline is 8mm across and spreads the load over 15 teeth.",
 				page: "13",
+				topic: "shafts",
 			},
 			{
 				q: "Which motion system is best for transmitting motion over long distances?",
@@ -257,6 +275,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "A tight chain wastes energy and wears parts out. A loose chain can slip off or skip teeth.",
 				page: "15",
+				topic: "chain",
 			},
 			{
 				q: "Using the guidebook's formula, how many links of #25 chain do you need for a 5in center-to-center distance with two 22T sprockets?",
@@ -264,6 +283,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Links = (center-to-center distance x 8) + teeth on one sprocket. (5 x 8) + 22 = 62 links.",
 				page: "16",
+				topic: "chain",
 			},
 			{
 				q: "What pitch do REV's RT25 belts have?",
@@ -285,6 +305,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Any two ION gears that add up to 80 teeth, like 20T + 60T or 40T + 40T, sit 2in apart on the MAX Pattern.",
 				page: "18",
+				topic: "center-distance",
 			},
 			{
 				q: "Two gears have a module of 1. One has 20 teeth and the other has 40. What is their center-to-center distance?",
@@ -292,6 +313,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Pitch diameter = module x teeth, so 20mm and 40mm. Center-to-center = half of each added together: 10 + 20 = 30mm.",
 				page: "18",
+				topic: "center-distance",
 			},
 		],
 	},
@@ -309,6 +331,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Put the highest ratio cartridge next to the motor, then mount the others in descending order.",
 				page: "19",
+				topic: "planetary",
 			},
 			{
 				q: "What is the overall ratio of 3:1, 4:1 and 5:1 cartridges stacked together?",
@@ -316,6 +339,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Multiply each cartridge's ratio: 3 x 4 x 5 = 60:1.",
 				page: "19",
+				topic: "planetary",
 			},
 			{
 				q: "On the guidebook's Gearbox Ratios chart for REV's NEO 2.0 and MAXPlanetary, which mechanisms use the lowest gear ratios, about 1:1 to 5:1?",
@@ -348,6 +372,7 @@ export const quizSections = [
 				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The chart's ranges are for REV's NEO 2.0 and MAXPlanetary, so check your own motor's load ratings too.",
 				page: "19",
 				core: "gears",
+				topic: "torque-speed",
 			},
 		],
 	},
@@ -360,6 +385,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "With only one support, a shaft can pivot under load. Two points of contact hold it steady.",
 				page: "20",
+				topic: "shaft-support",
 			},
 			{
 				q: "Which load configuration, with a support on each side of the mechanism, is best?",
@@ -367,6 +393,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "A captured load sits between its two supports. If you can't capture it, keep the load as close to the supports as possible.",
 				page: "20",
+				topic: "shaft-support",
 			},
 			{
 				q: "What happens when a shaft goes through too many bearings?",
@@ -374,6 +401,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Every bearing adds a constraint. Too many can bind the shaft, stress the actuators and damage parts.",
 				page: "20",
+				topic: "shaft-support",
 			},
 			{
 				q: "What keeps gears and sprockets aligned on a shaft?",
@@ -381,6 +409,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Spacers and shaft collars hold parts in line and keep the shaft from sliding out.",
 				page: "21",
+				topic: "shaft-collars",
 			},
 			{
 				q: "How does the guidebook say to use hard stops?",
@@ -419,6 +448,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Omni wheels have rollers that slide sideways, so the robot turns with less scrub.",
 				page: "26",
+				topic: "differential-turning",
 			},
 			{
 				q: "How are mecanum wheels arranged so the robot can strafe?",
@@ -426,6 +456,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Two left-handed and two right-handed wheels form an X from above. Driving same-handed pairs opposite ways moves the robot sideways.",
 				page: "26",
+				topic: "mecanum",
 			},
 			{
 				q: "What is a downside of a mecanum drivetrain?",
@@ -433,6 +464,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Mecanum is very maneuverable, but its rollers make the robot easier to push.",
 				page: "27",
+				topic: "mecanum",
 			},
 			{
 				q: "On a six-wheel differential drivetrain, how can you reduce friction when turning?",
@@ -440,6 +472,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Lowering the middle wheel means not every wheel touches the floor at once, so turning has less friction.",
 				page: "27",
+				topic: "differential-turning",
 			},
 			{
 				q: "Most swerve modules use two motors. What are they for?",
@@ -447,6 +480,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "Each module has a drive motor and a steering motor, so every wheel can point any direction.",
 				page: "27",
+				topic: "swerve",
 			},
 			{
 				q: "What does the absolute encoder on a swerve module tell your code?",
@@ -459,6 +493,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "The absolute encoder on the steering measures the angle the wheel has pivoted to. Because it's absolute, it knows that angle the moment the robot powers on, so your code can aim every wheel without lining them up by hand first.",
 				page: "28",
+				topic: "swerve",
 			},
 		],
 	},
@@ -471,6 +506,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Collecting picks a game element up, circulating moves it inside the robot and depositing scores or leaves it.",
 				page: "29",
+				topic: "mechanism-actions",
 			},
 			{
 				q: "Launching a game element into a goal counts as which action?",
@@ -478,6 +514,7 @@ export const quizSections = [
 				answer: 2,
 				explain: "Launching is depositing, just like placing, dropping or stacking.",
 				page: "29",
+				topic: "mechanism-actions",
 			},
 			{
 				q: "A flywheel slows down as it launches game elements. Which two fixes does the guidebook give?",
@@ -490,6 +527,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "Heavier wheels store more energy, and closed loop control brings the speed back up between shots.",
 				page: "32",
+				topic: "flywheel",
 			},
 			{
 				q: "On a single flywheel launcher, what sets how much a game element is compressed?",
@@ -497,6 +535,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "The gap between the hood and the flywheel sets the squish. Compression, flywheel speed and hood angle shape the shot.",
 				page: "32",
+				topic: "flywheel",
 			},
 			{
 				q: "Which elevator style extends one stage fully before the next, for precise height tracking?",
@@ -511,6 +550,7 @@ export const quizSections = [
 				answer: 0,
 				explain: "The opposite bars stay parallel, so whatever is on the end keeps its orientation.",
 				page: "38",
+				topic: "four-bar",
 			},
 			{
 				q: "What makes a virtual four bar arm \"virtual\"?",
@@ -523,6 +563,7 @@ export const quizSections = [
 				answer: 1,
 				explain: "A chain or belt replaces one bar. It's usually lighter than extrusion.",
 				page: "38",
+				topic: "four-bar",
 			},
 		],
 	},

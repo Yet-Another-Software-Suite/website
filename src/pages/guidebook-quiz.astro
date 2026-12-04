@@ -54,7 +54,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 			<ol id="quiz" class="space-y-6" data-quick={quickCount}>
 				{questions.map((question, index) => (
-					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core} data-keep-order={question.keepOrder ? "true" : undefined}>
+					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core} data-topic={question.topic} data-section={question.section} data-keep-order={question.keepOrder ? "true" : undefined}>
 						<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">
 							<span class="number"></span>{question.section}
 						</p>
@@ -196,13 +196,38 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		card.dataset.result = "";
 	}
 
+	// The quick round's other questions: at most one per topic or core group, so it never asks
+	// about nyloc nuts three times, and at most sectionCap from one section, so it covers the guidebook.
+	const sectionCap = 3;
+	function pickSpread(picks: HTMLLIElement[]): HTMLLIElement[] {
+		const keys = (card: HTMLLIElement) => [card.dataset.topic, card.dataset.core].filter(Boolean) as string[];
+		const usedKeys = new Set(picks.flatMap(keys));
+		const perSection = new Map<string, number>();
+		const count = (card: HTMLLIElement) => perSection.get(card.dataset.section!) ?? 0;
+		for (const card of picks) perSection.set(card.dataset.section!, count(card) + 1);
+		const chosen: HTMLLIElement[] = [];
+		const pool = shuffle(cards.filter((card) => !picks.includes(card)));
+		for (const card of pool) {
+			if (chosen.length + picks.length >= quickCount) break;
+			if (keys(card).some((key) => usedKeys.has(key)) || count(card) >= sectionCap) continue;
+			chosen.push(card);
+			keys(card).forEach((key) => usedKeys.add(key));
+			perSection.set(card.dataset.section!, count(card) + 1);
+		}
+		// Only if the rules leave too few questions, fill the round with any of the rest.
+		for (const card of pool) {
+			if (chosen.length + picks.length >= quickCount) break;
+			if (!chosen.includes(card)) chosen.push(card);
+		}
+		return chosen;
+	}
+
 	function start() {
 		cards.forEach(resetCard);
 		if (mode === "quick") {
 			// Every quick round includes a Gearbox Ratios chart question and a hardware identification question.
 			const picks = ["gears", "screws"].map((group) => shuffle(cards.filter((card) => card.dataset.core === group))[0]);
-			const rest = shuffle(cards.filter((card) => !picks.includes(card))).slice(0, quickCount - picks.length);
-			active = shuffle([...picks, ...rest]);
+			active = shuffle([...picks, ...pickSpread(picks)]);
 		} else {
 			active = shuffle(cards);
 		}
