@@ -1,6 +1,7 @@
 // Questions for /guidebook-quiz, from REV Robotics' FRC Guidebook V2.0 (2026).
 // `page` is the page number printed on the guidebook's page.
 // `answer` is the index of the correct option.
+// `core: true` questions are about the Gearbox Ratios chart; every quick round gets one.
 export const guidebookUrl = "https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf";
 
 export const quizSections = [
@@ -212,6 +213,38 @@ export const quizSections = [
 				answer: 2,
 				explain: "Multiply each cartridge's ratio: 3 x 4 x 5 = 60:1.",
 				page: "19",
+			},
+			{
+				q: "On the guidebook's Gearbox Ratios chart, which mechanisms use the lowest gear ratios, about 1:1 to 5:1?",
+				options: ["Intakes and flywheels", "Drivetrains", "Elevators and arms", "Turrets"],
+				answer: 0,
+				explain: "Intakes and flywheels need speed more than torque, so they sit at the low end of the chart, from 1:1 to about 5:1.",
+				page: "19",
+				core: true,
+			},
+			{
+				q: "On the Gearbox Ratios chart, which mechanisms need the highest ratios, from about 10:1 up to 100:1 and beyond?",
+				options: ["Intakes and flywheels", "Drivetrains", "Elevators and arms", "Conveyors"],
+				answer: 2,
+				explain: "Elevators and arms lift weight against gravity, so they need the most torque and the highest ratios.",
+				page: "19",
+				core: true,
+			},
+			{
+				q: "What range does the Gearbox Ratios chart suggest for a drivetrain?",
+				options: ["About 1:1 to 5:1", "About 4:1 to 13:1", "About 10:1 to 100:1", "Exactly 100:1"],
+				answer: 1,
+				explain: "Drivetrains sit in the middle of the chart, about 4:1 to 13:1, trading some speed for the torque to push.",
+				page: "19",
+				core: true,
+			},
+			{
+				q: "Moving right on the Gearbox Ratios chart, from 5:1 to 20:1, gives a mechanism:",
+				options: ["More speed and less torque", "More torque and less speed", "More speed and more torque", "No change"],
+				answer: 1,
+				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The ranges are for a NEO 2.0, so check your motor's load ratings too.",
+				page: "19",
+				core: true,
 			},
 		],
 	},

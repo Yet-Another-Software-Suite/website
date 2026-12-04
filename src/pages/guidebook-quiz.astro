@@ -1,5 +1,6 @@
 ---
 import { guidebookUrl, quizSections } from "../data/guidebookQuiz.js";
+import hardHatRivet from "../assets/rivet/hard-hat.png";
 import Layout from "../layouts/Layout.astro";
 
 const questions = quizSections.flatMap((section) =>
@@ -54,7 +55,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 			<ol id="quiz" class="space-y-6" data-quick={quickCount}>
 				{questions.map((question, index) => (
-					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index}>
+					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core ? "true" : undefined}>
 						<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">
 							<span class="number"></span>{question.section}
 						</p>
@@ -77,7 +78,10 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 				))}
 			</ol>
 
-			<div id="results" class="hidden mt-10 bg-graphite-panel border border-yass-600 rounded-sm p-6 sm:p-8 text-center" aria-live="polite">
+			<div id="results" class="hidden relative overflow-hidden mt-10 bg-graphite-panel border border-yass-600 rounded-sm p-6 sm:p-8 text-center" aria-live="polite">
+				<div id="confetti" class="confetti" aria-hidden="true"></div>
+				<img id="reward-rivet" src={hardHatRivet.src} alt="Rivet in a hard hat, cheering you on" width="124" height="144" class="hidden mx-auto mb-4 pixelated reward-pop" />
+				<p id="reward-badge" class="hidden inline-block font-mono text-xs uppercase tracking-wider font-bold px-3 py-1.5 rounded-sm bg-yass-600 text-on-accent mb-4"></p>
 				<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">Your score</p>
 				<p class="text-4xl sm:text-5xl font-bold text-yass-600 mb-3"><span id="final-score"></span></p>
 				<p id="final-message" class="text-dim mb-6"></p>
@@ -88,6 +92,40 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 					<a href={studyGuideUrl} class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
 						Review the study guide
 					</a>
+				</div>
+			</div>
+
+			<div id="certificate-panel" class="hidden mt-10">
+				<div class="text-center mb-6">
+					<h2 class="text-2xl sm:text-3xl font-bold text-yass-600 mb-2">You earned Rivet's certificate!</h2>
+					<p class="text-dim">A perfect score. Type your name, then print it out and hang it in the shop.</p>
+				</div>
+				<label for="cert-name-input" class="block font-mono text-xs uppercase tracking-wider text-faint mb-2">Your name</label>
+				<input id="cert-name-input" type="text" maxlength="40" placeholder="Your name" autocomplete="name" class="w-full mb-6 px-4 py-3 rounded-sm border border-graphite-border bg-graphite text-ink focus:outline-none focus:border-yass-600" />
+
+				<div id="certificate" class="certificate">
+					<div class="cert-inner">
+						<img src={hardHatRivet.src} alt="Rivet, the YASS mascot, in a hard hat" width="186" height="216" class="cert-rivet pixelated" />
+						<div class="cert-body">
+						<p class="cert-kicker">Yet Another Software Suite</p>
+						<p class="cert-title">Certificate of Achievement</p>
+						<p class="cert-small">Rivet proudly presents this certificate to</p>
+						<p id="cert-name" class="cert-name">Your name</p>
+						<p class="cert-small">for a perfect score of <strong id="cert-score"></strong> on the</p>
+						<p class="cert-award">FRC Guidebook Quiz</p>
+						<p class="cert-small">You know how robots are built. Go build something amazing.</p>
+						<div class="cert-footer">
+							<div><p id="cert-date" class="cert-line"></p><p class="cert-label">Date</p></div>
+							<div><p class="cert-line cert-sign">Rivet</p><p class="cert-label">Rivet, YASS mascot</p></div>
+						</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="flex flex-wrap justify-center gap-3 mt-6">
+					<button type="button" id="print-cert" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
+						Print certificate
+					</button>
 				</div>
 			</div>
 
@@ -132,8 +170,14 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 	function start() {
 		cards.forEach(resetCard);
-		const order = shuffle(cards);
-		active = mode === "quick" ? order.slice(0, quickCount) : order;
+		if (mode === "quick") {
+			// Every quick round includes a Gearbox Ratios chart question.
+			const core = shuffle(cards.filter((card) => card.dataset.core))[0];
+			const rest = shuffle(cards.filter((card) => card !== core)).slice(0, quickCount - 1);
+			active = shuffle([core, ...rest]);
+		} else {
+			active = shuffle(cards);
+		}
 		for (const card of cards) card.hidden = !active.includes(card);
 		active.forEach((card, i) => {
 			card.querySelector(".number")!.textContent = `${i + 1}. `;
@@ -141,6 +185,8 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		});
 		for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
 		results.classList.add("hidden");
+		document.getElementById("certificate-panel")!.classList.add("hidden");
+		document.getElementById("confetti")!.replaceChildren();
 		update();
 	}
 
@@ -153,13 +199,25 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		if (answered.length === active.length) {
 			const percent = Math.round((score / active.length) * 100);
 			document.getElementById("final-score")!.textContent = `${score} / ${active.length}`;
-			document.getElementById("final-message")!.textContent =
-				percent >= 90
-					? `${percent}%. Outstanding! You know this guidebook inside and out.`
-					: percent >= 70
-						? `${percent}%. Nice work! Check the explanations on the ones you missed, then try again.`
-						: `${percent}%. Great start! Read through the study guide and give it another go.`;
+			const perfect = score === active.length;
+			const great = percent >= 80;
+			document.getElementById("final-message")!.textContent = perfect
+				? `${percent}%. A perfect score! Rivet is so proud of you. Your certificate is below.`
+				: great
+					? `${percent}%. Amazing work! You really know your robots. Go for 100% to earn Rivet's certificate.`
+					: `${percent}%. Great start! Every answer you missed is a new thing you learned. Read the study guide and go again.`;
+			const badge = document.getElementById("reward-badge")!;
+			badge.textContent = perfect ? "Guidebook Master" : "Guidebook Pro";
+			badge.classList.toggle("hidden", !great);
+			document.getElementById("reward-rivet")!.classList.toggle("hidden", !great);
 			results.classList.remove("hidden");
+			if (great) celebrate(perfect ? 90 : 45);
+			const panel = document.getElementById("certificate-panel")!;
+			panel.classList.toggle("hidden", !perfect);
+			if (perfect) {
+				document.getElementById("cert-score")!.textContent = `${score} / ${active.length}`;
+				document.getElementById("cert-date")!.textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+			}
 		}
 	}
 
@@ -188,6 +246,41 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 			start();
 		});
 	}
+	function celebrate(count: number) {
+		const box = document.getElementById("confetti")!;
+		box.replaceChildren();
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const colors = ["#6bbf2d", "#87d54d", "#ffcd28", "#f57c20", "#2d6fbf", "#ffffff"];
+		for (let i = 0; i < count; i++) {
+			const piece = document.createElement("span");
+			piece.style.left = `${Math.random() * 100}%`;
+			piece.style.background = colors[i % colors.length];
+			piece.style.animationDelay = `${Math.random() * 0.6}s`;
+			piece.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
+			box.appendChild(piece);
+		}
+	}
+
+	const nameInput = document.getElementById("cert-name-input") as HTMLInputElement;
+	nameInput.addEventListener("input", () => {
+		document.getElementById("cert-name")!.textContent = nameInput.value.trim() || "Your name";
+	});
+	// Print only the certificate: copy it to the top of the page while printing.
+	window.addEventListener("beforeprint", () => {
+		if (document.getElementById("certificate-panel")!.classList.contains("hidden")) return;
+		document.getElementById("print-root")?.remove();
+		const root = document.createElement("div");
+		root.id = "print-root";
+		root.appendChild(document.getElementById("certificate")!.cloneNode(true));
+		document.body.appendChild(root);
+		document.documentElement.classList.add("printing-cert");
+	});
+	window.addEventListener("afterprint", () => {
+		document.getElementById("print-root")?.remove();
+		document.documentElement.classList.remove("printing-cert");
+	});
+	document.getElementById("print-cert")!.addEventListener("click", () => window.print());
+
 	document.getElementById("retry")!.addEventListener("click", () => {
 		start();
 		quiz.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -251,5 +344,163 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	}
 	.question[hidden] {
 		display: none;
+	}
+	.pixelated {
+		image-rendering: pixelated;
+	}
+	.reward-pop {
+		animation: pop 0.5s ease-out;
+	}
+	@keyframes pop {
+		0% { transform: scale(0.4) translateY(20px); opacity: 0; }
+		70% { transform: scale(1.1); opacity: 1; }
+		100% { transform: scale(1); }
+	}
+	.confetti {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	.confetti :global(span) {
+		position: absolute;
+		top: -16px;
+		width: 8px;
+		height: 8px;
+		animation-name: fall;
+		animation-timing-function: linear;
+		animation-fill-mode: forwards;
+	}
+	@keyframes fall {
+		to { transform: translateY(520px) rotate(360deg); opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.reward-pop { animation: none; }
+	}
+
+	/* The certificate keeps light, print-friendly colors in both themes. */
+	.certificate {
+		aspect-ratio: 11 / 8.5;
+		display: flex;
+		background: #ffffff;
+		color: #14181c;
+		padding: 10px;
+		border-radius: 2px;
+		background-image: repeating-linear-gradient(45deg, #6bbf2d 0 16px, #14181c 16px 32px);
+	}
+	.cert-inner {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		background: #fffdf6;
+		border: 3px solid #14181c;
+		padding: 2rem 2.5rem;
+	}
+	.cert-rivet {
+		flex: none;
+	}
+	.cert-body {
+		flex: 1;
+		text-align: center;
+	}
+	@media (max-width: 640px) {
+		.certificate {
+			aspect-ratio: auto;
+		}
+		.cert-inner {
+			flex-direction: column;
+			gap: 1rem;
+			padding: 1.5rem 1rem;
+		}
+		.cert-rivet {
+			width: 124px;
+			height: 144px;
+		}
+	}
+	.cert-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: #457c1d;
+		margin-bottom: 0.5rem;
+	}
+	.cert-title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(1.5rem, 4vw, 2.4rem);
+		text-transform: uppercase;
+		margin-bottom: 1.25rem;
+	}
+	.cert-small {
+		color: #4a5260;
+		font-size: 0.95rem;
+	}
+	.cert-name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(1.6rem, 5vw, 2.6rem);
+		color: #2e5313;
+		border-bottom: 2px solid #14181c;
+		display: inline-block;
+		min-width: 60%;
+		margin: 0.5rem 0 1rem;
+		padding: 0 1rem 0.25rem;
+		overflow-wrap: anywhere;
+	}
+	.cert-award {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.4rem;
+		margin: 0.25rem 0 1rem;
+	}
+	.cert-footer {
+		display: flex;
+		justify-content: space-around;
+		gap: 1.5rem;
+		margin-top: 2rem;
+	}
+	.cert-footer > div {
+		min-width: 9rem;
+	}
+	.cert-line {
+		border-bottom: 1px solid #14181c;
+		padding-bottom: 0.25rem;
+		min-height: 1.75rem;
+		font-weight: 600;
+	}
+	.cert-sign {
+		font-family: var(--font-pixel);
+		font-size: 0.85rem;
+		color: #2e5313;
+	}
+	.cert-label {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: #6b7280;
+		margin-top: 0.35rem;
+	}
+
+	@media print {
+		@page {
+			size: landscape;
+			margin: 0.4in;
+		}
+		:global(html.printing-cert),
+		:global(html.printing-cert body) {
+			background: #ffffff !important;
+		}
+		:global(html.printing-cert body > *:not(#print-root)) {
+			display: none !important;
+		}
+		.certificate {
+			aspect-ratio: auto;
+			height: 7.6in;
+			-webkit-print-color-adjust: exact;
+			print-color-adjust: exact;
+			break-inside: avoid;
+		}
 	}
 </style>

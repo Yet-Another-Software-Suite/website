@@ -1,22 +1,29 @@
 ---
-title: "Study guide: REV's FRC Guidebook, plus a quiz"
+title: "For builders and programmers: a study guide to REV's FRC Guidebook"
 sortDate: 2026-11-27T23:00:00Z
-excerpt: "REV Robotics posted the FRC Guidebook V2.0, a free 41-page guide to how robots are built. It's one of the best things a new team can read. Here's a study guide for every section, and a quiz to test yourself."
+excerpt: "Builders and programmers alike: REV Robotics' free FRC Guidebook V2.0 teaches how real robots are built, from the first bolt to the last motor. Here's a study guide for every section, and a quiz where a perfect score earns Rivet's certificate."
 image: "frc-guidebook-study-guide"
 imageAlt: "Rivet, the YASS frog mascot, wearing a yellow hard hat, standing between an orange traffic cone and an open book with a check mark"
 ---
 
-REV Robotics posted the **[FRC Guidebook V2.0](https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf)**, a free guide to how FRC robots are built: hardware, structure, motion, drivetrains, mechanisms and motors.
+Every robot that has ever won a match started as a pile of parts and a team that knew how to put them together. REV Robotics wrote down how, in the free **[FRC Guidebook V2.0](https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf)**: hardware, structure, motion, drivetrains, mechanisms and motors, in 41 pages.
 
-**Read it. It's one of the most important things a new team member can read this season.** Good code can't save a robot that binds, flexes or throws its chain. Programmers who understand the mechanism write better code for it.
+**This one is for builders and programmers alike.**
 
-This post is a study guide for each section. When you're ready, test yourself:
+- **Builders:** it's the playbook for a robot that stays together. You'll learn why chain jumps, why shafts bind and how to pick the right gear ratio before you cut a single tube.
+- **Programmers:** your code drives these mechanisms. Once you know why an arm needs 50:1 and a flywheel needs 1:1, tuning stops being guesswork. Good code can't save a robot that binds, but code written by someone who understands the mechanism makes a good robot great.
+
+The best teams have builders who think about code and programmers who think about mechanisms. Reading this together is how that starts.
+
+**It's one of the most important things your team can read this season.** This post walks you through every section, and when you're ready, the quiz is waiting:
 
 **[Take the FRC Guidebook Quiz](/guidebook-quiz)**
 
-Every quiz answer explains why and points to the guidebook page it comes from. Try the quick 15-question round, or go for all 47.
+Every answer explains why and points to its guidebook page. Score 80% or higher to earn your Guidebook Pro badge, and get a perfect score to earn **Rivet's Certificate of Achievement**, ready to print and hang in your shop.
 
 ## Hardware and tools (page 4)
+
+Every robot is held together one bolt at a time. Get this right and your robot survives its first hit.
 
 - **Hardware is sized by diameter and threads per inch.** #10-32 is about 3/16in across with 32 threads per inch. 1/4-20 is 1/4in across with 20.
 - **Pick one standard**, like #10-32, and use it across the whole robot.
@@ -24,6 +31,8 @@ Every quiz answer explains why and points to the guidebook page it comes from. T
 - **Nyloc nuts** resist vibration. Thread the screw through the flat side first so the nylon collar grips (page 11).
 
 ## Structure (pages 5 to 11)
+
+The frame everything else hangs on. A strong structure is why a robot still drives in the last match of the day.
 
 - **Patterned extrusion** has a fixed grid of holes. Great for drivetrains and fast iteration.
 - **T-slot extrusion** lets brackets go anywhere and is good for linear motion.
@@ -35,6 +44,8 @@ Every quiz answer explains why and points to the guidebook page it comes from. T
 - **Bumpers** often need 3/4in plywood.
 
 ## Transmitting and transforming motion (pages 12 to 18)
+
+This is where a spinning motor becomes a robot that does something. It's also exactly what your code is controlling.
 
 **Torque and speed are inverse.** When one goes up, the other goes down.
 
@@ -60,11 +71,22 @@ Every quiz answer explains why and points to the guidebook page it comes from. T
 
 ## Gearboxes (page 19)
 
+The right ratio is the difference between an arm that lifts and an arm that stalls.
+
 - **Stacked ratios multiply.** 4:1 and 5:1 make 20:1.
 - **Highest ratio cartridge goes next to the motor**, then the rest in descending order.
-- Intakes and flywheels use low ratios, drivetrains a bit more, and elevators and arms the most.
+
+**Know the Gearbox Ratios chart.** It's one of the most useful pages in the guidebook, for everyone on the team. Its suggested ratios for a NEO 2.0 with a MAXPlanetary:
+
+- **Intakes and flywheels:** about 1:1 to 5:1. More speed.
+- **Drivetrains:** about 4:1 to 13:1.
+- **Elevators and arms:** about 10:1 to 100:1 and up. More torque.
+
+A higher ratio means more torque and less speed. Other motors need different ratios, so check their load ratings.
 
 ## Supporting, constraining and stopping motion (pages 20 to 22)
+
+Motion you didn't ask for costs accuracy. Builders stop it in metal, programmers stop it in code.
 
 - **Support every shaft at two points.** Best is "captured", with a support on each side of the load.
 - **Too many bearings overconstrain** a shaft, so it binds.
@@ -74,6 +96,8 @@ Every quiz answer explains why and points to the guidebook page it comes from. T
 
 ## Wheels and drivetrains (pages 23 to 28)
 
+The drivetrain is the first thing you build and the thing you'll drive every single match.
+
 - **Live axle:** turns with the wheel and drives it. **Dead axle:** stays still while the wheel spins on bearings.
 - **Omni wheels** slide sideways, so a differential drive turns more easily.
 - **Mecanum wheels** in an X pattern let the robot strafe, but it's easier to push.
@@ -81,6 +105,8 @@ Every quiz answer explains why and points to the guidebook page it comes from. T
 - **Swerve** uses a drive motor and a steering motor per module. The steering encoder reports the wheel's angle to your code.
 
 ## Mechanisms (pages 29 to 38)
+
+The fun part: the parts of the robot that score. Every great mechanism starts with a clear plan.
 
 - **Every mechanism collects, circulates or deposits.** Launching counts as depositing.
 - **Before you design, write down the task step by step**, then list your constraints: size, reach, location, game piece.
@@ -91,6 +117,8 @@ Every quiz answer explains why and points to the guidebook page it comes from. T
 - **Rollers, conveyors and indexers** move game pieces through the robot.
 
 ## Actuators (pages 39 and 40)
+
+Motors, servos and pistons are where builders hand the robot to programmers. Know what each one can do.
 
 - **Servos** move to a specific angle.
 - **Brushed motors** just need power. **Brushless motors** need a matching motor controller.
@@ -107,7 +135,7 @@ Once a mechanism is built, YASS helps you program it:
 
 ## Test yourself
 
-You've got this. Open the guidebook beside you and take the quiz:
+You've got this. Grab a builder and a programmer, open the guidebook and take the quiz together. Who gets Rivet's certificate first?
 
 **[Take the FRC Guidebook Quiz](/guidebook-quiz)**
 
