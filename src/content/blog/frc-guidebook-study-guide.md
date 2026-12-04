@@ -27,7 +27,7 @@ Every robot is held together one bolt at a time. Get this right and your robot s
 
 - **Hardware is sized by diameter and threads per inch.** #10-32 is about 3/16in across with 32 threads per inch. 1/4-20 is 1/4in across with 20.
 - **Pick one standard**, like #10-32, and use it across the whole robot.
-- **Button head screws** are short and low-profile, for brackets on extrusion.
+- **Button head screws** are short and low-profile, for brackets on extrusion. Low heads matter for the rules too: anything sticking out more than 0.25in counts as part of your robot's frame outline (2026 rule R101).
 - **Nyloc nuts** resist vibration. Thread the screw through the flat side first so the nylon collar grips (page 11).
 
 ## Structure (pages 5 to 11)
@@ -40,8 +40,8 @@ The frame everything else hangs on. A strong structure is why a robot still driv
 - **MAXTube** holes are #10 clearance on a **1/2in pitch**.
 - **3-4-5 brackets** keep every hole of a right triangle on pitch. A 45-45-90 triangle can't.
 - **Don't over-tighten** a bolt through a tube. It can crush.
-- **Polycarbonate** doesn't conduct electricity, so it's ideal for mounting electronics.
-- **Bumpers** often need 3/4in plywood.
+- **Polycarbonate** doesn't conduct electricity, so it's ideal for mounting electronics. The rules require wiring and electronics to be electrically isolated from the frame (2026 rule R611).
+- **Bumpers:** the guidebook says 3/4in plywood is often required. The 2026 rules are more open: any backing at least 4.5in tall works, with at least 2.25in of foam padding (R402). Plywood is still the classic choice.
 
 ## Transmitting and transforming motion (pages 12 to 18)
 
@@ -54,7 +54,7 @@ This is where a spinning motor becomes a robot that does something. It's also ex
 - **1/2in hex** is the most common shaft in FRC.
 - **Rounded hex** has its corners rounded to 13.75mm so it slides into parts easily.
 - **D-shafts** rely on set screws, which can fail under high torque. Avoid them.
-- **15T spline** is 8mm across, like a NEO 2.0's output.
+- **15T spline** is 8mm across, the same size as 8mm motor outputs.
 
 **Chain, belts and gears:**
 
@@ -76,13 +76,13 @@ The right ratio is the difference between an arm that lifts and an arm that stal
 - **Stacked ratios multiply.** 4:1 and 5:1 make 20:1.
 - **Highest ratio cartridge goes next to the motor**, then the rest in descending order.
 
-**Know the Gearbox Ratios chart.** It's one of the most useful pages in the guidebook, for everyone on the team. Its suggested ratios for a NEO 2.0 with a MAXPlanetary:
+**Know the Gearbox Ratios chart.** It's one of the most useful pages in the guidebook, for everyone on the team. Its suggested ratios, for REV's NEO 2.0 with a MAXPlanetary:
 
 - **Intakes and flywheels:** about 1:1 to 5:1. More speed.
 - **Drivetrains:** about 4:1 to 13:1.
 - **Elevators and arms:** about 10:1 to 100:1 and up. More torque.
 
-A higher ratio means more torque and less speed. Other motors need different ratios, so check their load ratings.
+A higher ratio means more torque and less speed. Other motors need different ratios, so check their load ratings. The NEO 2.0 isn't in the 2026 game manual's motor list, so always check the current list (R501) before you buy a motor.
 
 ## Supporting, constraining and stopping motion (pages 20 to 22)
 
@@ -124,6 +124,19 @@ Motors, servos and pistons are where builders hand the robot to programmers. Kno
 - **Brushed motors** just need power. **Brushless motors** need a matching motor controller.
 - **Workhorse motors** (NEO, NEO Vortex, Kraken X60) are for drivetrains, flywheels and arms. **Racehorse motors** (NEO 550, Minion) are for intakes and tight spaces.
 - **Pneumatic cylinders** are either fully extended or fully retracted.
+
+## Check the game manual too
+
+The guidebook teaches how robots are built. The game manual says what's legal, and it changes every season. A few 2026 robot rules that shape everything in this guide:
+
+- **Weight:** 115lb without bumpers and battery, 135lb with bumpers (R103, R408).
+- **Size:** a frame outline of 110in or less around, and no taller than 30in (R104, R107).
+- **Reaching out:** at most 12in past your frame, over one side at a time (R105, R106).
+- **Drive motors:** at most 4 motors that move the robot. Swerve steering motors don't count (R502).
+- **Wheels:** no metal, cleats or anything that could damage the carpet (R201).
+- **Motors:** only the motors on the legal list, and each one on an approved motor controller (R501, R504).
+
+When the new season's manual comes out, check these numbers again.
 
 ## Where YASS fits
 
