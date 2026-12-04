@@ -3,4 +3,5 @@ export const quizzes = [
 	{ href: "/guidebook-quiz", label: "REV FRC Guidebook Quiz" },
 	{ href: "/safety-quiz", label: "FIRST Safety Quiz" },
 	{ href: "/events-quiz", label: "FRC Events Quiz" },
+	{ href: "/tools-quiz", label: "Shop Tools Quiz" },
 ];
