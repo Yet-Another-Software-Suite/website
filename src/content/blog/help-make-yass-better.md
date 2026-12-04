@@ -31,14 +31,14 @@ You don't need to be an expert. You don't need permission. If something confused
 
 ## Where everything lives
 
-Each name links to its repository on GitHub.
-
-- [**YAGSL**](https://github.com/Yet-Another-Software-Suite/YAGSL): swerve drive from a config.
-- [**YAMS**](https://github.com/Yet-Another-Software-Suite/YAMS): mechanisms, such as arms, elevators and turrets.
-- [**YALL**](https://github.com/Yet-Another-Software-Suite/YALL): one camera API for every vision system.
-- [**YAMG**](https://github.com/Yet-Another-Software-Suite/yamg): writes and simulates the code for a mechanism.
-- [**YAGSL config generator**](https://github.com/Yet-Another-Software-Suite/yagsl2027_config_generator): builds a YAGSL swerve config and tunes its modules.
-- [**YAMS Live Tuner**](https://github.com/Yet-Another-Software-Suite/YAMS-Tuner): tunes YAMS mechanisms live from the browser.
+| Project | What it does | Repository |
+| --- | --- | --- |
+| YAGSL | Swerve drive from a config | [YAGSL](https://github.com/Yet-Another-Software-Suite/YAGSL) |
+| YAMS | Mechanisms: arms, elevators, turrets and more | [YAMS](https://github.com/Yet-Another-Software-Suite/YAMS) |
+| YALL | One camera API for every vision system | [YALL](https://github.com/Yet-Another-Software-Suite/YALL) |
+| YAMG | Writes and simulates the code for a mechanism | [yamg](https://github.com/Yet-Another-Software-Suite/yamg) |
+| YAGSL config generator | Builds a YAGSL swerve config and tunes its modules | [yagsl2027_config_generator](https://github.com/Yet-Another-Software-Suite/yagsl2027_config_generator) |
+| YAMS Live Tuner | Tunes YAMS mechanisms live from the browser | [YAMS-Tuner](https://github.com/Yet-Another-Software-Suite/YAMS-Tuner) |
 
 ## Your first pull request
 
