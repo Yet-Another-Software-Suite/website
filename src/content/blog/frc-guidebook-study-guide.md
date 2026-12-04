@@ -128,7 +128,6 @@ Motors, servos and pistons are where builders hand the robot to programmers. Kno
 
 - **Servos** move to a specific angle.
 - **Brushed motors** just need power. **Brushless motors** need a matching motor controller.
-- **Workhorse motors** (NEO, NEO Vortex, Kraken X60) are for drivetrains, flywheels and arms. **Racehorse motors** (NEO 550, Minion) are for intakes and tight spaces.
 - **Pneumatic cylinders** are either fully extended or fully retracted.
 
 ## Check the game manual too

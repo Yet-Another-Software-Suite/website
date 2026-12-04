@@ -278,14 +278,6 @@ export const quizSections = [
 				topic: "chain",
 			},
 			{
-				q: "Using the guidebook's formula, how many links of #25 chain do you need for a 5in center-to-center distance with two 22T sprockets?",
-				options: ["40", "54", "62", "110"],
-				answer: 2,
-				explain: "Links = (center-to-center distance x 8) + teeth on one sprocket. (5 x 8) + 22 = 62 links.",
-				page: "16",
-				topic: "chain",
-			},
-			{
 				q: "What pitch do REV's RT25 belts have?",
 				options: ["5mm, the same as HTD belts", "1/4in, the same as #25 chain", "1/2in, the same as #50 chain", "3/8in, the same as #35 chain"],
 				answer: 1,
