@@ -438,10 +438,15 @@ export const quizSections = [
 				page: "27",
 			},
 			{
-				q: "What does the encoder on a swerve module measure?",
-				options: ["Wheel speed only", "The angle the wheel has pivoted to", "Battery voltage", "Robot weight"],
+				q: "What does the absolute encoder on a swerve module tell your code?",
+				options: [
+					"How fast the drive wheel is spinning",
+					"Which way the wheel is pointing, even right after the robot turns on",
+					"How far the robot has driven",
+					"The battery voltage",
+				],
 				answer: 1,
-				explain: "The steering encoder reports the wheel's angle back to the code.",
+				explain: "The absolute encoder on the steering measures the angle the wheel has pivoted to. Because it's absolute, it knows that angle the moment the robot powers on, so your code can aim every wheel without lining them up by hand first.",
 				page: "28",
 			},
 		],

@@ -102,7 +102,7 @@ The drivetrain is the first thing you build and the thing you'll drive every sin
 - **Omni wheels** slide sideways, so a differential drive turns more easily.
 - **Mecanum wheels** in an X pattern let the robot strafe, but it's easier to push.
 - **Six-wheel differential:** lower the middle wheel to turn with less friction.
-- **Swerve** uses a drive motor and a steering motor per module. The steering encoder reports the wheel's angle to your code.
+- **Swerve** uses a drive motor and a steering motor per module. The absolute encoder on the steering tells your code which way each wheel points, even right after the robot turns on.
 
 ## Mechanisms (pages 29 to 38)
 
