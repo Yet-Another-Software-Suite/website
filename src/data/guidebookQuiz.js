@@ -585,13 +585,6 @@ export const quizSections = [
 				page: "39",
 			},
 			{
-				q: "Which of these is a racehorse class motor?",
-				options: ["Kraken X60", "CIM", "NEO 550", "NEO Vortex"],
-				answer: 2,
-				explain: "Racehorse motors, like the NEO 550 and Minion, are small and light. The others are workhorse motors.",
-				page: "40",
-			},
-			{
 				q: "What is special about a pneumatic cylinder's output?",
 				options: ["It's binary: fully extended or fully retracted", "It can stop anywhere along its stroke", "It spins, like a motor with no gearbox", "It measures distance, like an encoder"],
 				answer: 0,
