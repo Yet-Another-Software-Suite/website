@@ -1,0 +1,26 @@
+---
+import Quiz from "../components/Quiz.astro";
+import { gameManualUrl, quizSections } from "../data/eventsQuiz.js";
+---
+
+<Quiz
+	title="FRC Events Quiz"
+	shortName="Events"
+	path="/events-quiz"
+	description="Test what you know about how FRC events work: the drive team, referees, cards, the schedule, rankings, alliance selection, playoffs, inspection, pits and awards."
+	intro={`Test what you know about how FRC events work, from the <a href="${gameManualUrl}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-yass-600"><strong class="text-ink">2026 FRC Game Manual</strong></a> and FIRST's awards pages. It skips the season's game, so it's good practice every year. Every answer explains why and points to where it comes from.`}
+	source={{ href: gameManualUrl, label: "Read the Game Manual (PDF)", external: true }}
+	sources={[
+		{ title: "2026 FRC Game Manual", detail: "FIRST, version TU22. Most of these rules are marked Evergreen, expected to stay the same each season", href: gameManualUrl },
+		{ title: "FRC Awards", detail: "FIRST", href: "https://www.firstinspires.org/robotics/frc/awards" },
+		{ title: "FRC Submitted Awards", detail: "FIRST", href: "https://www.firstinspires.org/resource-library/frc/submitted-awards" },
+		{ title: "2027 FRC Judge Manual", detail: "FIRST, version 2, December 2, 2026", href: "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf" },
+		{ title: "Control System Advisor volunteer role", detail: "FIRST", href: "https://www.firstinspires.org/community/volunteers/roles/control-system-advisor" },
+	]}
+	sections={quizSections}
+	refPrefix="Source:"
+	coreGroups={["alliance"]}
+	closing="You know how an FRC event runs. Go have a great competition."
+	graduateClosing="You know how an FRC event runs, from load-in to the Finals. Lead your team through it, and teach a rookie what you know."
+	credit={`This quiz was written by YASS to help teams study. The <a href="${gameManualUrl}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-yass-600">2026 FRC Game Manual</a> and FIRST's awards pages are by FIRST. Event rules can change each season. YASS is not affiliated with or sponsored by FIRST.`}
+/>

@@ -11,8 +11,9 @@
 export const safetyManualUrl = "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf";
 export const gameManualUrl = "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf";
 
-const sm = (page, section) => `Safety Manual page ${page}, section ${section}`;
-const gm = (rule, page) => ({ ref: `2026 Game Manual ${rule}, page ${page}`, refUrl: gameManualUrl });
+// Each link opens the PDF at the page it cites.
+const sm = (page, section) => ({ ref: `Safety Manual page ${page}, section ${section}`, refUrl: `${safetyManualUrl}#page=${page}` });
+const gm = (rule, page) => ({ ref: `2026 Game Manual ${rule}, page ${page}`, refUrl: `${gameManualUrl}#page=${page}` });
 
 export const quizSections = [
 	{
@@ -23,14 +24,14 @@ export const quizSections = [
 				options: ["Everyone on the team, all the time", "Only the mentors and coaches, since they're adults", "Only the student Safety Captain the team picks", "The event's Safety Managers, at events"],
 				answer: 0,
 				explain: "Safety is everyone's job, in every phase: meetings, design, build, travel and events.",
-				ref: sm(4, "2"),
+				...sm(4, "2"),
 			},
 			{
 				q: "You notice something unsafe in the shop, like a frayed cord. What should you do?",
 				options: ["Report it to a mentor right away", "Fix it yourself and keep working", "Ignore it if nobody is hurt yet", "Wait for the next safety meeting"],
 				answer: 0,
 				explain: "Identify and report any unsafe condition or work practice to a mentor, before it causes an accident.",
-				ref: sm(4, "2.1"),
+				...sm(4, "2.1"),
 				topic: "reporting",
 			},
 			{
@@ -38,7 +39,7 @@ export const quizSections = [
 				options: ["The EMT near the pit administration desk", "The Head Referee at the scoring table, after the match", "Your drive coach, once the next match is over", "The FTA standing at the side of the field"],
 				answer: 0,
 				explain: "Report all injuries and illnesses to the EMT stationed near the pit administration desk.",
-				ref: sm(23, "11.4"),
+				...sm(23, "11.4"),
 				topic: "reporting",
 			},
 			{
@@ -46,21 +47,21 @@ export const quizSections = [
 				options: ["Safety facts about a chemical, from its maker", "A checklist the inspectors use to pass your robot", "The rules for using each power tool in the shop", "A log of every injury your team has had this season"],
 				answer: 0,
 				explain: "Mentors keep an SDS for every chemical the team uses, like the ones in paint and batteries. They come from the manufacturer's website.",
-				ref: sm(4, "2.2"),
+				...sm(4, "2.2"),
 			},
 			{
 				q: "What does a team's student Safety Captain do?",
 				options: ["Inspects the shop and pit, and knows the emergency plan", "Drives the robot in every match so it's handled safely", "Signs off the robot at inspection for the team", "Runs the event's safety glasses station"],
 				answer: 0,
 				explain: "Safety Captains inspect the work site and pit, know where the SDSs are, and have an emergency plan with a meeting spot and a list of participants.",
-				ref: sm(21, "11.2"),
+				...sm(21, "11.2"),
 			},
 			{
 				q: "When traveling and at events, the Safety Manual says to use:",
 				options: ["The buddy system: never go anywhere alone", "A team-wide check-in with your mentor every hour", "Only vans and buses driven by adult mentors", "A GPS tracker on every student's phone"],
 				answer: 0,
 				explain: "Use the Buddy System, or 2-Person Rule, when traveling and at the event.",
-				ref: sm(15, "7.2"),
+				...sm(15, "7.2"),
 			},
 		],
 	},
@@ -72,7 +73,7 @@ export const quizSections = [
 				options: ["Reflective, mirrored lenses", "Clear lenses with side shields", "Rated goggles over glasses", "Safety-rated prescription glasses"],
 				answer: 0,
 				explain: "Reflective lenses are prohibited, because your eyes must be clearly visible to others.",
-				ref: sm(10, "4.1.2"),
+				...sm(10, "4.1.2"),
 				core: "eyes",
 			},
 			{
@@ -80,7 +81,7 @@ export const quizSections = [
 				options: ["Z87.1", "UL 94", "ISO 9001", "SAE J1939"],
 				answer: 0,
 				explain: "Safety-rated glasses, side shields and frames are marked with the standard they meet, such as Z87.1.",
-				ref: sm(11, "4.1.3"),
+				...sm(11, "4.1.3"),
 				core: "eyes",
 			},
 			{
@@ -88,7 +89,7 @@ export const quizSections = [
 				options: ["Rated safety goggles over them", "Just your glasses, since they're glass", "Your glasses with clip-on sunglasses", "Nothing, so your glasses don't fog"],
 				answer: 0,
 				explain: "Glasses without a safety marking need rated safety goggles worn over them.",
-				ref: sm(10, "4.1.3"),
+				...sm(10, "4.1.3"),
 				core: "eyes",
 			},
 			{
@@ -96,7 +97,7 @@ export const quizSections = [
 				options: ["The first 10 minutes of load-in and of pits opening, until you start working", "Whenever your robot is turned off and its battery is unplugged from the robot", "While you're only walking through the aisles to get somewhere, not working", "During lunch, when no team in the pits is working on their robot"],
 				answer: 0,
 				explain: "The only exception is the first 10 minutes of your load-in and the first 10 minutes pits are open each day, until you start working on the robot or setting up.",
-				ref: sm(15, "7.1"),
+				...sm(15, "7.1"),
 				core: "eyes",
 			},
 			{
@@ -104,7 +105,7 @@ export const quizSections = [
 				options: ["Everywhere in the pits, including aisles, and near the field", "Only inside your own team's pit, where your robot is", "Only while you're holding a tool or working on a robot", "Only on the playing field, while matches are running"],
 				answer: 0,
 				explain: "Wear them anywhere in the pits, including walkways, near the field and practice areas, and anywhere posted, like the machine shop.",
-				ref: sm(10, "4.1.1"),
+				...sm(10, "4.1.1"),
 				core: "eyes",
 			},
 			{
@@ -112,7 +113,7 @@ export const quizSections = [
 				options: ["Closed-toe, closed-heel shoes that cover your whole foot", "Sandals, as long as they have a strap around the heel", "Crocs, as long as they're the closed-toe kind without holes", "Any shoes at all, as long as you're wearing thick socks"],
 				answer: 0,
 				explain: "Shoes must cover the entire foot, with closed toes and heels. Flip-flops, sandals, mules, Crocs and slippers aren't acceptable.",
-				ref: sm(11, "4.4.1"),
+				...sm(11, "4.4.1"),
 			},
 			{
 				q: "What should you do with long hair while working on or around a robot?",
@@ -126,7 +127,7 @@ export const quizSections = [
 				options: ["Finger injuries from handling robots", "Burns from soldering irons", "Eye injuries from flying metal", "Back strains from lifting batteries"],
 				answer: 0,
 				explain: "Protect your hands and fingers when handling the robot: finger injuries are one of the most common injuries at events.",
-				ref: sm(15, "7.1"),
+				...sm(15, "7.1"),
 			},
 		],
 	},
@@ -138,42 +139,42 @@ export const quizSections = [
 				options: ["No, gloves can get pulled into the spinning machine", "Yes, cut-resistant gloves protect your fingers from the blade", "Yes, but only tight leather gloves, never loose cloth ones", "Only when cutting metal, not when cutting plastic or wood"],
 				answer: 0,
 				explain: "Don't wear gloves on band saws or drill presses: they can be drawn into the rotating machinery. Wear chemical-resistant gloves for chemicals.",
-				ref: sm(14, "6.1"),
+				...sm(14, "6.1"),
 			},
 			{
 				q: "You find a dull or broken tool. What should you do?",
 				options: ["Take it out of service and tell a mentor", "Put it back so someone can fix it later", "Keep using it, but go slowly and carefully", "Tape it up and leave it on the shelf"],
 				answer: 0,
 				explain: "Never use defective, dull or broken tools, and don't put them back. Remove them from service and tell a mentor.",
-				ref: sm(5, "3.2.1"),
+				...sm(5, "3.2.1"),
 			},
 			{
 				q: "How should you use a utility knife?",
 				options: ["Cut away from your body, with the part on a bench", "Cut toward yourself, since it gives you better control", "Hold the part in your hand so you can feel the cut", "Leave the blade out when you're done, so it's ready next time"],
 				answer: 0,
 				explain: "Put the work on a bench or hard surface, cut away from your body, and retract the blade before setting the knife down.",
-				ref: sm(5, "3.2.1"),
+				...sm(5, "3.2.1"),
 			},
 			{
 				q: "Where should you never carry an unshielded tool, like a screwdriver or knife?",
 				options: ["In your pocket", "In a toolbox drawer", "On a pegboard", "In a labeled bin"],
 				answer: 0,
 				explain: "Never carry unshielded tools in your pocket, and don't leave tools up high where they can fall on someone.",
-				ref: sm(6, "3.2.2"),
+				...sm(6, "3.2.2"),
 			},
 			{
 				q: "A machine's safety guard is broken. What should happen to the machine?",
 				options: ["Unplug it, remove the key and post a sign until it's fixed", "Keep using it, but only for small parts that fit under it", "Take the guard off completely so it doesn't get in the way", "Let only the mentors use it until someone can fix it"],
 				answer: 0,
 				explain: "Never use equipment without its guards. Take broken equipment out of service: unplug it, remove the key and post a sign.",
-				ref: sm(6, "3.3"),
+				...sm(6, "3.3"),
 			},
 			{
 				q: "Can you set a soldering iron or heat gun down anywhere once it's switched off?",
 				options: ["No, it stays hot after it's switched off", "Yes, it cools as soon as it's unplugged", "Yes, once the tip has been wiped clean", "Only if it was on for under a minute"],
 				answer: 0,
 				explain: "Heat guns and soldering irons stay hot after they're shut off, so set them down only on surfaces meant for them.",
-				ref: sm(14, "6.1"),
+				...sm(14, "6.1"),
 				topic: "soldering",
 			},
 			{
@@ -181,14 +182,14 @@ export const quizSections = [
 				options: ["Plug the power strip straight into a wall outlet", "Plug one extension cord into another to reach farther", "Plug an extension cord into a power strip at the bench", "Plug one power strip into another for more outlets"],
 				answer: 0,
 				explain: "Chaining cords and strips together (daisy chaining) can overload a circuit. Plug the strip into the wall.",
-				ref: sm(6, "3.4"),
+				...sm(6, "3.4"),
 			},
 			{
 				q: "How far below the sprinkler heads must stacked items stay?",
 				options: ["At least 18 inches", "At least 6 inches", "At least 6 feet", "Touching is fine if stable"],
 				answer: 0,
 				explain: "Keep stacked items at least 18 inches below sprinkler heads, and store heavy items below shoulder level.",
-				ref: sm(14, "6"),
+				...sm(14, "6"),
 			},
 		],
 	},
@@ -200,7 +201,7 @@ export const quizSections = [
 				options: ["Open the main breaker and unplug the battery", "Close the Driver Station app on the laptop", "Disable the robot from the Driver Station", "Unplug the Ethernet cable from the radio"],
 				answer: 0,
 				explain: "Always de-energize the robot first: open the main circuit breaker and unplug the battery.",
-				ref: sm(5, "3.1.1"),
+				...sm(5, "3.1.1"),
 				topic: "de-energize",
 			},
 			{
@@ -208,7 +209,7 @@ export const quizSections = [
 				options: ["Open the vent valve and check every gauge reads zero", "Close the regulator so no more air can flow to the cylinders", "Unplug the compressor, and leave the tanks full for later", "Turn the relief valve until it clicks shut and holds the air"],
 				answer: 0,
 				explain: "Vent all compressed air: open the main vent valve and check that every pressure gauge reads zero.",
-				ref: sm(5, "3.1.2"),
+				...sm(5, "3.1.2"),
 				topic: "venting",
 			},
 			{
@@ -216,7 +217,7 @@ export const quizSections = [
 				options: ["Stretched springs and tubing, and raised mechanisms that could drop", "None, since springs and tubing can't move once the robot is disabled", "Only the motors, by spinning each one by hand until it stops turning", "Only the radio, by holding its reset button down for ten seconds"],
 				answer: 0,
 				explain: "Relieve compressed or stretched springs and surgical tubing, and lower any mechanism that could fall.",
-				ref: sm(5, "3.1.3"),
+				...sm(5, "3.1.3"),
 				topic: "de-energize",
 			},
 			{
@@ -237,7 +238,7 @@ export const quizSections = [
 				options: ["Sulfuric acid", "Lithium metal", "Hydrochloric acid", "Liquid mercury"],
 				answer: 0,
 				explain: "FRC robot batteries are sealed lead-acid batteries. They hold sulfuric acid, a corrosive liquid that burns eyes, skin and clothing.",
-				ref: sm(6, "3.5"),
+				...sm(6, "3.5"),
 				core: "battery",
 			},
 			{
@@ -250,7 +251,7 @@ export const quizSections = [
 				],
 				answer: 0,
 				explain: "A dropped battery may have an invisible crack and leak later. Any visibly damaged battery is dangerous and unusable.",
-				ref: sm(6, "3.5.1"),
+				...sm(6, "3.5.1"),
 				core: "battery",
 			},
 			{
@@ -258,7 +259,7 @@ export const quizSections = [
 				options: ["Baking soda", "White vinegar", "Table salt", "Rubbing alcohol"],
 				answer: 0,
 				explain: "Keep baking soda (sodium bicarbonate) to neutralize acid, plus acid-resistant gloves and a leak-proof, non-metal container.",
-				ref: sm(7, "3.5.2"),
+				...sm(7, "3.5.2"),
 				core: "battery",
 			},
 			{
@@ -266,7 +267,7 @@ export const quizSections = [
 				options: ["Flush it with lots of water, then get medical help", "Wipe it off with a dry rag, then keep working carefully", "Cover it with baking soda, then put a bandage over it", "Wait a few minutes to see whether it starts to burn"],
 				answer: 0,
 				explain: "Immediately flush the skin with a large amount of water, and get medical treatment.",
-				ref: sm(6, "3.5.1"),
+				...sm(6, "3.5.1"),
 				core: "battery",
 			},
 			{
@@ -274,7 +275,7 @@ export const quizSections = [
 				options: ["By its power leads", "With both hands", "In a battery carrier", "By a handle strap"],
 				answer: 0,
 				explain: "Never carry or move a battery by its power leads.",
-				ref: sm(7, "3.5.5"),
+				...sm(7, "3.5.5"),
 				core: "battery",
 			},
 			{
@@ -282,7 +283,7 @@ export const quizSections = [
 				options: ["Metal touching both terminals shorts it, and it could explode", "To keep the terminals from rusting while the battery is in storage", "So the inspectors can see the battery's label and its date clearly", "To stop the charge from slowly leaking out of the battery overnight"],
 				answer: 0,
 				explain: "Metal across both terminals is a direct short, and the battery could explode. Cover exposed terminals with electrical tape or tubing.",
-				ref: sm(7, "3.5.5"),
+				...sm(7, "3.5.5"),
 				core: "battery",
 			},
 			{
@@ -290,7 +291,7 @@ export const quizSections = [
 				options: ["Where air circulates, with the vents unblocked", "In a closed plastic bin, to contain any sparks", "Under the pit table, out of everyone's way", "Stacked on top of each other, to save pit space"],
 				answer: 0,
 				explain: "Chargers can fail without ventilation, so put them where air circulates and don't block the battery's vents.",
-				ref: sm(7, "3.5.5"),
+				...sm(7, "3.5.5"),
 				core: "battery",
 			},
 			{
@@ -298,7 +299,7 @@ export const quizSections = [
 				options: ["Pry it out with tools", "Ask a teammate for help", "Loosen the mount's straps", "Check it for damage after"],
 				answer: 0,
 				explain: "Never use tools to remove a stuck battery. Bent terminals can leak.",
-				ref: sm(8, "3.5.6"),
+				...sm(8, "3.5.6"),
 				core: "battery",
 			},
 			{
@@ -306,7 +307,7 @@ export const quizSections = [
 				options: ["Thermal runaway, which can cause fires or explosions", "A slow drop in its voltage over the course of a season", "A memory effect that makes every charge a little shorter", "An acid leak, just like a lead-acid robot battery"],
 				answer: 0,
 				explain: "Misuse or abuse can cause thermal runaway, which can result in fires or explosions.",
-				ref: sm(8, "3.5.7"),
+				...sm(8, "3.5.7"),
 				topic: "lithium",
 			},
 			{
@@ -314,7 +315,7 @@ export const quizSections = [
 				options: ["Get away from it and call emergency services", "Pour a bucket of water on it to cool it down", "Wrap it in a towel and carry it outside quickly", "Unplug its charger and wait for it to burn out"],
 				answer: 0,
 				explain: "Fight a lithium fire only if it's very small and you're trained, since it can give off toxic smoke. Otherwise call local emergency authorities.",
-				ref: sm(8, "3.5.7"),
+				...sm(8, "3.5.7"),
 				topic: "lithium",
 			},
 		],
@@ -375,7 +376,7 @@ export const quizSections = [
 				options: ["Two", "One", "Four", "Six"],
 				answer: 0,
 				explain: "Before lifting, check that there are enough people to lift safely. Two people are preferred.",
-				ref: sm(13, "5.3.1"),
+				...sm(13, "5.3.1"),
 				topic: "lifting",
 			},
 			{
@@ -383,7 +384,7 @@ export const quizSections = [
 				options: ["With your legs, back straight, turning with your feet", "With your back, keeping your legs straight and locked", "Quickly, before it gets too heavy for your team to hold", "Twisting at the waist toward where the robot is going"],
 				answer: 0,
 				explain: "Lift with your legs, keeping your back straight. Don't twist: turn with your feet. Keep the robot close and lift together.",
-				ref: sm(13, "5.3.2"),
+				...sm(13, "5.3.2"),
 				topic: "lifting",
 			},
 			{
@@ -399,7 +400,7 @@ export const quizSections = [
 				options: ["Walk, with a spotter leading the way", "Run, so you clear the aisle quickly", "Push from behind with nobody in front", "Ride on the cart to steer it better"],
 				answer: 0,
 				explain: "Lead the cart with a spotter, and don't run.",
-				ref: sm(13, "5.4"),
+				...sm(13, "5.4"),
 				topic: "carts",
 			},
 			{
@@ -463,7 +464,7 @@ export const quizSections = [
 				options: ["A ladder, fully opened", "A sturdy pit table", "A chair someone holds", "Your robot cart"],
 				answer: 0,
 				explain: "Use ladders, fully opened. Don't climb on things not meant for it, like tables and chairs.",
-				ref: sm(15, "7.3.1"),
+				...sm(15, "7.3.1"),
 			},
 		],
 	},
@@ -475,7 +476,7 @@ export const quizSections = [
 				options: ["Lead-free solder", "Lead-tin solder", "Acid-core solder", "Silver solder paste"],
 				answer: 0,
 				explain: "Lead-free solder is highly recommended, used with an electrically heated iron or gun.",
-				ref: sm(9, "3.7"),
+				...sm(9, "3.7"),
 				topic: "soldering",
 			},
 			{
@@ -483,7 +484,7 @@ export const quizSections = [
 				options: ["Wash your hands with soap and water", "Nothing, if you used lead-free solder", "Wipe your hands on a clean shop rag", "Rinse the iron's tip under the tap"],
 				answer: 0,
 				explain: "Even lead-free solder can contain toxic ingredients, so wash your hands with soap and water afterward.",
-				ref: sm(9, "3.7"),
+				...sm(9, "3.7"),
 				topic: "soldering",
 			},
 			{
@@ -491,7 +492,7 @@ export const quizSections = [
 				options: ["In their labeled containers, apart from chemicals they react with", "In unlabeled bottles, sorted on a shelf by what color they are", "All together in one cabinet, so they're easy to find and grab", "In empty drink bottles, so they're easy to carry to events"],
 				answer: 0,
 				explain: "Keep chemicals in the manufacturer's labeled containers, store incompatible chemicals apart, and store flammables in non-flammable places.",
-				ref: sm(8, "3.6"),
+				...sm(8, "3.6"),
 			},
 		],
 	},

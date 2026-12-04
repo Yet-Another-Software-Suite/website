@@ -37,6 +37,14 @@ export interface Link {
 	external?: boolean;
 }
 
+export interface Source {
+	/** The document's title, like "FIRST Safety Manual". */
+	title: string;
+	/** Its publisher and version, like "FIRST, Rev. Sep. 2026". */
+	detail: string;
+	href: string;
+}
+
 interface Props {
 	/** The page's title, like "FRC Guidebook Quiz". */
 	title: string;
@@ -49,6 +57,8 @@ interface Props {
 	intro: string;
 	/** The primary button, usually the source to read. */
 	source: Link;
+	/** Every document the questions come from, listed under the intro with links. */
+	sources: Source[];
 	/** The second button, like a study guide. */
 	studyGuide?: Link;
 	sections: QuizSection[];
@@ -64,7 +74,7 @@ interface Props {
 	credit: string;
 }
 
-const { title, shortName, path, description, intro, source, studyGuide, sections, refPrefix, noRefText = "", coreGroups = [], closing, graduateClosing, credit } =
+const { title, shortName, path, description, intro, source, sources, studyGuide, sections, refPrefix, noRefText = "", coreGroups = [], closing, graduateClosing, credit } =
 	Astro.props;
 const questions = sections.flatMap((section) => section.questions.map((question) => ({ ...question, section: section.name })));
 const quickCount = Math.min(15, questions.length);
@@ -93,6 +103,17 @@ const quickCount = Math.min(15, questions.length);
 						{studyGuide.label}
 					</a>
 				)}
+			</div>
+			<div class="quiz-sources mt-8 text-left sm:text-center">
+				<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">Sources</p>
+				<ul class="space-y-1.5 text-sm text-dim">
+					{sources.map((doc) => (
+						<li>
+							<a href={doc.href} target="_blank" rel="noopener noreferrer" class="text-ink font-semibold underline underline-offset-2 hover:text-yass-600">{doc.title}</a>{" "}
+							<span class="text-faint">({doc.detail})</span>
+						</li>
+					))}
+				</ul>
 			</div>
 		</div>
 	</section>
