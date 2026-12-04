@@ -1,0 +1,254 @@
+---
+import { guidebookUrl, quizSections } from "../data/guidebookQuiz.js";
+import Layout from "../layouts/Layout.astro";
+
+const questions = quizSections.flatMap((section) =>
+	section.questions.map((question) => ({ ...question, section: section.name })),
+);
+const quickCount = 15;
+const studyGuideUrl = "/blog/frc-guidebook-study-guide";
+---
+
+<Layout
+	title="FRC Guidebook Quiz - Yet Another Software Suite"
+	description="Test what you learned from REV Robotics' FRC Guidebook V2.0: hardware, structure, motion, drivetrains, mechanisms and actuators."
+	url="https://yassrobotics.com/guidebook-quiz"
+>
+	<section class="py-16 sm:py-20 px-4 sm:px-6">
+		<div class="max-w-3xl mx-auto text-center">
+			<p class="font-mono text-xs uppercase tracking-wider text-faint mb-4">Study quiz</p>
+			<h1 class="text-4xl sm:text-5xl font-bold mb-4 sm:mb-6 text-yass-600">FRC Guidebook Quiz</h1>
+			<p class="text-base sm:text-lg text-dim leading-relaxed mb-8">
+				Test what you learned from REV Robotics'{" "}<strong class="text-ink">FRC Guidebook V2.0</strong>. Every answer explains why and points to the guidebook page it comes from.
+			</p>
+			<div class="flex flex-wrap justify-center gap-3">
+				<a
+					href={guidebookUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors"
+				>
+					Read the guidebook (PDF) &rarr;
+				</a>
+				<a
+					href={studyGuideUrl}
+					class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors"
+				>
+					Study guide
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="pb-16 sm:pb-24 px-4 sm:px-6">
+		<div class="max-w-3xl mx-auto">
+			<div class="quiz-bar sticky top-16 z-10 bg-graphite-panel border border-graphite-border rounded-sm p-4 mb-8 flex flex-wrap items-center justify-between gap-3">
+				<div class="flex flex-wrap gap-2" role="group" aria-label="Quiz length">
+					<button type="button" class="mode-btn" data-mode="quick" aria-pressed="true">Quick: {quickCount} questions</button>
+					<button type="button" class="mode-btn" data-mode="full" aria-pressed="false">Full: all {questions.length}</button>
+				</div>
+				<p class="font-mono text-sm text-ink" aria-live="polite">
+					Score <span id="score">0</span> / <span id="answered">0</span>{" "}<span class="text-faint">&middot; <span id="remaining">{quickCount}</span> to go</span>
+				</p>
+			</div>
+
+			<ol id="quiz" class="space-y-6" data-quick={quickCount}>
+				{questions.map((question, index) => (
+					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index}>
+						<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">
+							<span class="number"></span>{question.section}
+						</p>
+						<h2 class="font-bold text-ink text-lg mb-4">{question.q}</h2>
+						<div class="options grid gap-2">
+							{question.options.map((option, optionIndex) => (
+								<button type="button" class="option" data-correct={optionIndex === question.answer ? "true" : "false"}>
+									{option}
+								</button>
+							))}
+						</div>
+						<div class="feedback hidden mt-4 text-sm leading-relaxed" role="status">
+							<p class="verdict font-bold mb-1"></p>
+							<p class="text-dim">{question.explain}</p>
+							<p class="font-mono text-xs text-faint mt-2">
+								<a href={guidebookUrl} target="_blank" rel="noopener noreferrer" class="hover:text-yass-600 underline underline-offset-2">Guidebook page {question.page}</a>
+							</p>
+						</div>
+					</li>
+				))}
+			</ol>
+
+			<div id="results" class="hidden mt-10 bg-graphite-panel border border-yass-600 rounded-sm p-6 sm:p-8 text-center" aria-live="polite">
+				<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">Your score</p>
+				<p class="text-4xl sm:text-5xl font-bold text-yass-600 mb-3"><span id="final-score"></span></p>
+				<p id="final-message" class="text-dim mb-6"></p>
+				<div class="flex flex-wrap justify-center gap-3">
+					<button type="button" id="retry" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
+						Try again
+					</button>
+					<a href={studyGuideUrl} class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
+						Review the study guide
+					</a>
+				</div>
+			</div>
+
+			<p class="mt-10 text-xs text-faint text-center leading-relaxed">
+				This quiz was written by YASS to help teams study. The{" "}<a href={guidebookUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-yass-600">FRC Guidebook</a>{" "}is by REV Robotics, &copy; 2026 REV Robotics LLC.
+			</p>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	const quiz = document.getElementById("quiz") as HTMLOListElement;
+	const cards = Array.from(quiz.querySelectorAll<HTMLLIElement>(".question"));
+	const quickCount = Number(quiz.dataset.quick);
+	const scoreEl = document.getElementById("score")!;
+	const answeredEl = document.getElementById("answered")!;
+	const remainingEl = document.getElementById("remaining")!;
+	const results = document.getElementById("results")!;
+	const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".mode-btn"));
+	let mode = "quick";
+	let active: HTMLLIElement[] = [];
+
+	function shuffle<T>(items: T[]): T[] {
+		const copy = [...items];
+		for (let i = copy.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[copy[i], copy[j]] = [copy[j], copy[i]];
+		}
+		return copy;
+	}
+
+	function resetCard(card: HTMLLIElement) {
+		const options = card.querySelector(".options")!;
+		for (const button of shuffle(Array.from(options.children) as HTMLButtonElement[])) {
+			button.disabled = false;
+			button.classList.remove("is-correct", "is-wrong", "is-missed");
+			options.appendChild(button);
+		}
+		card.querySelector(".feedback")!.classList.add("hidden");
+		card.dataset.result = "";
+	}
+
+	function start() {
+		cards.forEach(resetCard);
+		active = mode === "quick" ? shuffle(cards).slice(0, quickCount) : cards;
+		for (const card of cards) card.hidden = !active.includes(card);
+		active.forEach((card, i) => {
+			card.querySelector(".number")!.textContent = `${i + 1}. `;
+			quiz.appendChild(card);
+		});
+		for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+		results.classList.add("hidden");
+		update();
+	}
+
+	function update() {
+		const answered = active.filter((card) => card.dataset.result);
+		const score = answered.filter((card) => card.dataset.result === "right").length;
+		scoreEl.textContent = String(score);
+		answeredEl.textContent = String(answered.length);
+		remainingEl.textContent = String(active.length - answered.length);
+		if (answered.length === active.length) {
+			const percent = Math.round((score / active.length) * 100);
+			document.getElementById("final-score")!.textContent = `${score} / ${active.length}`;
+			document.getElementById("final-message")!.textContent =
+				percent >= 90
+					? `${percent}%. Outstanding! You know this guidebook inside and out.`
+					: percent >= 70
+						? `${percent}%. Nice work! Check the explanations on the ones you missed, then try again.`
+						: `${percent}%. Great start! Read through the study guide and give it another go.`;
+			results.classList.remove("hidden");
+		}
+	}
+
+	quiz.addEventListener("click", (event) => {
+		const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".option");
+		if (!button || button.disabled) return;
+		const card = button.closest<HTMLLIElement>(".question")!;
+		const right = button.dataset.correct === "true";
+		for (const option of card.querySelectorAll<HTMLButtonElement>(".option")) {
+			option.disabled = true;
+			if (option.dataset.correct === "true") option.classList.add(right ? "is-correct" : "is-missed");
+		}
+		if (!right) button.classList.add("is-wrong");
+		card.dataset.result = right ? "right" : "wrong";
+		const feedback = card.querySelector(".feedback")!;
+		const verdict = feedback.querySelector(".verdict")!;
+		verdict.textContent = right ? "Correct!" : "Not quite. The correct answer is highlighted.";
+		verdict.className = `verdict font-bold mb-1 ${right ? "text-yass-600" : "text-red-500"}`;
+		feedback.classList.remove("hidden");
+		update();
+	});
+
+	for (const button of modeButtons) {
+		button.addEventListener("click", () => {
+			mode = button.dataset.mode!;
+			start();
+		});
+	}
+	document.getElementById("retry")!.addEventListener("click", () => {
+		start();
+		quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+
+	start();
+</script>
+
+<style>
+	.mode-btn {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 700;
+		padding: 0.5rem 0.9rem;
+		border-radius: 2px;
+		border: 1px solid var(--color-graphite-border);
+		color: var(--color-dim);
+		cursor: pointer;
+		transition: border-color 0.15s, color 0.15s;
+	}
+	.mode-btn:hover {
+		border-color: var(--color-yass-600);
+	}
+	.mode-btn[aria-pressed="true"] {
+		background: var(--color-yass-600);
+		border-color: var(--color-yass-600);
+		color: var(--color-on-accent);
+	}
+	.option {
+		text-align: left;
+		padding: 0.75rem 1rem;
+		border-radius: 2px;
+		border: 1px solid var(--color-graphite-border);
+		background: var(--color-graphite);
+		color: var(--color-ink);
+		cursor: pointer;
+		transition: border-color 0.15s, background 0.15s;
+	}
+	.option:hover:not(:disabled) {
+		border-color: var(--color-yass-600);
+	}
+	.option:focus-visible,
+	.mode-btn:focus-visible {
+		outline: 2px solid var(--color-yass-600);
+		outline-offset: 2px;
+	}
+	.option:disabled {
+		cursor: default;
+	}
+	.option.is-correct,
+	.option.is-missed {
+		border-color: var(--color-yass-600);
+		background: var(--color-yass-soft);
+		font-weight: 600;
+	}
+	.option.is-wrong {
+		border-color: #ef4444;
+		background: rgba(239, 68, 68, 0.08);
+	}
+	.question[hidden] {
+		display: none;
+	}
+</style>
