@@ -427,13 +427,6 @@ export const quizSections = [
 		name: "Pits and the Venue",
 		questions: [
 			{
-				q: "By when must an adult check your team in at Pit Administration?",
-				options: ["At least 90 minutes before qualifications", "Before the first practice match starts", "By the end of the first day of the event", "30 minutes before alliance selection begins"],
-				answer: 0,
-				explain: "An adult team member must check in at Pit Administration no later than 90 minutes before qualification matches start.",
-				...gm("E105", 150),
-			},
-			{
 				q: "Can you set up your own Wi-Fi network, like a phone hotspot, at an event?",
 				options: ["No, personal Wi-Fi isn't allowed", "Yes, if it's password protected", "Yes, but only on the 5 GHz band", "Only inside your own team's pit"],
 				answer: 0,

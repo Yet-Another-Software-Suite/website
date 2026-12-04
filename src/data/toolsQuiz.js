@@ -412,18 +412,18 @@ export const quizSections = [
 			{
 				"q": "Which picture shows the right way to hold a part for drilling on a drill press?",
 				"options": [
-					"A, held down by hand",
-					"B, clamped to the table",
+					"A, clamped to the table",
+					"B, held down by hand",
 					"Both are fine for small parts",
 					"Neither: let the bit hold it"
 				],
-				"answer": 1,
+				"answer": 0,
 				"explain": "Clamp the material to the drill press bed so it can't spin and hit you. Don't hold the work by hand while drilling.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 42",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44",
 				"keepOrder": true,
 				"image": "/quiz/tools/drill-press-hold.svg",
-				"imageAlt": "Two drill presses with a wooden part on the table. In A, a hand holds the part down. In B, a clamp holds the part to the table."
+				"imageAlt": "Two drill presses with a wooden part on the table. In A, a clamp holds the part to the table. In B, a hand reaches in from the right and holds the part down, its fingertips close to the bit."
 			},
 			{
 				"q": "When should you change the drilling depth or move the part?",
@@ -587,7 +587,7 @@ export const quizSections = [
 				"topic": "miter-hands",
 				"keepOrder": true,
 				"image": "/quiz/tools/miter-saw-hands.svg",
-				"imageAlt": "Two miter saws seen from the front, each cutting a board, with a hand holding the board down. In A, the hand is right next to the blade. In B, the hand is far from the blade, near the end of the board."
+				"imageAlt": "Two miter saws seen from the front, each cutting a board, with a hand holding the board down. In A, a hand reaches in from the left and its fingertips are right next to the blade. In B, a hand reaches in from the right and holds the far end of the board, well away from the blade."
 			},
 			{
 				"q": "How should you hold the part on a chop or compound miter saw?",
