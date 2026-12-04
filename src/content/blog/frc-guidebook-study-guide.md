@@ -3,7 +3,7 @@ title: "For builders and programmers: a study guide to REV's FRC Guidebook"
 sortDate: 2026-11-27T23:00:00Z
 excerpt: "Builders and programmers alike: REV Robotics' free FRC Guidebook V2.0 teaches how real robots are built, from the first bolt to the last motor. Here's a study guide for every section, and a quiz where a perfect score earns Rivet's certificate."
 image: "frc-guidebook-study-guide"
-imageAlt: "Rivet, the YASS frog mascot, wearing a yellow hard hat, standing between an orange traffic cone and an open book with a check mark"
+imageAlt: "Rivet, the YASS frog mascot, in his yellow Lead Robot Inspector cap, standing between an orange traffic cone and an open book with a check mark"
 ---
 
 Every robot that has ever won a match started as a pile of parts and a team that knew how to put them together. REV Robotics wrote down how, in the free **[FRC Guidebook V2.0](https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf)**: hardware, structure, motion, drivetrains, mechanisms and motors, in 41 pages.
