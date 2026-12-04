@@ -120,23 +120,29 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 			<div id="certificate-panel" class="hidden mt-10">
 				<div class="text-center mb-6">
-					<h2 class="text-2xl sm:text-3xl font-bold text-yass-600 mb-2">You earned Rivet's certificate!</h2>
-					<p class="text-dim">A perfect score. Type your name, then print it out and hang it in the shop.</p>
+					<h2 id="cert-heading" class="text-2xl sm:text-3xl font-bold text-yass-600 mb-2">You earned Rivet's certificate!</h2>
+					<p id="cert-intro" class="text-dim">A perfect score. Type your name, then print it out and hang it in the shop.</p>
 				</div>
 				<label for="cert-name-input" class="block font-mono text-xs uppercase tracking-wider text-faint mb-2">Your name</label>
 				<input id="cert-name-input" type="text" maxlength="40" placeholder="Your name" autocomplete="name" class="w-full mb-6 px-4 py-3 rounded-sm border border-graphite-border bg-graphite text-ink focus:outline-none focus:border-yass-600" />
 
+				<div id="cert-stage" class="cert-stage">
+				<button type="button" id="cert-exit" class="cert-exit font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-sm border border-white/40 text-white font-bold hover:border-white transition-colors">
+					Exit full screen
+				</button>
 				<div id="certificate" class="certificate">
 					<div class="cert-inner">
+						<img src="/quiz/graduate-seal.svg" alt="A gold seal reading 100, with green ribbons" style="--gw: 27; --gh: 32" class="cert-seal pixelated" />
 						<img id="cert-rivet" src={hardHatRivet.src} alt="Rivet, the YASS mascot, in a hard hat" style="--gw: 31; --gh: 36" class="cert-rivet pixelated" />
 						<div class="cert-body">
 						<p class="cert-kicker">Yet Another Software Suite</p>
-						<p class="cert-title">Certificate of Achievement</p>
-						<p class="cert-small">Rivet proudly presents this certificate to</p>
+						<p id="cert-title" class="cert-title">Certificate of Achievement</p>
+						<p id="cert-honors" class="cert-honors">With highest honors</p>
+						<p id="cert-presents" class="cert-small">Rivet proudly presents this certificate to</p>
 						<p id="cert-name" class="cert-name">Your name</p>
 						<p class="cert-small">for a perfect score of <strong id="cert-score"></strong> on the</p>
-						<p class="cert-award">FRC Guidebook Quiz</p>
-						<p class="cert-small">You know how robots are built. Go build something amazing.</p>
+						<p id="cert-award" class="cert-award">FRC Guidebook Quiz</p>
+						<p id="cert-closing" class="cert-small">You know how robots are built. Go build something amazing.</p>
 						<div class="cert-footer">
 							<div><p id="cert-date" class="cert-line"></p><p class="cert-label">Date</p></div>
 							<div><p class="cert-line cert-sign">Rivet</p><p class="cert-label">Rivet, YASS mascot</p></div>
@@ -144,10 +150,14 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 						</div>
 					</div>
 				</div>
+				</div>
 
 				<div class="flex flex-wrap justify-center gap-3 mt-6">
 					<button type="button" id="print-cert" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
 						Print certificate
+					</button>
+					<button type="button" id="full-cert" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
+						Full screen
 					</button>
 				</div>
 			</div>
@@ -288,11 +298,29 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 			badge.classList.toggle("hidden", !great);
 			document.getElementById("reward-rivet")!.classList.toggle("hidden", !great);
 			results.classList.remove("hidden");
-			if (great) celebrate(perfect ? 90 : 45);
+			if (great) celebrate(perfect ? 90 : 45, perfect && mode === "full");
 			const panel = document.getElementById("certificate-panel")!;
 			panel.classList.toggle("hidden", !perfect);
 			if (perfect) {
 				document.getElementById("cert-score")!.textContent = `${score} / ${active.length}`;
+				// The full round's perfect score earns the gold Graduate Diploma instead of the certificate.
+				document.getElementById("certificate")!.classList.toggle("is-graduate", graduate);
+				const text: Record<string, [string, string]> = {
+					"cert-heading": ["You graduated! Rivet's Graduate Diploma is yours.", "You earned Rivet's certificate!"],
+					"cert-intro": [
+						`Every one of the ${active.length} questions, right. Type your name, then print it out and hang it where the whole team can see it.`,
+						"A perfect score. Type your name, then print it out and hang it in the shop.",
+					],
+					"cert-title": ["Guidebook Graduate Diploma", "Certificate of Achievement"],
+					"cert-presents": ["Rivet proudly awards this diploma to", "Rivet proudly presents this certificate to"],
+					"cert-award": ["Full FRC Guidebook Quiz", "FRC Guidebook Quiz"],
+					"print-cert": ["Print diploma", "Print certificate"],
+					"cert-closing": [
+						"You know the whole guidebook, cover to cover. Go build something amazing, and teach a rookie what you know.",
+						"You know how robots are built. Go build something amazing.",
+					],
+				};
+				for (const [id, [grad, plain]] of Object.entries(text)) document.getElementById(id)!.textContent = graduate ? grad : plain;
 				document.getElementById("cert-date")!.textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 			}
 		}
@@ -379,16 +407,20 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 			start();
 		});
 	}
-	function celebrate(count: number) {
+	function celebrate(count: number, graduate = false) {
 		const box = document.getElementById("confetti")!;
 		box.replaceChildren();
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		const colors = ["#6bbf2d", "#87d54d", "#ffcd28", "#f57c20", "#2d6fbf", "#ffffff"];
+		// A graduate gets gold confetti, twice as much, in two waves.
+		const colors = graduate
+			? ["#ffcd28", "#ffe27a", "#c99a06", "#ffcd28", "#6bbf2d", "#ffffff"]
+			: ["#6bbf2d", "#87d54d", "#ffcd28", "#f57c20", "#2d6fbf", "#ffffff"];
+		if (graduate) count *= 2;
 		for (let i = 0; i < count; i++) {
 			const piece = document.createElement("span");
 			piece.style.left = `${Math.random() * 100}%`;
 			piece.style.background = colors[i % colors.length];
-			piece.style.animationDelay = `${Math.random() * 0.6}s`;
+			piece.style.animationDelay = `${Math.random() * 0.6 + (graduate && i % 2 ? 1.2 : 0)}s`;
 			piece.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
 			box.appendChild(piece);
 		}
@@ -413,6 +445,55 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		document.documentElement.classList.remove("printing-cert");
 	});
 	document.getElementById("print-cert")!.addEventListener("click", () => window.print());
+
+	// Full screen: show the certificate alone, landscape, as large as the screen allows.
+	const stage = document.getElementById("cert-stage")!;
+	const certificate = document.getElementById("certificate")!;
+	function fitCertificate() {
+		// On a portrait screen the certificate turns a quarter turn, so it stays landscape and fills the screen.
+		const portrait = window.innerHeight > window.innerWidth;
+		const long = portrait ? window.innerHeight : window.innerWidth;
+		const short = portrait ? window.innerWidth : window.innerHeight;
+		let width = Math.min(long - 32, ((short - 32) * 11) / 8.5);
+		// Leave room for the exit button when the certificate would reach the top corner.
+		if (portrait) width = Math.min(long - 128, ((short - 32) * 11) / 8.5);
+		else if ((long - width) / 2 < 200) width = Math.min(long - 32, ((short - 128) * 11) / 8.5);
+		certificate.style.transform = portrait ? "rotate(90deg)" : "";
+		const scale = width / 768; // The certificate's size on a desktop page.
+		certificate.style.width = `${width}px`;
+		certificate.style.setProperty("--cu", `${16 * scale}px`);
+		// Whole pixels per art pixel, so Rivet and the seal stay crisp.
+		certificate.style.setProperty("--rivet-px", `${Math.max(2, Math.floor(6 * scale))}px`);
+		certificate.style.setProperty("--seal-px", `${Math.max(2, Math.floor(4 * scale))}px`);
+	}
+	function enterFull() {
+		stage.classList.add("is-full");
+		certificate.classList.add("is-full");
+		document.documentElement.style.overflow = "hidden";
+		fitCertificate();
+		window.addEventListener("resize", fitCertificate);
+		// Real full screen where the browser allows it, turned sideways on phones that can be.
+		stage.requestFullscreen?.().then(() => (screen.orientation as any)?.lock?.("landscape")).catch(() => {});
+		document.getElementById("cert-exit")!.focus();
+	}
+	function exitFull() {
+		if (!stage.classList.contains("is-full")) return;
+		stage.classList.remove("is-full");
+		certificate.classList.remove("is-full");
+		for (const prop of ["width", "transform", "--cu", "--rivet-px", "--seal-px"]) certificate.style.removeProperty(prop);
+		document.documentElement.style.overflow = "";
+		window.removeEventListener("resize", fitCertificate);
+		if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+		document.getElementById("full-cert")!.focus();
+	}
+	document.getElementById("full-cert")!.addEventListener("click", enterFull);
+	document.getElementById("cert-exit")!.addEventListener("click", exitFull);
+	document.addEventListener("fullscreenchange", () => {
+		if (!document.fullscreenElement) exitFull();
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") exitFull();
+	});
 
 	document.getElementById("retry")!.addEventListener("click", () => {
 		start();
@@ -535,6 +616,8 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 	/* The certificate keeps light, print-friendly colors in both themes. */
 	.certificate {
+		--cu: 1rem;
+		font-size: var(--cu);
 		aspect-ratio: 11 / 8.5;
 		display: flex;
 		background: #ffffff;
@@ -547,100 +630,178 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 		flex: 1;
 		display: flex;
 		align-items: center;
-		gap: 2rem;
+		gap: calc(2 * var(--cu));
 		background: #fffdf6;
 		border: 3px solid #14181c;
-		padding: 2rem 2.5rem;
+		padding: calc(2 * var(--cu)) calc(2.5 * var(--cu));
+	}
+	.cert-inner {
+		position: relative;
+	}
+	.cert-seal,
+	.cert-honors {
+		display: none;
+	}
+	/* The full round's Graduate Diploma: gold where the certificate is green, a seal and an honors line. */
+	.certificate.is-graduate {
+		background-image: repeating-linear-gradient(45deg, #ffcd28 0 16px, #14181c 16px 32px);
+	}
+	.certificate.is-graduate .cert-inner {
+		border-color: #8a6200;
+		box-shadow: inset 0 0 0 6px #fffdf6, inset 0 0 0 8px #c99a06;
+		background: radial-gradient(ellipse at center, #fffdf6 55%, #fff4cf 100%);
+	}
+	.certificate.is-graduate .cert-seal {
+		display: block;
+		position: absolute;
+		bottom: calc(1.25 * var(--cu));
+		left: calc(1.25 * var(--cu));
+		width: calc(var(--gw) * var(--seal-px, 4px));
+		height: calc(var(--gh) * var(--seal-px, 4px));
+	}
+	.certificate.is-graduate .cert-honors {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: calc(0.8 * var(--cu));
+		font-weight: 700;
+		letter-spacing: 0.25em;
+		text-transform: uppercase;
+		color: #8a6200;
+		margin: -calc(0.75 * var(--cu)) 0 calc(1 * var(--cu));
+	}
+	.certificate.is-graduate .cert-kicker,
+	.certificate.is-graduate .cert-name,
+	.certificate.is-graduate .cert-sign {
+		color: #8a6200;
 	}
 	.cert-rivet {
 		flex: none;
-		width: calc(var(--gw) * 6px);
-		height: calc(var(--gh) * 6px);
+		width: calc(var(--gw) * var(--rivet-px, 6px));
+		height: calc(var(--gh) * var(--rivet-px, 6px));
 	}
 	.cert-body {
 		flex: 1;
 		text-align: center;
 	}
 	@media (max-width: 640px) {
-		.certificate {
+		.certificate:not(.is-full) {
 			aspect-ratio: auto;
 		}
-		.cert-inner {
+		.certificate:not(.is-full) .cert-inner {
 			flex-direction: column;
-			gap: 1rem;
-			padding: 1.5rem 1rem;
+			gap: calc(1 * var(--cu));
+			padding: calc(1.5 * var(--cu)) calc(1 * var(--cu));
 		}
-		.cert-rivet {
+		.certificate:not(.is-full) .cert-rivet {
 			width: calc(var(--gw) * 4px);
 			height: calc(var(--gh) * 4px);
+		}
+		.certificate.is-graduate:not(.is-full) .cert-seal {
+			position: static;
+			order: -1;
+			width: calc(var(--gw) * 2px);
+			height: calc(var(--gh) * 2px);
 		}
 	}
 	.cert-kicker {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: calc(0.75 * var(--cu));
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
 		color: #457c1d;
-		margin-bottom: 0.5rem;
+		margin-bottom: calc(0.5 * var(--cu));
 	}
 	.cert-title {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: clamp(1.5rem, 4vw, 2.4rem);
+		font-size: clamp(calc(1.5 * var(--cu)), 4vw, calc(2.4 * var(--cu)));
 		text-transform: uppercase;
-		margin-bottom: 1.25rem;
+		line-height: 1.2;
+		margin-bottom: calc(1.25 * var(--cu));
 	}
 	.cert-small {
 		color: #4a5260;
-		font-size: 0.95rem;
+		font-size: calc(0.95 * var(--cu));
 	}
 	.cert-name {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: clamp(1.6rem, 5vw, 2.6rem);
+		font-size: clamp(calc(1.6 * var(--cu)), 5vw, calc(2.6 * var(--cu)));
 		color: #2e5313;
 		border-bottom: 2px solid #14181c;
 		display: inline-block;
 		min-width: 60%;
-		margin: 0.5rem 0 1rem;
-		padding: 0 1rem 0.25rem;
+		margin: calc(0.5 * var(--cu)) 0 calc(1 * var(--cu));
+		padding: 0 calc(1 * var(--cu)) calc(0.25 * var(--cu));
 		overflow-wrap: anywhere;
 	}
 	.cert-award {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 1.4rem;
-		margin: 0.25rem 0 1rem;
+		font-size: calc(1.4 * var(--cu));
+		margin: calc(0.25 * var(--cu)) 0 calc(1 * var(--cu));
 	}
 	.cert-footer {
 		display: flex;
 		justify-content: space-around;
-		gap: 1.5rem;
-		margin-top: 2rem;
+		gap: calc(1.5 * var(--cu));
+		margin-top: calc(2 * var(--cu));
 	}
 	.cert-footer > div {
-		min-width: 9rem;
+		min-width: calc(9 * var(--cu));
 	}
 	.cert-line {
 		border-bottom: 1px solid #14181c;
-		padding-bottom: 0.25rem;
-		min-height: 1.75rem;
+		padding-bottom: calc(0.25 * var(--cu));
+		min-height: calc(1.75 * var(--cu));
 		font-weight: 600;
 	}
 	.cert-sign {
 		font-family: var(--font-pixel);
-		font-size: 0.85rem;
+		font-size: calc(0.85 * var(--cu));
 		color: #2e5313;
 	}
 	.cert-label {
 		font-family: var(--font-mono);
-		font-size: 0.7rem;
+		font-size: calc(0.7 * var(--cu));
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		color: #6b7280;
-		margin-top: 0.35rem;
+		margin-top: calc(0.35 * var(--cu));
 	}
 
+	/* Full screen: the landscape certificate as big as the screen allows, on a dark stage.
+	   Script sets its width, --cu, and whole-pixel sprite sizes so the pixel art stays crisp. */
+	.cert-stage.is-full {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #14181c;
+	}
+	.certificate.is-full {
+		flex: none;
+	}
+	.certificate.is-full .cert-title {
+		font-size: calc(2.4 * var(--cu));
+	}
+	.certificate.is-full.is-graduate .cert-title {
+		font-size: calc(2 * var(--cu));
+	}
+	.certificate.is-full .cert-name {
+		font-size: calc(2.6 * var(--cu));
+	}
+	.cert-exit {
+		display: none;
+	}
+	.cert-stage.is-full .cert-exit {
+		display: block;
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+	}
 	@media print {
 		@page {
 			size: landscape;
