@@ -54,7 +54,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 			<ol id="quiz" class="space-y-6" data-quick={quickCount}>
 				{questions.map((question, index) => (
-					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core}>
+					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core} data-keep-order={question.keepOrder ? "true" : undefined}>
 						<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">
 							<span class="number"></span>{question.section}
 						</p>
@@ -184,7 +184,9 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 	function resetCard(card: HTMLLIElement) {
 		const options = card.querySelector(".options")!;
-		for (const button of shuffle(Array.from(options.children) as HTMLButtonElement[])) {
+		const buttons = Array.from(options.children) as HTMLButtonElement[];
+		// Lettered answers (A, B, C) stay in order; shuffling them doesn't help.
+		for (const button of card.dataset.keepOrder ? buttons : shuffle(buttons)) {
 			button.disabled = false;
 			button.classList.remove("is-correct", "is-wrong", "is-missed", "is-selected");
 			button.setAttribute("aria-pressed", "false");

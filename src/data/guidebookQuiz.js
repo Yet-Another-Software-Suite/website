@@ -4,6 +4,7 @@
 // `answer` is the index of the correct option.
 // `core` groups ("gears": the Gearbox Ratios chart, "screws": hardware identification):
 // every quick round gets one question from each group.
+// `keepOrder: true` keeps the options in order, for lettered answers like A, B, C.
 // `image` is a picture in public/quiz/, shown above the answers, with its `imageAlt`.
 export const guidebookUrl = "https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf";
 
@@ -46,6 +47,7 @@ export const quizSections = [
 				image: "/quiz/screw-lineup.svg",
 				imageAlt: "Three screws labeled A, B and C. A has a tall round head, B has a six-sided head, C has a low rounded dome head",
 				options: ["A", "B", "C", "None of them"],
+				keepOrder: true,
 				answer: 2,
 				explain: "C is the button head, with its low dome. A is a socket head cap screw and B is a hex cap screw.",
 				page: "4",
