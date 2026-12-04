@@ -1,14 +1,50 @@
-# yassrobotics.com
+<h1 align="center">yassrobotics.com</h1>
 
-The website for Yet Another Software Suite, built with [Astro](https://astro.build). Every push to `main` builds the site and deploys it to [yassrobotics.com](https://yassrobotics.com) with GitHub Pages.
+<p align="center"><b>The website for Yet Another Software Suite</b><br>
+Our libraries, our teams and our blog, in one place.</p>
+
+<p align="center">
+  <a href="https://github.com/Yet-Another-Software-Suite/website/actions/workflows/astro.yml"><img src="https://github.com/Yet-Another-Software-Suite/website/actions/workflows/astro.yml/badge.svg" alt="Deploy"></a>
+  <a href="https://astro.build"><img src="https://img.shields.io/badge/built%20with-Astro-bc52ee" alt="Built with Astro"></a>
+</p>
+
+<p align="center">
+  <a href="https://yassrobotics.com"><b>yassrobotics.com</b></a> ·
+  <a href="https://yassrobotics.com/blog"><b>Blog</b></a> ·
+  <a href="https://yassrobotics.com/projects">Projects</a> ·
+  <a href="https://yassrobotics.com/teams">Team YASS</a> ·
+  <a href="https://discord.gg/yass">Discord</a>
+</p>
+
+---
+
+This is the source of [yassrobotics.com](https://yassrobotics.com): the home of YAGSL, YAMS, YALL and YAMG, the teams behind them, and the YASS blog. It's a static [Astro](https://astro.build) site, styled with Tailwind CSS. Every push to `main` builds it and deploys it with GitHub Pages.
+
+<p align="center">
+  <img src=".github/assets/website-home.png" width="900" alt="The yassrobotics.com home page: Yet Another Software Suite in green pixel letters, the buttons to browse GitHub, see the libraries and join the Discord, the 4 libraries, 500+ teams and 100% open source stats, and Rivet the frog mascot.">
+</p>
 
 ## Running it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer, which Astro 7 requires.
 
 ```bash
 npm install
 npm run dev     # a live preview at http://localhost:4321 that updates as you edit
 npm run build   # the production build, into dist/. Run it before you push: it fails on a bad post.
 ```
+
+## Where everything lives
+
+| Path | What's there |
+| --- | --- |
+| [`src/pages/`](src/pages) | One file per page. `about.astro` is `/about`, and `blog/[slug].astro` draws every post. |
+| [`src/content/blog/`](src/content/blog) | The blog posts, one Markdown file each. |
+| [`src/assets/blog/`](src/assets/blog) | The posts' photos, a folder per post. |
+| [`src/data/`](src/data) | The projects, teams and merch the pages list, and the blog's header images. |
+| [`src/components/`](src/components) and [`src/layouts/`](src/layouts) | The navigation bar, footer, theme toggle and social feeds. |
+| [`src/styles/global.css`](src/styles/global.css) | The colors, fonts and shared styles, for both the light and dark themes. |
+| [`astro.config.mjs`](astro.config.mjs) | The site's settings, including its [page aliases](#page-aliases). |
 
 ## Adding a blog post
 
