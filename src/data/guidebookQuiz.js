@@ -150,10 +150,10 @@ export const quizSections = [
 		name: "Structure",
 		questions: [
 			{
-				q: "MAXTube's #10 clearance holes are spaced on what pitch?",
+				q: "REV's MAXTube has #10 clearance holes spaced on what pitch?",
 				options: ["1/4in", "1/2in", "1in", "2in"],
 				answer: 1,
-				explain: "All 1in and smaller sides of MAXTube have #10 clearance holes on a 1/2in pitch.",
+				explain: "All 1in and smaller sides of REV's MAXTube have #10 clearance holes on a 1/2in pitch. Other brands of patterned extrusion use their own patterns, so check that your parts match.",
 				page: "6",
 			},
 			{
@@ -164,7 +164,7 @@ export const quizSections = [
 				page: "5",
 			},
 			{
-				q: "Why does the ION Build System have 3-4-5 brackets?",
+				q: "Why does REV's ION Build System have 3-4-5 brackets?",
 				options: [
 					"They are lighter than 45 degree brackets",
 					"So the holes on all three sides of a right triangle stay on pitch",
@@ -179,7 +179,7 @@ export const quizSections = [
 				q: "What can happen if you over-tighten a bolt through a tube?",
 				options: ["The tube can crush or deform", "The bolt gets stronger", "The tube moves onto pitch", "Nothing, tighter is always better"],
 				answer: 0,
-				explain: "Over-tightening can crush the tube. For heavy-duty joints, support the tube from the inside, like with a MAXTube Internal Support.",
+				explain: "Over-tightening can crush the tube. For heavy-duty joints, support the tube from the inside, like with REV's MAXTube Internal Support.",
 				page: "10",
 			},
 			{
@@ -233,7 +233,7 @@ export const quizSections = [
 				page: "12",
 			},
 			{
-				q: "The 15T spline shaft has what outer diameter, which matches motor outputs like the NEO 2.0?",
+				q: "The 15T spline shaft has what outer diameter, which matches motor outputs like REV's NEO 2.0?",
 				options: ["1/2in", "8mm", "13.75mm", "1.125in"],
 				answer: 1,
 				explain: "15T spline is 8mm across and spreads the load over 15 teeth.",
@@ -266,10 +266,10 @@ export const quizSections = [
 				page: "16",
 			},
 			{
-				q: "What pitch do RT25 belts have?",
+				q: "What pitch do REV's RT25 belts have?",
 				options: ["5mm, like HTD belts", "1/4in, the same as #25 chain", "1/2in", "3/8in"],
 				answer: 1,
-				explain: "RT25 belts share #25 chain's 1/4in pitch, so the two can be swapped 1:1 on the MAX Pattern.",
+				explain: "RT25 belts share #25 chain's 1/4in pitch, so the two can be swapped 1:1 on REV's MAX Pattern.",
 				page: "17",
 			},
 			{
@@ -280,7 +280,7 @@ export const quizSections = [
 				page: "17",
 			},
 			{
-				q: "Two ION gears fit 2in center-to-center on the MAX Pattern when their teeth add up to:",
+				q: "Two of REV's ION gears fit 2in center-to-center on REV's MAX Pattern when their teeth add up to:",
 				options: ["60", "72", "80", "100"],
 				answer: 2,
 				explain: "Any two ION gears that add up to 80 teeth, like 20T + 60T or 40T + 40T, sit 2in apart on the MAX Pattern.",
@@ -299,7 +299,7 @@ export const quizSections = [
 		name: "Gearboxes",
 		questions: [
 			{
-				q: "In a MAXPlanetary (or any planetary) gearbox, where does the highest ratio cartridge go?",
+				q: "In REV's MAXPlanetary (or any stackable planetary gearbox), where does the highest ratio cartridge go?",
 				options: [
 					"Next to the output shaft",
 					"Next to the motor, with the rest in descending order",
@@ -318,7 +318,7 @@ export const quizSections = [
 				page: "19",
 			},
 			{
-				q: "On the guidebook's Gearbox Ratios chart, which mechanisms use the lowest gear ratios, about 1:1 to 5:1?",
+				q: "On the guidebook's Gearbox Ratios chart for REV's NEO 2.0 and MAXPlanetary, which mechanisms use the lowest gear ratios, about 1:1 to 5:1?",
 				options: ["Intakes and flywheels", "Drivetrains", "Elevators and arms", "Turrets"],
 				answer: 0,
 				explain: "Intakes and flywheels need speed more than torque, so they sit at the low end of the chart, from 1:1 to about 5:1.",
@@ -326,7 +326,7 @@ export const quizSections = [
 				core: "gears",
 			},
 			{
-				q: "On the Gearbox Ratios chart, which mechanisms need the highest ratios, from about 10:1 up to 100:1 and beyond?",
+				q: "On the guidebook's Gearbox Ratios chart for REV's NEO 2.0 and MAXPlanetary, which mechanisms need the highest ratios, from about 10:1 up to 100:1 and beyond?",
 				options: ["Intakes and flywheels", "Drivetrains", "Elevators and arms", "Conveyors"],
 				answer: 2,
 				explain: "Elevators and arms lift weight against gravity, so they need the most torque and the highest ratios.",
@@ -334,10 +334,10 @@ export const quizSections = [
 				core: "gears",
 			},
 			{
-				q: "What range does the Gearbox Ratios chart suggest for a drivetrain?",
+				q: "What range does the guidebook's Gearbox Ratios chart suggest for a drivetrain driven by REV's NEO 2.0 and MAXPlanetary?",
 				options: ["About 1:1 to 5:1", "About 4:1 to 13:1", "About 10:1 to 100:1", "Exactly 100:1"],
 				answer: 1,
-				explain: "Drivetrains sit in the middle of the chart, about 4:1 to 13:1, trading some speed for the torque to push.",
+				explain: "Drivetrains sit in the middle of the chart, about 4:1 to 13:1, trading some speed for the torque to push. Other motors and gearboxes have their own best ranges.",
 				page: "19",
 				core: "gears",
 			},
@@ -345,7 +345,7 @@ export const quizSections = [
 				q: "Moving right on the Gearbox Ratios chart, from 5:1 to 20:1, gives a mechanism:",
 				options: ["More speed and less torque", "More torque and less speed", "More speed and more torque", "No change"],
 				answer: 1,
-				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The ranges are for a NEO 2.0, so check your motor's load ratings too.",
+				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The chart's ranges are for REV's NEO 2.0 and MAXPlanetary, so check your own motor's load ratings too.",
 				page: "19",
 				core: "gears",
 			},

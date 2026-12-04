@@ -37,8 +37,8 @@ The frame everything else hangs on. A strong structure is why a robot still driv
 - **Patterned extrusion** has a fixed grid of holes. Great for drivetrains and fast iteration.
 - **T-slot extrusion** lets brackets go anywhere and is good for linear motion.
 - **Plain stock** gives you the most freedom, but needs precise machining.
-- **MAXTube** holes are #10 clearance on a **1/2in pitch**.
-- **3-4-5 brackets** keep every hole of a right triangle on pitch. A 45-45-90 triangle can't.
+- **REV's MAXTube** has #10 clearance holes on a **1/2in pitch**. Other brands use their own patterns.
+- **REV's 3-4-5 brackets** keep every hole of a right triangle on pitch. A 45-45-90 triangle can't.
 - **Don't over-tighten** a bolt through a tube. It can crush.
 - **Polycarbonate** doesn't conduct electricity, so it's ideal for mounting electronics. The rules require wiring and electronics to be electrically isolated from the frame (2026 rule R611).
 - **Bumpers:** the guidebook says 3/4in plywood is often required. The 2026 rules are more open: any backing at least 4.5in tall works, with at least 2.25in of foam padding (R402). Plywood is still the classic choice.
@@ -54,20 +54,20 @@ This is where a spinning motor becomes a robot that does something. It's also ex
 - **1/2in hex** is the most common shaft in FRC.
 - **Rounded hex** has its corners rounded to 13.75mm so it slides into parts easily.
 - **D-shafts** rely on set screws, which can fail under high torque. Avoid them.
-- **15T spline** is 8mm across, like a NEO 2.0's output.
+- **15T spline** is 8mm across, like REV's NEO 2.0 output.
 
 **Chain, belts and gears:**
 
 - **Chain** is best over long distances. #25 and #35 are the common sizes. It should not be tight, but not loose enough to skip.
-- **Belts** are smooth and light, but come in fixed sizes. RT25 belts share #25 chain's 1/4in pitch.
+- **Belts** are smooth and light, but come in fixed sizes. REV's RT25 belts share #25 chain's 1/4in pitch.
 - **Gears** are compact and can reverse the direction of rotation.
 
 **Formulas to know:**
 
-- Links of #25 chain (or teeth on an RT25 belt) = (center-to-center distance x 8) + teeth on one sprocket. For 4in and 24T: (4 x 8) + 24 = **56**.
+- For two same-size sprockets, links of #25 chain (or teeth on one of REV's RT25 belts) = (center-to-center distance x 8) + teeth on one sprocket. For 4in and 24T: (4 x 8) + 24 = **56**.
 - Pitch diameter = module x teeth.
 - Center-to-center distance = half of one pitch diameter + half of the other.
-- Two ION gears that add up to **80 teeth** sit 2in apart on the MAX Pattern.
+- Two of REV's ION gears that add up to **80 teeth** sit 2in apart on REV's MAX Pattern.
 
 ## Gearboxes (page 19)
 
