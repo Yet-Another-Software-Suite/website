@@ -2,7 +2,7 @@
 // its Machine Guarding eTool and its regulations (29 CFR 1910). Every cited phrase was checked against
 // OSHA's text, and each link opens the source at the page it cites. The fields are described on
 // QuizQuestion in src/components/Quiz.astro.
-// `core` groups ("grinders", "saws"): every quick round asks one grinder and one saw question.
+// `core` group "hands": every quick round asks one question on keeping your hands clear. "grinders" keeps it to one grinder question.
 // OSHA writes for employers and employees; these are phrased for students in a shop.
 export const quizSections = [
 	{
@@ -163,7 +163,7 @@ export const quizSections = [
 		]
 	},
 	{
-		"name": "Electricity and Cords",
+		"name": "Electrical Problems",
 		"questions": [
 			{
 				"q": "Why must you never cut the third prong off a plug?",
@@ -454,7 +454,7 @@ export const quizSections = [
 		]
 	},
 	{
-		"name": "Saws",
+		"name": "Band Saws and Jigsaws",
 		"questions": [
 			{
 				"q": "What's the most common cause of band saw injuries?",
@@ -468,7 +468,6 @@ export const quizSections = [
 				"explain": "Contact with the blade is the most common cause of injury, and a band saw can't be completely guarded.",
 				"ref": "OSHA Machine Guarding eTool, Band Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/band",
-				"core": "saws",
 				"topic": "band-saw"
 			},
 			{
@@ -483,7 +482,6 @@ export const quizSections = [
 				"explain": "Set the adjustable guard as close as possible to the stock being cut, so as little blade as possible is exposed.",
 				"ref": "OSHA Machine Guarding eTool, Band Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/band",
-				"core": "saws",
 				"topic": "band-saw",
 				"keepOrder": true,
 				"image": "/quiz/tools/band-saw-guard.svg",
@@ -501,7 +499,6 @@ export const quizSections = [
 				"explain": "Don't retrieve material until the blade has stopped.",
 				"ref": "OSHA Machine Guarding eTool, Band Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/band",
-				"core": "saws",
 				"topic": "band-saw"
 			},
 			{
@@ -515,36 +512,7 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Don't force a wide blade around a small radius; use a narrow blade for sharp turns.",
 				"ref": "OSHA Machine Guarding eTool, Hand-Held Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld",
-				"core": "saws"
-			},
-			{
-				"q": "What should a miter saw's blade guard do?",
-				"options": [
-					"Adjust itself to the thickness of the material",
-					"Stay locked open for the whole cut, so you can see",
-					"Lift off completely for parts that are thin",
-					"Stay fixed at one height for every cut you make"
-				],
-				"answer": 0,
-				"explain": "The miter saw's guard must automatically adjust itself to the thickness of the material.",
-				"ref": "OSHA Machine Guarding eTool, Miter Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter",
-				"core": "saws"
-			},
-			{
-				"q": "A chop saw's guard is slow to come back down. What do you do?",
-				"options": [
-					"Adjust or repair it right away",
-					"Push it down by hand each cut",
-					"Keep using it; it still closes",
-					"Tape it in the down position"
-				],
-				"answer": 0,
-				"explain": "If a guard seems slow to return to its normal position, adjust or repair it immediately.",
-				"ref": "OSHA Machine Guarding eTool, Chop Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop",
-				"core": "saws"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld"
 			},
 			{
 				"q": "Using a jigsaw, where else can the blade cut you?",
@@ -557,8 +525,7 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Contact with the blade can also happen below the stock being cut.",
 				"ref": "OSHA Machine Guarding eTool, Hand-Held Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld",
-				"core": "saws"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld"
 			},
 			{
 				"q": "When should a dull saw blade be replaced?",
@@ -571,8 +538,295 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Dull or badly tensioned saws must be removed before they start to make the material stick, jam or kick back.",
 				"ref": "29 CFR 1910.213(s)(1)",
-				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.213",
-				"core": "saws"
+				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.213"
+			}
+		]
+	},
+	{
+		"name": "Compound Miter Saws",
+		"questions": [
+			{
+				"q": "What is a compound miter saw?",
+				"options": [
+					"A chop saw that can make bevel cuts as well as miter cuts",
+					"A table saw with a sliding fence for cutting angles",
+					"A band saw that tilts so it can cut compound curves",
+					"A hand-held circular saw clamped onto a miter box"
+				],
+				"answer": 0,
+				"explain": "A chop saw is a circular saw on a spring-loaded pivoting arm. Compound miter saws are chop saws that can also make bevel cuts as well as miter cuts.",
+				"ref": "OSHA Machine Guarding eTool, Chop Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+			},
+			{
+				"q": "How do most serious miter saw injuries happen?",
+				"options": [
+					"Your hand slips off the part while you push into the blade",
+					"The blade breaks apart and flies out of the guard",
+					"The saw tips over when the arm is pulled down",
+					"The part shoots out the back of the saw"
+				],
+				"answer": 0,
+				"explain": "The operator's hands may slip off the stock while pushing into the blade, causing severe cuts and amputations. Hands too close to the blade cause them too.",
+				"ref": "OSHA Machine Guarding eTool, Miter Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter",
+				"topic": "miter-hands"
+			},
+			{
+				"q": "Which picture shows a safe place for your hand while cutting on a miter saw?",
+				"options": [
+					"A, right next to the blade",
+					"B, far from the blade",
+					"Both, if you hold the part tight",
+					"Neither: hold the part in the air"
+				],
+				"answer": 1,
+				"explain": "Keep your hands at a safe distance from the blade during the cut.",
+				"ref": "OSHA Machine Guarding eTool, Miter Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter",
+				"topic": "miter-hands",
+				"keepOrder": true,
+				"image": "/quiz/tools/miter-saw-hands.svg",
+				"imageAlt": "Two miter saws seen from the front, each cutting a board, with a hand holding the board down. In A, the hand is right next to the blade. In B, the hand is far from the blade, near the end of the board."
+			},
+			{
+				"q": "How should you hold the part on a chop or compound miter saw?",
+				"options": [
+					"Against the fence with one hand, the other hand on the saw's handle",
+					"Up off the base with both hands, while a teammate pulls the saw down",
+					"Loose on the base, so it can move out of the blade's way",
+					"In one hand, held out past the end of the base for a better view"
+				],
+				"answer": 0,
+				"explain": "Clamp the part to the fence with one hand and work the saw with the other: one hand secures the material, and the other stays firmly on the handle.",
+				"ref": "OSHA Machine Guarding eTool, Chop Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+			},
+			{
+				"q": "Which blades may you put on a chop or compound miter saw?",
+				"options": [
+					"Only the recommended size, rated for the saw's RPM",
+					"Any blade that fits on the saw's arbor",
+					"Any blade, if the guard still closes",
+					"Only blades a little bigger than stock"
+				],
+				"answer": 0,
+				"explain": "Use only blades of the recommended size and RPM rating.",
+				"ref": "OSHA Machine Guarding eTool, Chop Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+			},
+			{
+				"q": "What should you always wear when using a miter saw?",
+				"options": [
+					"Eye and face protection",
+					"Cut-resistant gloves",
+					"A long-sleeved apron",
+					"Nothing extra at all"
+				],
+				"answer": 0,
+				"explain": "Always wear eye and face protection at a miter saw.",
+				"ref": "OSHA Machine Guarding eTool, Miter Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter"
+			},
+			{
+				"q": "What should a miter saw's blade guard do?",
+				"options": [
+					"Adjust itself to the thickness of the material",
+					"Stay locked open for the whole cut, so you can see",
+					"Lift off completely for parts that are thin",
+					"Stay fixed at one height for every cut you make"
+				],
+				"answer": 0,
+				"explain": "The miter saw's guard must automatically adjust itself to the thickness of the material.",
+				"ref": "OSHA Machine Guarding eTool, Miter Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter"
+			},
+			{
+				"q": "A chop saw's guard is slow to come back down. What do you do?",
+				"options": [
+					"Adjust or repair it right away",
+					"Push it down by hand each cut",
+					"Keep using it; it still closes",
+					"Tape it in the down position"
+				],
+				"answer": 0,
+				"explain": "If a guard seems slow to return to its normal position, adjust or repair it immediately.",
+				"ref": "OSHA Machine Guarding eTool, Chop Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+			}
+		]
+	},
+	{
+		"name": "Mills",
+		"questions": [
+			{
+				"q": "When may you measure a part that's still clamped on the mill?",
+				"options": [
+					"Only once the cutter has stopped",
+					"While it spins, if you move slowly",
+					"Any time the table isn't moving",
+					"While it spins, if you wear gloves"
+				],
+				"answer": 0,
+				"explain": "Measuring the part, or loading and unloading it, while the cutter is still rotating is a frequent cause of milling machine amputations.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 43",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=45",
+				"topic": "mill-stopped"
+			},
+			{
+				"q": "You switch the mill off to swap a part. When is it safe to reach in?",
+				"options": [
+					"Only once the cutter has completely stopped turning",
+					"As soon as the switch is off, since the power is cut",
+					"Once the motor sounds quieter than it did before",
+					"Right away, as long as you're quick about it"
+				],
+				"answer": 0,
+				"explain": "In one OSHA case, a worker shut a mill off and started replacing parts while the cutter was still moving, and lost three fingers.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 43",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=45",
+				"topic": "mill-stopped"
+			},
+			{
+				"q": "Should you wear gloves while running the mill?",
+				"options": [
+					"No, a glove can catch in the cutter and pull your hand in",
+					"Yes, to protect your hands from hot chips",
+					"Yes, but only tight-fitting leather ones",
+					"Only when you're cutting aluminum parts"
+				],
+				"answer": 0,
+				"explain": "Don't wear gloves, jewelry or loose clothing on a mill, and tie long hair back. In one OSHA case, the cutter caught a glove's tip and pulled the hand in.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 44",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46"
+			},
+			{
+				"q": "How should you clear chips from around the mill's cutter?",
+				"options": [
+					"With the machine stopped, never reaching around a moving cutter",
+					"By hand, while the cutter is still spinning, if you're careful",
+					"With a rag held lightly against the moving cutter",
+					"By reaching around the cutter from behind it, away from the teeth"
+				],
+				"answer": 0,
+				"explain": "Never reach around the cutter to remove chips while the machine is in motion.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 44",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46"
+			},
+			{
+				"q": "You're tightening the mill vise. Which way should your force on the handle go?",
+				"options": [
+					"Away from the cutter",
+					"Toward the cutter",
+					"Straight down on it",
+					"Either way is fine"
+				],
+				"answer": 0,
+				"explain": "Set up the vise so you push or pull away from the cutter. If your hand slips, it moves away from the cutter, not into it.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 44",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46"
+			}
+		]
+	},
+	{
+		"name": "Table Saws",
+		"questions": [
+			{
+				"q": "What is kickback on a table saw?",
+				"options": [
+					"The blade catches the part and throws it back at you",
+					"The saw jumping forward off the bench when it starts",
+					"The blade bouncing up out of the cut partway through",
+					"The motor stalling and restarting partway through a cut"
+				],
+				"answer": 0,
+				"explain": "Kickback happens when the blade catches the stock and throws it back toward the operator. It's more likely when ripping, with a blade at the wrong height, or with a poorly kept blade.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
+				"topic": "kickback"
+			},
+			{
+				"q": "The picture shows a table saw from above, set up to rip a board. Where should you stand?",
+				"options": [
+					"A, directly behind the blade, in line with it",
+					"B, to the side of the blade",
+					"Either spot, as long as you hold the board tight",
+					"Neither: stand behind the fence"
+				],
+				"answer": 1,
+				"explain": "Stand to the side of the saw blade, out of the path a kicked-back part would take.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
+				"keepOrder": true,
+				"image": "/quiz/tools/table-saw-stance.svg",
+				"imageAlt": "A table saw seen from above, with the blade in the middle of the table, a rip fence on the right, and a board against the fence. Spot A is in front of the saw, directly in line with the blade. Spot B is in front of the saw, to the left of the blade."
+			},
+			{
+				"q": "What does a table saw's spreader do?",
+				"options": [
+					"Keeps the cut open so the part can't pinch the blade",
+					"Spreads the sawdust away from the blade and the fence",
+					"Holds the part tight against the fence while you push",
+					"Widens the cut so a thicker blade can be used"
+				],
+				"answer": 0,
+				"explain": "On a ripsaw, a spreader keeps the material from squeezing the blade and kicking back. Anti-kickback fingers hold the stock down if it does.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
+				"topic": "kickback"
+			},
+			{
+				"q": "How should you feed a small piece past a table saw blade?",
+				"options": [
+					"With a push stick",
+					"With your fingertips",
+					"With a scrap of metal",
+					"With your palm flat on it"
+				],
+				"answer": 0,
+				"explain": "Use a push stick for small pieces and for pushing stock past the blade, so your hands stay away from it.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table"
+			},
+			{
+				"q": "You switch off the table saw. What do you do until the blade stops?",
+				"options": [
+					"Stay at the saw until the blade stops turning",
+					"Walk away, since it stops on its own",
+					"Reach in and clear the scraps right away",
+					"Slow the blade down with a piece of wood"
+				],
+				"answer": 0,
+				"explain": "A blade coasts after the power is cut. Unless the saw has a brake, stay at the saw until the blade stops.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table"
+			},
+			{
+				"q": "What should a table saw's blade guard do?",
+				"options": [
+					"Adjust to the part's thickness and stay touching it",
+					"Stay raised high so you can watch the blade",
+					"Come off for thin parts, so they slide under",
+					"Lock at one height for every cut you make"
+				],
+				"answer": 0,
+				"explain": "The guard over the blade must adjust to the thickness of the material being cut and remain in contact with it.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table"
+			},
+			{
+				"q": "Which kind of cut is kickback more likely on?",
+				"options": [
+					"Ripping, along the length of the board",
+					"Crosscutting, across the board",
+					"Both are exactly as likely",
+					"Neither, with a sharp blade"
+				],
+				"answer": 0,
+				"explain": "Kickbacks are more likely when ripping than when crosscutting. Guide the wood parallel to the rip fence.",
+				"ref": "OSHA Machine Guarding eTool, Table Saws",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
+				"topic": "kickback"
 			}
 		]
 	},
@@ -610,50 +864,8 @@ export const quizSections = [
 		]
 	},
 	{
-		"name": "Guards and Protective Equipment",
+		"name": "Eye and Ear Protection",
 		"questions": [
-			{
-				"q": "Does an emergency stop button count as a machine guard?",
-				"options": [
-					"No, it doesn't detect or prevent contact",
-					"Yes, it's the best guard a machine can have",
-					"Yes, if it's red and easy to reach",
-					"Yes, if it's within an arm's length"
-				],
-				"answer": 0,
-				"explain": "Emergency stops are not machine safeguarding: they neither detect nor prevent exposure to the hazard.",
-				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 18",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=20"
-			},
-			{
-				"q": "Can a smooth, slowly spinning shaft be dangerous?",
-				"options": [
-					"Yes, it can grab hair and clothing",
-					"No, only parts with teeth can hurt",
-					"No, unless it spins very fast",
-					"Only if it has a key or setscrew"
-				],
-				"answer": 0,
-				"explain": "Even smooth, slowly rotating shafts can grip hair and clothing.",
-				"ref": "OSHA Machine Guarding eTool, Hazardous Motions",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/introduction/hazardous-motions-actions"
-			},
-			{
-				"q": "The belt in the picture moves to the right along the top. Which spot is an in-running nip point?",
-				"options": [
-					"A, where the belt runs onto the pulley",
-					"B, the middle of the belt's top run",
-					"C, the outer edge of the left pulley",
-					"None: belts and pulleys are safe"
-				],
-				"answer": 0,
-				"explain": "In-running nip points, or pinch points, form where two parts move together and at least one rotates, like a belt running onto a pulley. Robots have them too, so keep fingers clear of moving belts.",
-				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 8",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=10",
-				"keepOrder": true,
-				"image": "/quiz/tools/nip-point.svg",
-				"imageAlt": "A belt running around two pulleys. Arrows show the belt moving right along the top. Spot A is where the top of the belt runs onto the right pulley. Spot B is the middle of the top run of belt. Spot C is on the outer edge of the left pulley, away from the belt."
-			},
 			{
 				"q": "Do your everyday prescription glasses protect your eyes in the shop?",
 				"options": [
@@ -692,6 +904,112 @@ export const quizSections = [
 				"explain": "The louder the noise, the shorter the safe exposure time: 90 dB is allowed for 8 hours, but 115 dB for a quarter hour or less.",
 				"ref": "OSHA 3151, Personal Protective Equipment, page 31",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=33"
+			}
+		]
+	},
+	{
+		"name": "Pinch Points and Keeping Your Hands Clear",
+		"questions": [
+			{
+				"q": "The belt in the picture moves to the right along the top. Which spot is an in-running nip point?",
+				"options": [
+					"A, where the belt runs onto the pulley",
+					"B, the middle of the belt's top run",
+					"C, the outer edge of the left pulley",
+					"None: belts and pulleys are safe"
+				],
+				"answer": 0,
+				"explain": "In-running nip points, or pinch points, form where two parts move together and at least one rotates, like a belt running onto a pulley. Robots have them too, so keep fingers clear of moving belts.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 8",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=10",
+				"keepOrder": true,
+				"image": "/quiz/tools/nip-point.svg",
+				"imageAlt": "A belt running around two pulleys. Arrows show the belt moving right along the top. Spot A is where the top of the belt runs onto the right pulley. Spot B is the middle of the top run of belt. Spot C is on the outer edge of the left pulley, away from the belt.",
+				"core": "hands"
+			},
+			{
+				"q": "Can a smooth, slowly spinning shaft be dangerous?",
+				"options": [
+					"Yes, it can grab hair and clothing",
+					"No, only parts with teeth can hurt",
+					"No, unless it spins very fast",
+					"Only if it has a key or setscrew"
+				],
+				"answer": 0,
+				"explain": "Even smooth, slowly rotating shafts can grip hair and clothing.",
+				"ref": "OSHA Machine Guarding eTool, Hazardous Motions",
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/introduction/hazardous-motions-actions",
+				"core": "hands"
+			},
+			{
+				"q": "Does an emergency stop button count as a machine guard?",
+				"options": [
+					"No, it doesn't detect or prevent contact",
+					"Yes, it's the best guard a machine can have",
+					"Yes, if it's red and easy to reach",
+					"Yes, if it's within an arm's length"
+				],
+				"answer": 0,
+				"explain": "Emergency stops are not machine safeguarding: they neither detect nor prevent exposure to the hazard.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 18",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=20",
+				"core": "hands"
+			},
+			{
+				"q": "You switch off a bench grinder. How should the wheel stop?",
+				"options": [
+					"Let it coast to a stop on its own",
+					"Press a scrap of steel against it to slow it",
+					"Grab its edge with a rag to stop it faster",
+					"Push the work rest up against the wheel"
+				],
+				"answer": 0,
+				"explain": "Trying to stop a rotating wheel by hand causes amputations. In one OSHA case, a worker tried to stop a wheel with scrap steel, slipped, and lost a fingertip.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 45",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=47",
+				"core": "hands"
+			},
+			{
+				"q": "A machine won't run with its cover open, because of a safety switch. May you bypass it to clean the machine while it runs?",
+				"options": [
+					"No, bypassing it to clean a running machine causes amputations",
+					"Yes, if you only clean the parts that are far from the blade",
+					"Yes, as long as you switch the bypass off again right after",
+					"Yes, if a teammate stands at the off switch the whole time"
+				],
+				"answer": 0,
+				"explain": "Bypassing a machine's safety switch to clean it while it's running is a common cause of amputations, on grinders and mills alike.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 45",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=47",
+				"core": "hands"
+			},
+			{
+				"q": "A machine jams. You switch it off and take the guard off to clear it. When can you reach in?",
+				"options": [
+					"Only once the blades have completely stopped",
+					"Right away, since the power is already off",
+					"Once the motor's sound starts to fade",
+					"As soon as the guard is off and out of the way"
+				],
+				"answer": 0,
+				"explain": "Reaching into the danger area before the blades stop turning is a frequent cause of amputations.",
+				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 45",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=47",
+				"core": "hands"
+			},
+			{
+				"q": "A teammate is using a power tool. Where should everyone else be?",
+				"options": [
+					"At a safe distance from the work area",
+					"Right beside them, to help hold the part",
+					"Close behind them, to watch and learn",
+					"Anywhere, as long as they're wearing glasses"
+				],
+				"answer": 0,
+				"explain": "Keep everyone not involved with the work at a safe distance from the work area.",
+				"ref": "OSHA 3080, Hand and Power Tools, page 4",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=8",
+				"core": "hands"
 			}
 		]
 	}

@@ -10,20 +10,20 @@ const handAndPowerTools = "https://www.osha.gov/sites/default/files/publications
 	shortName="Tools"
 	path="/tools-quiz"
 	description="Test what you know about using shop tools safely, from OSHA's guides to hand and power tools, machine guarding and protective equipment."
-	intro={`Test what you know about safely using the tools a robotics team uses: hand tools, drills and drill presses, saws, grinders, cords and compressed air. Every question comes from <a href="${handAndPowerTools}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-yass-600"><strong class="text-ink">OSHA's own publications</strong></a>, and every answer links to the page it comes from.`}
+	intro={`Test what you know about safely using the tools a robotics team uses: hand tools, power tools, every kind of saw, mills, drill presses, grinders, electrical problems, compressed air, pinch points, and eye and ear protection. Every question comes from <a href="${handAndPowerTools}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-yass-600"><strong class="text-ink">OSHA's own publications</strong></a>, and every answer links to the page it comes from.`}
 	source={{ href: handAndPowerTools, label: "Read OSHA's Hand and Power Tools (PDF)", external: true }}
 	sources={[
 		{ title: "Hand and Power Tools", detail: "OSHA 3080, 2002 (revised)", href: handAndPowerTools },
 		{ title: "Safeguarding Equipment and Protecting Employees from Amputations", detail: "OSHA 3170, 2007", href: "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf" },
 		{ title: "Personal Protective Equipment", detail: "OSHA 3151, 2023", href: "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf" },
-		{ title: "Machine Guarding eTool", detail: "OSHA", href: "https://www.osha.gov/etools/machine-guarding" },
+		{ title: "Machine Guarding eTool", detail: "OSHA: band, table, miter, chop and hand-held saws, and hazardous motions", href: "https://www.osha.gov/etools/machine-guarding" },
 		{ title: "Safe Use of Portable and Hand-Held Power Tools", detail: "OSHA fact sheet 3950, 2018", href: "https://www.osha.gov/sites/default/files/publications/OSHA3950.pdf" },
 		{ title: "Electrical Safety QuickCard", detail: "OSHA 3294", href: "https://www.osha.gov/sites/default/files/publications/OSHA3294.pdf" },
 		{ title: "29 CFR 1910, Occupational Safety and Health Standards", detail: "OSHA regulations, sections 1910.213, .215, .242 and .334", href: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910" },
 	]}
 	sections={quizSections}
 	refPrefix="Source:"
-	coreGroups={["grinders", "saws"]}
+	coreGroups={["hands"]}
 	closing="You know how to use shop tools safely. Go build something amazing."
 	graduateClosing="You know every tool in the shop and how to use it safely. Go build something amazing, and teach a rookie what you know."
 	credit={`This quiz was written by YASS to help teams study, from publications by the U.S. Occupational Safety and Health Administration (OSHA), which are in the public domain. OSHA writes for workplaces; the questions are phrased for students in a robotics shop, and your shop's own rules come first. YASS is not affiliated with or endorsed by OSHA.`}
