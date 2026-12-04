@@ -291,14 +291,6 @@ export const quizSections = [
 				explain: "Gears are compact and can reverse the direction of rotation.",
 				page: "17",
 			},
-			{
-				q: "Two gears have a module of 1. One has 20 teeth and the other has 40. What is their center-to-center distance?",
-				options: ["20mm", "30mm", "60mm", "40mm"],
-				answer: 1,
-				explain: "Pitch diameter = module x teeth, so 20mm and 40mm. Center-to-center = half of each added together: 10 + 20 = 30mm.",
-				page: "18",
-				topic: "center-distance",
-			},
 		],
 	},
 	{
