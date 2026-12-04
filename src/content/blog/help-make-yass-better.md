@@ -22,7 +22,7 @@ You don't need to be an expert. You don't need permission. If something confused
 ## Ways to help
 
 - **Report a bug.** Open an issue on the project's GitHub. Say what you expected, what happened instead, and which version you're on. A small robot project that shows the problem makes it much faster to fix.
-- **Fix the docs.** Every docs site is written in Markdown in its project's repository. If a page confused you, it will confuse the next team too. A typo fix or one clearer sentence is a great first pull request.
+- **Improve the docs.** Every docs site is written in Markdown in its project's repository. If a page confused you, it will confuse the next team too. A typo fix or one clearer sentence is a great first pull request.
 - **Test on your robot.** We're building for WPILib 2027 while it's still in alpha. Running YASS on real hardware and telling us what works and what doesn't is one of the most useful things anyone can do.
 - **Write an example.** A working robot project that shows how to do one thing well saves every team after you an afternoon.
 - **Fix a bug or add a feature.** Pick an open issue, or something that bugged you. Each project's README says how to build and test it.
