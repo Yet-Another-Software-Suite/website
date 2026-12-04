@@ -36,33 +36,6 @@ export const quizSections = [
 				"topic": "misuse"
 			},
 			{
-				"q": "What can happen if you use a chisel as a screwdriver?",
-				"options": [
-					"Its tip can break off and fly at you",
-					"It works fine, just slower than a screwdriver",
-					"It only strips the screw head, nothing worse",
-					"It dulls the chisel's edge, but nothing else"
-				],
-				"answer": 0,
-				"explain": "Using the wrong tool is misuse: a chisel's tip can break and fly off, hitting you or someone nearby.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 3",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7",
-				"topic": "misuse"
-			},
-			{
-				"q": "A hammer's wooden handle is cracked. What's the danger?",
-				"options": [
-					"The head can fly off",
-					"It may leave dents",
-					"It will feel heavier",
-					"Nothing, if you hit softly"
-				],
-				"answer": 0,
-				"explain": "If a wooden handle is loose, splintered or cracked, the head of the tool may fly off.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 3",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7"
-			},
-			{
 				"q": "Which is more dangerous to use, a sharp knife or a dull one?",
 				"options": [
 					"A dull one, so knives must be kept sharp",
@@ -72,19 +45,6 @@ export const quizSections = [
 				],
 				"answer": 0,
 				"explain": "Knives and scissors must be sharp: dull tools can cause more hazards than sharp ones, because you have to push harder.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 3",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7"
-			},
-			{
-				"q": "A chisel's struck end has mushroomed out. Why does that matter?",
-				"options": [
-					"It can shatter when hit and throw sharp pieces",
-					"It grips the hammer better, so it's actually safer to use",
-					"It only matters when cutting very hard steel",
-					"It makes the chisel cut a little less deep"
-				],
-				"answer": 0,
-				"explain": "Impact tools with mushroomed heads might shatter on impact, sending sharp fragments flying. Keep them free of mushroomed heads.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 3",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7"
 			},
@@ -99,7 +59,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "If the jaws of a wrench are sprung, the wrench might slip. Don't use it.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 3",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7",
+				"image": "/quiz/tools/wrench-sprung.svg",
+				"imageAlt": "An open-end wrench on a hex bolt head, with its jaws spread so wide that there are gaps on both sides of the bolt"
 			}
 		]
 	},
@@ -186,19 +148,6 @@ export const quizSections = [
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=9"
 			},
 			{
-				"q": "What should a portable circular saw's lower blade guard do?",
-				"options": [
-					"Cover the blade on its own when the saw leaves the cut",
-					"Stay up out of the way, so you can see where the blade will cut",
-					"Lock open once the cut starts, until you reset it by hand",
-					"Nothing: it's only there to protect the blade in storage"
-				],
-				"answer": 0,
-				"explain": "The lower guard must automatically return to the covering position when the tool is withdrawn from the work.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 5",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=9"
-			},
-			{
 				"q": "Why do drills and jigsaws have a trigger you have to keep squeezing?",
 				"options": [
 					"So the tool shuts off when you let go",
@@ -227,7 +176,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Tools need a three-wire cord with a ground, plugged into a grounded outlet, unless they're double insulated. The third prong must never be removed.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 6",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=10"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=10",
+				"image": "/quiz/tools/plug-three-prong.svg",
+				"imageAlt": "The face of a three-prong plug: two flat blades, and a round third prong below them, circled in blue"
 			},
 			{
 				"q": "What makes a double-insulated tool safe without a ground prong?",
@@ -283,6 +234,22 @@ export const quizSections = [
 				"topic": "cord-check"
 			},
 			{
+				"q": "You find an extension cord like the one in the picture. What should happen to it?",
+				"options": [
+					"Take it out of service",
+					"Tape the cut and keep using it",
+					"Bend the prong back and use it",
+					"Use it only for small tools"
+				],
+				"answer": 0,
+				"explain": "Cords with damage like missing or bent pins or a cut jacket must be removed from service, so nobody uses them.",
+				"ref": "29 CFR 1910.334(a)(2)(ii)",
+				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334",
+				"topic": "cord-check",
+				"image": "/quiz/tools/cord-damaged.svg",
+				"imageAlt": "The plug end of an extension cord. One of its prongs is bent, and the cord's outer jacket is cut open, showing the colored wires inside."
+			},
+			{
 				"q": "May you plug in or unplug a cord with wet hands?",
 				"options": [
 					"No, your hands must be dry",
@@ -315,48 +282,21 @@ export const quizSections = [
 		"name": "Grinders",
 		"questions": [
 			{
-				"q": "How do you ring test a grinding wheel before mounting it?",
+				"q": "The picture shows a bench grinder from above. Where should you stand when you switch it on?",
 				"options": [
-					"Tap it gently with a non-metal tool and listen",
-					"Spin it on the grinder and listen for rattles",
-					"Drop it flat on the floor and listen for cracks",
-					"Strike it hard with a steel hammer and listen"
+					"A, right in front of the wheel, in line with it",
+					"B, beside the wheel, out of line with it",
+					"C, right behind the wheel, in line with it",
+					"Anywhere: wheels only break while grinding"
 				],
-				"answer": 0,
-				"explain": "Tap the wheel gently with a light, non-metallic instrument. A good wheel gives a clear metallic tone, or ring.",
+				"answer": 1,
+				"explain": "An abrasive wheel may disintegrate or explode during start-up. Let it come up to speed, and never stand in the plane of rotation, in line with the wheel, as it accelerates.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 7",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=11",
 				"core": "grinders",
-				"topic": "ring-test"
-			},
-			{
-				"q": "A grinding wheel sounds dead, not ringing, when you tap it. What do you do?",
-				"options": [
-					"Don't use it: it could fly apart",
-					"Use it, but only at a slow speed",
-					"Use it for light grinding only",
-					"Tighten its nut, then use it"
-				],
-				"answer": 0,
-				"explain": "If the wheel sounds cracked or dead, it could fly apart in operation and must not be used.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 7",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=11",
-				"core": "grinders",
-				"topic": "ring-test"
-			},
-			{
-				"q": "Where should you stand when you switch on a grinder?",
-				"options": [
-					"Out of line with the wheel, never in its plane of rotation",
-					"Directly in front of the wheel, so you can watch it closely",
-					"Close behind the guard, with your face near the wheel",
-					"Anywhere, since wheels only break while you're grinding"
-				],
-				"answer": 0,
-				"explain": "An abrasive wheel may disintegrate or explode during start-up. Let it come up to speed, and never stand in the plane of rotation as it accelerates.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 7",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=11",
-				"core": "grinders"
+				"keepOrder": true,
+				"image": "/quiz/tools/grinder-stance.svg",
+				"imageAlt": "A bench grinder seen from above, with its motor in the middle and a wheel at each end. Spot A is directly in front of the right wheel, in line with it. Spot B is in front of the motor, between the wheels. Spot C is directly behind the right wheel, in line with it."
 			},
 			{
 				"q": "How fast may a grinding wheel spin?",
@@ -384,7 +324,9 @@ export const quizSections = [
 				"explain": "Never disable the pressure switch or control, for example by clamping a hand-held grinder in a vise.",
 				"ref": "OSHA fact sheet 3950, Safe Use of Portable and Hand-Held Power Tools, page 2",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3950.pdf#page=2",
-				"core": "grinders"
+				"core": "grinders",
+				"image": "/quiz/tools/angle-grinder-vise.svg",
+				"imageAlt": "A hand-held angle grinder clamped by its body in a bench vise, with its cutting disc and guard at the top"
 			},
 			{
 				"q": "What's the largest gap allowed between a bench grinder's work rest and its wheel?",
@@ -399,7 +341,9 @@ export const quizSections = [
 				"ref": "29 CFR 1910.215(a)(4)",
 				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215",
 				"core": "grinders",
-				"topic": "gaps"
+				"topic": "gaps",
+				"image": "/quiz/tools/grinder-work-rest.svg",
+				"imageAlt": "A bench grinder seen from the side. The gap between the work rest and the wheel is circled in blue"
 			},
 			{
 				"q": "What's the largest gap allowed between a bench grinder's wheel and the tongue guard above it?",
@@ -414,7 +358,9 @@ export const quizSections = [
 				"ref": "29 CFR 1910.215(b)(9)",
 				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215",
 				"core": "grinders",
-				"topic": "gaps"
+				"topic": "gaps",
+				"image": "/quiz/tools/grinder-tongue.svg",
+				"imageAlt": "A bench grinder seen from the side. The gap between the tongue guard, at the top front of the wheel guard, and the wheel is circled in blue"
 			},
 			{
 				"q": "May you adjust a bench grinder's work rest while the wheel is spinning?",
@@ -464,17 +410,20 @@ export const quizSections = [
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=43"
 			},
 			{
-				"q": "How should you hold a part on a drill press table?",
+				"q": "Which picture shows the right way to hold a part for drilling on a drill press?",
 				"options": [
-					"Clamp it down, never hold it by hand while drilling",
-					"Hold it firmly with both hands, wearing gloves for grip",
-					"Press it flat with your palm, away from the bit",
-					"Let it sit loose, since the bit will hold it in place"
+					"A, held down by hand",
+					"B, clamped to the table",
+					"Both are fine for small parts",
+					"Neither: let the bit hold it"
 				],
-				"answer": 0,
+				"answer": 1,
 				"explain": "Clamp the material to the drill press bed so it can't spin and hit you. Don't hold the work by hand while drilling.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 42",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44",
+				"keepOrder": true,
+				"image": "/quiz/tools/drill-press-hold.svg",
+				"imageAlt": "Two drill presses with a wooden part on the table. In A, a hand holds the part down. In B, a clamp holds the part to the table."
 			},
 			{
 				"q": "When may you change the drilling depth or move the part?",
@@ -523,19 +472,22 @@ export const quizSections = [
 				"topic": "band-saw"
 			},
 			{
-				"q": "Where should a band saw's adjustable blade guard be set?",
+				"q": "Which band saw has its blade guard set the right way?",
 				"options": [
-					"As close as possible to the part",
-					"All the way up, out of the way of the part",
-					"Halfway up, the same for every single cut",
-					"Removed completely for thick parts"
+					"A, with the guard just above the part",
+					"B, with the guard raised high",
+					"Both: the height doesn't matter",
+					"Neither: take the guard off"
 				],
 				"answer": 0,
-				"explain": "Set the adjustable guard as close as possible to the stock being cut.",
+				"explain": "Set the adjustable guard as close as possible to the stock being cut, so as little blade as possible is exposed.",
 				"ref": "OSHA Machine Guarding eTool, Band Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/band",
 				"core": "saws",
-				"topic": "band-saw"
+				"topic": "band-saw",
+				"keepOrder": true,
+				"image": "/quiz/tools/band-saw-guard.svg",
+				"imageAlt": "Two band saws cutting the same wooden part. In A, the guard is lowered to just above the part. In B, the blade guard is raised high, leaving a long stretch of blade exposed above the part."
 			},
 			{
 				"q": "When may you reach in for a piece you just cut on the band saw?",
@@ -654,32 +606,6 @@ export const quizSections = [
 				"ref": "OSHA 3080, Hand and Power Tools, page 9",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=13",
 				"topic": "air-cleaning"
-			},
-			{
-				"q": "What's the main danger of pneumatic (air) tools?",
-				"options": [
-					"Being hit by an attachment or a fastener",
-					"Running out of air in the middle of a job",
-					"The air hose getting warm when it's used",
-					"The tool getting too cold to hold safely"
-				],
-				"answer": 0,
-				"explain": "The main danger is getting hit by one of the tool's attachments or by a fastener it drives.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 8",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=12"
-			},
-			{
-				"q": "How should an air tool be attached to its hose?",
-				"options": [
-					"Fastened securely, with a clip or wire as backup",
-					"Pushed on loosely, so it pops off if the tool ever jams",
-					"Held on by hand, so you can let go of it quickly",
-					"Taped on, so it's quick and easy to swap tools"
-				],
-				"answer": 0,
-				"explain": "Pneumatic tools must be fastened securely to the hose, with a short wire or positive locking device as an added safeguard.",
-				"ref": "OSHA 3080, Hand and Power Tools, page 8",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=12"
 			}
 		]
 	},
@@ -713,17 +639,20 @@ export const quizSections = [
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/introduction/hazardous-motions-actions"
 			},
 			{
-				"q": "What is an in-running nip point?",
+				"q": "The belt in the picture moves to the right along the top. Which spot is an in-running nip point?",
 				"options": [
-					"Where two parts turn toward each other, like gears or a belt and pulley",
-					"The spot where the cutting edge first touches the part you're cutting into",
-					"The point on a cord where it plugs into the tool's handle",
-					"The tip of a drill bit as it starts into the material"
+					"A, where the belt runs onto the pulley",
+					"B, the middle of the belt's top run",
+					"C, the outer edge of the left pulley",
+					"None: belts and pulleys are safe"
 				],
 				"answer": 0,
-				"explain": "In-running nip points, or pinch points, form where two parts move together and at least one rotates, like gears, rollers, belts and pulleys.",
+				"explain": "In-running nip points, or pinch points, form where two parts move together and at least one rotates, like a belt running onto a pulley. Robots have them too, so keep fingers clear of moving belts.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 8",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=10"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=10",
+				"keepOrder": true,
+				"image": "/quiz/tools/nip-point.svg",
+				"imageAlt": "A belt running around two pulleys. Arrows show the belt moving right along the top. Spot A is where the top of the belt runs onto the right pulley. Spot B is the middle of the top run of belt. Spot C is on the outer edge of the left pulley, away from the belt."
 			},
 			{
 				"q": "Do your everyday prescription glasses protect your eyes in the shop?",
@@ -763,19 +692,6 @@ export const quizSections = [
 				"explain": "The louder the noise, the shorter the safe exposure time: 90 dB is allowed for 8 hours, but 115 dB for a quarter hour or less.",
 				"ref": "OSHA 3151, Personal Protective Equipment, page 31",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=33"
-			},
-			{
-				"q": "Who may remove a lock that keeps a machine shut off for repair?",
-				"options": [
-					"Only the person who put it on",
-					"Anyone who needs to use the machine",
-					"Any mentor who's in the shop at the time",
-					"The next person scheduled to use it"
-				],
-				"answer": 0,
-				"explain": "Each lockout or tagout device is removed by the person who applied it.",
-				"ref": "29 CFR 1910.147(e)(3)",
-				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
 			}
 		]
 	}

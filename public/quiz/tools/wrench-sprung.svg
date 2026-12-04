@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="An open-end wrench on a hex bolt head, with its jaws spread so wide that there are gaps on both sides of the bolt">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="40" y="88" width="190" height="24" rx="12" fill="#c9ced6"/><path d="M222 76 L262 62 L318 40 L326 64 L276 82 L276 118 L326 136 L318 160 L262 138 L222 124 Z" fill="#c9ced6"/><polygon points="306,100 293,122.5 267,122.5 254,100 267,77.5 293,77.5" fill="#8a929e"/><circle cx="280" cy="100" r="9" fill="#ffffff"/><path d="M296 56 L300 70 M300 144 L296 130" stroke="#2d6fbf" stroke-width="2.5"/><text x="120" y="150" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2d6fbf" stroke="none" text-anchor="middle">jaws spread apart</text>
+</g>
+</svg>
