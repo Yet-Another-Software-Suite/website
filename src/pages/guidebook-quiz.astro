@@ -132,7 +132,8 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 	function start() {
 		cards.forEach(resetCard);
-		active = mode === "quick" ? shuffle(cards).slice(0, quickCount) : cards;
+		const order = shuffle(cards);
+		active = mode === "quick" ? order.slice(0, quickCount) : order;
 		for (const card of cards) card.hidden = !active.includes(card);
 		active.forEach((card, i) => {
 			card.querySelector(".number")!.textContent = `${i + 1}. `;
