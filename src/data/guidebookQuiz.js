@@ -54,6 +54,17 @@ export const quizSections = [
 				core: "screws",
 			},
 			{
+				q: "Which of these is a nyloc nut, and which is a regular nut?",
+				image: "/quiz/nut-compare.svg",
+				imageAlt: "Two nuts labeled A and B. A is a plain six-sided nut. B is a six-sided nut with a blue nylon collar on one side",
+				options: ["A is the nyloc nut, B is a regular nut", "B is the nyloc nut, A is a regular nut", "Both are nyloc nuts", "Both are regular nuts"],
+				keepOrder: true,
+				answer: 1,
+				explain: "B has a nylon collar that grips the threads so it won't shake loose. A is a regular hex nut with nothing to stop it loosening from vibration, which is why the guidebook suggests nyloc nuts.",
+				page: "4",
+				core: "screws",
+			},
+			{
 				q: "What kind of nut is this?",
 				image: "/quiz/nyloc-nut.svg",
 				imageAlt: "A hex nut with a blue nylon collar on one side",
