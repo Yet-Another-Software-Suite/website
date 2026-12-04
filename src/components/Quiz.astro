@@ -1,0 +1,889 @@
+---
+// One quiz page: quick and full rounds, scoring, Rivet's certificate and the full round's Graduate Diploma.
+// Each quiz page (like src/pages/guidebook-quiz.astro) passes its questions and wording.
+import gradRivet from "../assets/rivet/graduating-sprite.png";
+import hardHatRivet from "../assets/rivet/hard-hat.png";
+import Layout from "../layouts/Layout.astro";
+
+export interface QuizQuestion {
+	q: string;
+	options: string[];
+	/** The index of the correct option. */
+	answer: number;
+	explain: string;
+	/** Where the answer comes from in the source, shown under the explanation. */
+	ref?: string;
+	/** A link for `ref`, when it differs from the quiz's source. */
+	refUrl?: string;
+	/** Every quick round asks one question from each `core` group in `coreGroups`. */
+	core?: string;
+	/** Questions about the same thing share a topic; a quick round asks at most one per topic. */
+	topic?: string;
+	/** Keep the options in order, for lettered answers like A, B, C. */
+	keepOrder?: boolean;
+	/** A picture in public/, shown above the answers. */
+	image?: string;
+	imageAlt?: string;
+}
+
+export interface QuizSection {
+	name: string;
+	questions: QuizQuestion[];
+}
+
+export interface Link {
+	href: string;
+	label: string;
+	external?: boolean;
+}
+
+interface Props {
+	/** The page's title, like "FRC Guidebook Quiz". */
+	title: string;
+	/** A short name for badges and the diploma, like "Guidebook". */
+	shortName: string;
+	/** The page's path, like "/guidebook-quiz". */
+	path: string;
+	description: string;
+	/** The paragraph under the title. HTML is allowed. */
+	intro: string;
+	/** The primary button, usually the source to read. */
+	source: Link;
+	/** The second button, like a study guide. */
+	studyGuide?: Link;
+	sections: QuizSection[];
+	/** What a question with a `ref` links to, and its prefix, like "Guidebook page". */
+	refPrefix: string;
+	/** Shown under questions with no `ref`. */
+	noRefText?: string;
+	coreGroups?: string[];
+	/** The certificate's closing line, and the diploma's. */
+	closing: string;
+	graduateClosing: string;
+	/** The credit line at the bottom of the page. HTML is allowed. */
+	credit: string;
+}
+
+const { title, shortName, path, description, intro, source, studyGuide, sections, refPrefix, noRefText = "", coreGroups = [], closing, graduateClosing, credit } =
+	Astro.props;
+const questions = sections.flatMap((section) => section.questions.map((question) => ({ ...question, section: section.name })));
+const quickCount = Math.min(15, questions.length);
+---
+
+<Layout title={`${title} - Yet Another Software Suite`} description={description} url={`https://yassrobotics.com${path}`}>
+	<section class="py-16 sm:py-20 px-4 sm:px-6">
+		<div class="max-w-3xl mx-auto text-center">
+			<p class="font-mono text-xs uppercase tracking-wider text-faint mb-4">Study quiz</p>
+			<h1 class="text-4xl sm:text-5xl font-bold mb-4 sm:mb-6 text-yass-600">{title}</h1>
+			<p class="text-base sm:text-lg text-dim leading-relaxed mb-8" set:html={intro} />
+			<div class="flex flex-wrap justify-center gap-3">
+				<a
+					href={source.href}
+					target={source.external ? "_blank" : undefined}
+					rel={source.external ? "noopener noreferrer" : undefined}
+					class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors"
+				>
+					{source.label} &rarr;
+				</a>
+				{studyGuide && (
+					<a
+						href={studyGuide.href}
+						class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors"
+					>
+						{studyGuide.label}
+					</a>
+				)}
+			</div>
+		</div>
+	</section>
+
+	<section class="pb-16 sm:pb-24 px-4 sm:px-6">
+		<div class="max-w-3xl mx-auto">
+			<div class="quiz-bar sticky top-16 z-10 bg-graphite-panel border border-graphite-border rounded-sm p-4 mb-8 flex flex-wrap items-center justify-between gap-3">
+				<div class="flex flex-wrap gap-2" role="group" aria-label="Quiz length">
+					<button type="button" class="mode-btn" data-mode="quick" aria-pressed="true">Quick: {quickCount} questions</button>
+					<button type="button" class="mode-btn" data-mode="full" aria-pressed="false">Full: all {questions.length}</button>
+				</div>
+				<p id="bar-status" class="font-mono text-sm text-ink" aria-live="polite">Score 0 / 0 &middot; {quickCount} to go</p>
+			</div>
+
+			<ol
+				id="quiz"
+				class="space-y-6"
+				data-quick={quickCount}
+				data-core-groups={JSON.stringify(coreGroups)}
+				data-short-name={shortName}
+				data-title={title}
+				data-closing={closing}
+				data-graduate-closing={graduateClosing}
+				data-retry-hint={studyGuide ? "Read the study guide and go again." : "Read up and go again."}
+			>
+				{questions.map((question, index) => (
+					<li class="question bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6" data-index={index} data-core={question.core} data-topic={question.topic} data-section={question.section} data-keep-order={question.keepOrder ? "true" : undefined}>
+						<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">
+							<span class="number"></span>{question.section}
+						</p>
+						<h2 class="font-bold text-ink text-lg mb-4">{question.q}</h2>
+						{question.image && (
+							<img src={question.image} alt={question.imageAlt} width="360" height="200" loading="lazy" class="quiz-image" />
+						)}
+						<div class="options grid gap-2">
+							{question.options.map((option, optionIndex) => (
+								<button type="button" class="option" data-correct={optionIndex === question.answer ? "true" : "false"}>
+									{option}
+								</button>
+							))}
+						</div>
+						<div class="feedback hidden mt-4 text-sm leading-relaxed" role="status">
+							<p class="verdict font-bold mb-1"></p>
+							<p class="text-dim">{question.explain}</p>
+							<p class="font-mono text-xs text-faint mt-2">
+								{question.ref ? (
+									<a href={question.refUrl ?? source.href} target="_blank" rel="noopener noreferrer" class="hover:text-yass-600 underline underline-offset-2">{refPrefix} {question.ref}</a>
+								) : (
+									<span>{noRefText}</span>
+								)}
+							</p>
+						</div>
+					</li>
+				))}
+			</ol>
+
+			<div id="submit-panel" class="hidden mt-10 bg-graphite-panel border border-graphite-border rounded-sm p-6 text-center">
+				<p class="text-ink font-bold mb-1">Done? Submit to see your score.</p>
+				<p id="submit-note" class="text-sm text-dim mb-5"></p>
+				<div class="flex flex-wrap justify-center gap-3">
+					<button type="button" id="submit-quiz" class="submit-btn font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
+						Submit for grading
+					</button>
+					<button type="button" id="next-unanswered" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
+						Go to the next unanswered question
+					</button>
+				</div>
+			</div>
+
+			<div id="results" class="hidden relative overflow-hidden mt-10 bg-graphite-panel border border-yass-600 rounded-sm p-6 sm:p-8 text-center" aria-live="polite">
+				<div id="confetti" class="confetti" aria-hidden="true"></div>
+				<img id="reward-rivet" src={hardHatRivet.src} alt="Rivet in a hard hat, cheering you on" style="--gw: 31; --gh: 36" data-hat={hardHatRivet.src} data-grad={gradRivet.src} class="rivet-sprite hidden mx-auto mb-4 pixelated reward-pop" />
+				<p id="reward-badge" class="hidden inline-block font-mono text-xs uppercase tracking-wider font-bold px-3 py-1.5 rounded-sm bg-yass-600 text-on-accent mb-4"></p>
+				<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">Your score</p>
+				<p class="text-4xl sm:text-5xl font-bold text-yass-600 mb-3"><span id="final-score"></span></p>
+				<p id="final-message" class="text-dim mb-6"></p>
+				<div id="missed" class="hidden text-left mb-8">
+					<p class="font-mono text-xs uppercase tracking-wider text-faint mb-3">What you missed</p>
+					<ol id="missed-list" class="space-y-3"></ol>
+				</div>
+				<div class="flex flex-wrap justify-center gap-3">
+					<button type="button" id="retry" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
+						Try again
+					</button>
+					{studyGuide && (
+						<a href={studyGuide.href} class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
+							Review the study guide
+						</a>
+					)}
+				</div>
+			</div>
+
+			<div id="certificate-panel" class="hidden mt-10">
+				<div class="text-center mb-6">
+					<h2 id="cert-heading" class="text-2xl sm:text-3xl font-bold text-yass-600 mb-2">You earned Rivet's certificate!</h2>
+					<p id="cert-intro" class="text-dim">A perfect score. Type your name, then print it out and hang it in the shop.</p>
+				</div>
+				<label for="cert-name-input" class="block font-mono text-xs uppercase tracking-wider text-faint mb-2">Your name</label>
+				<input id="cert-name-input" type="text" maxlength="40" placeholder="Your name" autocomplete="name" class="w-full mb-6 px-4 py-3 rounded-sm border border-graphite-border bg-graphite text-ink focus:outline-none focus:border-yass-600" />
+
+				<div id="cert-stage" class="cert-stage">
+				<button type="button" id="cert-exit" class="cert-exit font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-sm border border-white/40 text-white font-bold hover:border-white transition-colors">
+					Exit full screen
+				</button>
+				<div id="certificate" class="certificate">
+					<div class="cert-inner">
+						<img src="/quiz/graduate-seal.svg" alt="A gold seal reading 100, with green ribbons" style="--gw: 27; --gh: 32" class="cert-seal pixelated" />
+						<img id="cert-rivet" src={hardHatRivet.src} alt="Rivet, the YASS mascot, in a hard hat" style="--gw: 31; --gh: 36" class="cert-rivet pixelated" />
+						<div class="cert-body">
+						<p class="cert-kicker">Yet Another Software Suite</p>
+						<p id="cert-title" class="cert-title">Certificate of Achievement</p>
+						<p id="cert-honors" class="cert-honors">With highest honors</p>
+						<p id="cert-presents" class="cert-small">Rivet proudly presents this certificate to</p>
+						<p id="cert-name" class="cert-name">Your name</p>
+						<p class="cert-small">for a perfect score of <strong id="cert-score"></strong> on the</p>
+						<p id="cert-award" class="cert-award">{title}</p>
+						<p id="cert-closing" class="cert-small">{closing}</p>
+						<div class="cert-footer">
+							<div><p id="cert-date" class="cert-line"></p><p class="cert-label">Date</p></div>
+							<div><p class="cert-line cert-sign">Rivet</p><p class="cert-label">Rivet, YASS mascot</p></div>
+						</div>
+						</div>
+					</div>
+				</div>
+				</div>
+
+				<div class="flex flex-wrap justify-center gap-3 mt-6">
+					<button type="button" id="print-cert" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors">
+						Print certificate
+					</button>
+					<button type="button" id="full-cert" class="font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm border border-graphite-border text-ink font-bold hover:border-yass-600 transition-colors">
+						Full screen
+					</button>
+				</div>
+			</div>
+
+			<p class="mt-10 text-xs text-faint text-center leading-relaxed" set:html={credit} />
+		</div>
+	</section>
+</Layout>
+
+<script>
+	const quiz = document.getElementById("quiz") as HTMLOListElement;
+	const cards = Array.from(quiz.querySelectorAll<HTMLLIElement>(".question"));
+	const quickCount = Number(quiz.dataset.quick);
+	const coreGroups: string[] = JSON.parse(quiz.dataset.coreGroups ?? "[]");
+	const { shortName, title, closing, graduateClosing, retryHint } = quiz.dataset as Record<string, string>;
+	const barStatus = document.getElementById("bar-status")!;
+	const submitPanel = document.getElementById("submit-panel")!;
+	const submitButton = document.getElementById("submit-quiz") as HTMLButtonElement;
+	// The full round is graded on submit; the quick round gives feedback right away.
+	let submitted = false;
+	const results = document.getElementById("results")!;
+	const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".mode-btn"));
+	let mode = "quick";
+	let active: HTMLLIElement[] = [];
+
+	function shuffle<T>(items: T[]): T[] {
+		const copy = [...items];
+		for (let i = copy.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[copy[i], copy[j]] = [copy[j], copy[i]];
+		}
+		return copy;
+	}
+
+	function resetCard(card: HTMLLIElement) {
+		const options = card.querySelector(".options")!;
+		const buttons = Array.from(options.children) as HTMLButtonElement[];
+		// Lettered answers (A, B, C) stay in order; shuffling them doesn't help.
+		for (const button of card.dataset.keepOrder ? buttons : shuffle(buttons)) {
+			button.disabled = false;
+			button.classList.remove("is-correct", "is-wrong", "is-missed", "is-selected");
+			button.setAttribute("aria-pressed", "false");
+			options.appendChild(button);
+		}
+		card.querySelector(".feedback")!.classList.add("hidden");
+		card.dataset.result = "";
+	}
+
+	// The quick round's other questions: at most one per topic or core group, so it never asks
+	// about nyloc nuts three times, and at most sectionCap from one section, so it covers every section.
+	const sectionCap = 3;
+	function pickSpread(picks: HTMLLIElement[]): HTMLLIElement[] {
+		const keys = (card: HTMLLIElement) => [card.dataset.topic, card.dataset.core].filter(Boolean) as string[];
+		const usedKeys = new Set(picks.flatMap(keys));
+		const perSection = new Map<string, number>();
+		const count = (card: HTMLLIElement) => perSection.get(card.dataset.section!) ?? 0;
+		for (const card of picks) perSection.set(card.dataset.section!, count(card) + 1);
+		const chosen: HTMLLIElement[] = [];
+		const pool = shuffle(cards.filter((card) => !picks.includes(card)));
+		for (const card of pool) {
+			if (chosen.length + picks.length >= quickCount) break;
+			if (keys(card).some((key) => usedKeys.has(key)) || count(card) >= sectionCap) continue;
+			chosen.push(card);
+			keys(card).forEach((key) => usedKeys.add(key));
+			perSection.set(card.dataset.section!, count(card) + 1);
+		}
+		// Only if the rules leave too few questions, fill the round with any of the rest.
+		for (const card of pool) {
+			if (chosen.length + picks.length >= quickCount) break;
+			if (!chosen.includes(card)) chosen.push(card);
+		}
+		return chosen;
+	}
+
+	function start() {
+		cards.forEach(resetCard);
+		if (mode === "quick") {
+			// Every quick round includes one question from each core group.
+			const picks = coreGroups.map((group) => shuffle(cards.filter((card) => card.dataset.core === group))[0]).filter(Boolean);
+			active = shuffle([...picks, ...pickSpread(picks)]);
+		} else {
+			active = shuffle(cards);
+		}
+		for (const card of cards) card.hidden = !active.includes(card);
+		active.forEach((card, i) => {
+			card.querySelector(".number")!.textContent = `${i + 1}. `;
+			quiz.appendChild(card);
+		});
+		for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+		submitted = false;
+		submitPanel.classList.toggle("hidden", mode !== "full");
+		document.getElementById("missed")!.classList.add("hidden");
+		results.classList.add("hidden");
+		document.getElementById("certificate-panel")!.classList.add("hidden");
+		document.getElementById("confetti")!.replaceChildren();
+		update();
+	}
+
+	function update() {
+		const answered = active.filter((card) => card.dataset.result);
+		const score = answered.filter((card) => card.dataset.result === "right").length;
+		if (mode === "full" && !submitted) {
+			const chosen = active.filter((card) => card.querySelector(".is-selected")).length;
+			const left = active.length - chosen;
+			barStatus.textContent = `Answered ${chosen} / ${active.length}`;
+			submitButton.disabled = left > 0;
+			document.getElementById("next-unanswered")!.classList.toggle("hidden", left === 0);
+			document.getElementById("submit-note")!.textContent = left > 0
+				? `Answer all ${active.length} questions to submit. ${left} to go. You can change any answer until you submit.`
+				: "Every question is answered. You can still change any answer before you submit.";
+			return;
+		}
+		barStatus.textContent = mode === "full"
+			? `Score ${score} / ${active.length}`
+			: `Score ${score} / ${answered.length} \u00b7 ${active.length - answered.length} to go`;
+		if (answered.length === active.length) {
+			const percent = Math.round((score / active.length) * 100);
+			document.getElementById("final-score")!.textContent = `${score} / ${active.length}`;
+			const perfect = score === active.length;
+			const great = percent >= 80;
+			document.getElementById("final-message")!.textContent = perfect
+				? `${percent}%. A perfect score! Rivet is so proud of you. Your certificate is below.`
+				: great
+					? `${percent}%. Amazing work! You really know your robots. Go for 100% to earn Rivet's certificate.`
+					: `${percent}%. Great start! Every answer you missed is a new thing you learned. ${retryHint}`;
+			const badge = document.getElementById("reward-badge")!;
+			// A perfect score on every question in the full round earns the graduation Rivet.
+			const graduate = perfect && mode === "full";
+			badge.textContent = `${shortName} ${graduate ? "Graduate" : perfect ? "Master" : "Pro"}`;
+			for (const id of ["reward-rivet", "cert-rivet"]) {
+				const img = document.getElementById(id) as HTMLImageElement;
+				const reward = document.getElementById("reward-rivet")!;
+				img.src = graduate ? reward.dataset.grad! : reward.dataset.hat!;
+				img.alt = graduate ? "Rivet in a graduation cap, holding a diploma" : "Rivet in a hard hat, cheering you on";
+				img.style.setProperty("--gw", graduate ? "29" : "31");
+				img.style.setProperty("--gh", graduate ? "39" : "36");
+			}
+			badge.classList.toggle("hidden", !great);
+			document.getElementById("reward-rivet")!.classList.toggle("hidden", !great);
+			results.classList.remove("hidden");
+			if (great) celebrate(perfect ? 90 : 45, perfect && mode === "full");
+			const panel = document.getElementById("certificate-panel")!;
+			panel.classList.toggle("hidden", !perfect);
+			if (perfect) {
+				document.getElementById("cert-score")!.textContent = `${score} / ${active.length}`;
+				// The full round's perfect score earns the gold Graduate Diploma instead of the certificate.
+				document.getElementById("certificate")!.classList.toggle("is-graduate", graduate);
+				const text: Record<string, [string, string]> = {
+					"cert-heading": ["You graduated! Rivet's Graduate Diploma is yours.", "You earned Rivet's certificate!"],
+					"cert-intro": [
+						`Every one of the ${active.length} questions, right. Type your name, then print it out and hang it where the whole team can see it.`,
+						"A perfect score. Type your name, then print it out and hang it in the shop.",
+					],
+					"cert-title": [`${shortName} Graduate Diploma`, "Certificate of Achievement"],
+					"cert-presents": ["Rivet proudly awards this diploma to", "Rivet proudly presents this certificate to"],
+					"cert-award": [`Full ${title}`, title],
+					"print-cert": ["Print diploma", "Print certificate"],
+					"cert-closing": [graduateClosing, closing],
+				};
+				for (const [id, [grad, plain]] of Object.entries(text)) document.getElementById(id)!.textContent = graduate ? grad : plain;
+				document.getElementById("cert-date")!.textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+			}
+		}
+	}
+
+	function grade(card: HTMLLIElement, button: HTMLButtonElement) {
+		const right = button.dataset.correct === "true";
+		for (const option of card.querySelectorAll<HTMLButtonElement>(".option")) {
+			option.disabled = true;
+			if (option.dataset.correct === "true") option.classList.add(right ? "is-correct" : "is-missed");
+		}
+		if (!right) button.classList.add("is-wrong");
+		card.dataset.result = right ? "right" : "wrong";
+		const feedback = card.querySelector(".feedback")!;
+		const verdict = feedback.querySelector(".verdict")!;
+		verdict.textContent = right ? "Correct!" : "Not quite. The correct answer is highlighted.";
+		verdict.className = `verdict font-bold mb-1 ${right ? "text-yass-600" : "text-red-500"}`;
+		feedback.classList.remove("hidden");
+	}
+
+	quiz.addEventListener("click", (event) => {
+		const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".option");
+		if (!button || button.disabled) return;
+		const card = button.closest<HTMLLIElement>(".question")!;
+		if (mode === "full") {
+			// Pick (or change) an answer; nothing is graded until submit.
+			for (const option of card.querySelectorAll<HTMLButtonElement>(".option")) {
+				option.classList.toggle("is-selected", option === button);
+				option.setAttribute("aria-pressed", String(option === button));
+			}
+		} else {
+			grade(card, button);
+		}
+		update();
+	});
+
+	submitButton.addEventListener("click", () => {
+		if (submitButton.disabled) return;
+		submitted = true;
+		submitPanel.classList.add("hidden");
+		const missedList = document.getElementById("missed-list")!;
+		missedList.replaceChildren();
+		for (const card of active) {
+			const chosen = card.querySelector<HTMLButtonElement>(".is-selected")!;
+			chosen.classList.remove("is-selected");
+			grade(card, chosen);
+			if (card.dataset.result === "wrong") {
+				const item = document.createElement("li");
+				const link = document.createElement("a");
+				link.href = "#";
+				link.className = "block bg-graphite border border-graphite-border rounded-sm p-3 hover:border-yass-600 transition-colors";
+				const q = document.createElement("span");
+				q.className = "block text-ink font-semibold text-sm";
+				q.textContent = `${card.querySelector(".number")!.textContent}${card.querySelector("h2")!.textContent}`;
+				const yours = document.createElement("span");
+				yours.className = "block text-sm text-red-500 mt-1";
+				yours.textContent = `Your answer: ${chosen.textContent!.trim()}`;
+				const correct = document.createElement("span");
+				correct.className = "block text-sm text-yass-600 mt-0.5";
+				correct.textContent = `Right answer: ${card.querySelector<HTMLButtonElement>('.option[data-correct="true"]')!.textContent!.trim()}`;
+				link.append(q, yours, correct);
+				link.addEventListener("click", (e) => {
+					e.preventDefault();
+					card.scrollIntoView({ behavior: "smooth", block: "center" });
+				});
+				item.appendChild(link);
+				missedList.appendChild(item);
+			}
+		}
+		document.getElementById("missed")!.classList.toggle("hidden", missedList.children.length === 0);
+		update();
+		results.scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+
+	document.getElementById("next-unanswered")!.addEventListener("click", () => {
+		const next = active.find((card) => !card.querySelector(".is-selected"));
+		next?.scrollIntoView({ behavior: "smooth", block: "center" });
+		next?.querySelector<HTMLButtonElement>(".option")?.focus({ preventScroll: true });
+	});
+
+	for (const button of modeButtons) {
+		button.addEventListener("click", () => {
+			mode = button.dataset.mode!;
+			start();
+		});
+	}
+	function celebrate(count: number, graduate = false) {
+		const box = document.getElementById("confetti")!;
+		box.replaceChildren();
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		// A graduate gets gold confetti, twice as much, in two waves.
+		const colors = graduate
+			? ["#ffcd28", "#ffe27a", "#c99a06", "#ffcd28", "#6bbf2d", "#ffffff"]
+			: ["#6bbf2d", "#87d54d", "#ffcd28", "#f57c20", "#2d6fbf", "#ffffff"];
+		if (graduate) count *= 2;
+		for (let i = 0; i < count; i++) {
+			const piece = document.createElement("span");
+			piece.style.left = `${Math.random() * 100}%`;
+			piece.style.background = colors[i % colors.length];
+			piece.style.animationDelay = `${Math.random() * 0.6 + (graduate && i % 2 ? 1.2 : 0)}s`;
+			piece.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
+			box.appendChild(piece);
+		}
+	}
+
+	const nameInput = document.getElementById("cert-name-input") as HTMLInputElement;
+	nameInput.addEventListener("input", () => {
+		document.getElementById("cert-name")!.textContent = nameInput.value.trim() || "Your name";
+	});
+	// Print only the certificate: copy it to the top of the page while printing.
+	window.addEventListener("beforeprint", () => {
+		if (document.getElementById("certificate-panel")!.classList.contains("hidden")) return;
+		document.getElementById("print-root")?.remove();
+		const root = document.createElement("div");
+		root.id = "print-root";
+		root.appendChild(document.getElementById("certificate")!.cloneNode(true));
+		document.body.appendChild(root);
+		document.documentElement.classList.add("printing-cert");
+	});
+	window.addEventListener("afterprint", () => {
+		document.getElementById("print-root")?.remove();
+		document.documentElement.classList.remove("printing-cert");
+	});
+	document.getElementById("print-cert")!.addEventListener("click", () => window.print());
+
+	// Full screen: show the certificate alone, landscape, as large as the screen allows.
+	const stage = document.getElementById("cert-stage")!;
+	const certificate = document.getElementById("certificate")!;
+	function fitCertificate() {
+		// On a portrait screen the certificate turns a quarter turn, so it stays landscape and fills the screen.
+		const portrait = window.innerHeight > window.innerWidth;
+		const long = portrait ? window.innerHeight : window.innerWidth;
+		const short = portrait ? window.innerWidth : window.innerHeight;
+		let width = Math.min(long - 32, ((short - 32) * 11) / 8.5);
+		// Leave room for the exit button when the certificate would reach the top corner.
+		if (portrait) width = Math.min(long - 128, ((short - 32) * 11) / 8.5);
+		else if ((long - width) / 2 < 200) width = Math.min(long - 32, ((short - 128) * 11) / 8.5);
+		certificate.style.transform = portrait ? "rotate(90deg)" : "";
+		const scale = width / 768; // The certificate's size on a desktop page.
+		certificate.style.width = `${width}px`;
+		certificate.style.setProperty("--cu", `${16 * scale}px`);
+		// Whole pixels per art pixel, so Rivet and the seal stay crisp.
+		certificate.style.setProperty("--rivet-px", `${Math.max(2, Math.floor(6 * scale))}px`);
+		certificate.style.setProperty("--seal-px", `${Math.max(2, Math.floor(4 * scale))}px`);
+	}
+	function enterFull() {
+		stage.classList.add("is-full");
+		certificate.classList.add("is-full");
+		document.documentElement.style.overflow = "hidden";
+		fitCertificate();
+		window.addEventListener("resize", fitCertificate);
+		// Real full screen where the browser allows it, turned sideways on phones that can be.
+		stage.requestFullscreen?.().then(() => (screen.orientation as any)?.lock?.("landscape")).catch(() => {});
+		document.getElementById("cert-exit")!.focus();
+	}
+	function exitFull() {
+		if (!stage.classList.contains("is-full")) return;
+		stage.classList.remove("is-full");
+		certificate.classList.remove("is-full");
+		for (const prop of ["width", "transform", "--cu", "--rivet-px", "--seal-px"]) certificate.style.removeProperty(prop);
+		document.documentElement.style.overflow = "";
+		window.removeEventListener("resize", fitCertificate);
+		if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+		document.getElementById("full-cert")!.focus();
+	}
+	document.getElementById("full-cert")!.addEventListener("click", enterFull);
+	document.getElementById("cert-exit")!.addEventListener("click", exitFull);
+	document.addEventListener("fullscreenchange", () => {
+		if (!document.fullscreenElement) exitFull();
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") exitFull();
+	});
+
+	document.getElementById("retry")!.addEventListener("click", () => {
+		start();
+		quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+
+	start();
+</script>
+
+<style>
+	.mode-btn {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 700;
+		padding: 0.5rem 0.9rem;
+		border-radius: 2px;
+		border: 1px solid var(--color-graphite-border);
+		color: var(--color-dim);
+		cursor: pointer;
+		transition: border-color 0.15s, color 0.15s;
+	}
+	.mode-btn:hover {
+		border-color: var(--color-yass-600);
+	}
+	.mode-btn[aria-pressed="true"] {
+		background: var(--color-yass-600);
+		border-color: var(--color-yass-600);
+		color: var(--color-on-accent);
+	}
+	.option {
+		text-align: left;
+		padding: 0.75rem 1rem;
+		border-radius: 2px;
+		border: 1px solid var(--color-graphite-border);
+		background: var(--color-graphite);
+		color: var(--color-ink);
+		cursor: pointer;
+		transition: border-color 0.15s, background 0.15s;
+	}
+	.option:hover:not(:disabled) {
+		border-color: var(--color-yass-600);
+	}
+	.option:focus-visible,
+	.mode-btn:focus-visible {
+		outline: 2px solid var(--color-yass-600);
+		outline-offset: 2px;
+	}
+	.option:disabled {
+		cursor: default;
+	}
+	.option.is-correct,
+	.option.is-missed {
+		border-color: var(--color-yass-600);
+		background: var(--color-yass-soft);
+		font-weight: 600;
+	}
+	.option.is-selected {
+		border-color: var(--color-yass-600);
+		box-shadow: inset 0 0 0 1px var(--color-yass-600);
+		font-weight: 600;
+	}
+	.submit-btn:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+	.option.is-wrong {
+		border-color: #ef4444;
+		background: rgba(239, 68, 68, 0.08);
+	}
+	.quiz-image {
+		display: block;
+		width: 100%;
+		max-width: 360px;
+		height: auto;
+		margin: 0 0 1rem;
+		border: 1px solid var(--color-graphite-border);
+		border-radius: 12px;
+	}
+	.question[hidden] {
+		display: none;
+	}
+	.pixelated {
+		image-rendering: pixelated;
+	}
+	/* Rivet sprites are sized in whole art pixels (--gw x --gh) so every pixel stays the same size. */
+	.rivet-sprite {
+		width: calc(var(--gw) * 4px);
+		height: calc(var(--gh) * 4px);
+	}
+	.reward-pop {
+		animation: pop 0.5s ease-out;
+	}
+	@keyframes pop {
+		0% { transform: scale(0.4) translateY(20px); opacity: 0; }
+		70% { transform: scale(1.1); opacity: 1; }
+		100% { transform: scale(1); }
+	}
+	.confetti {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	.confetti :global(span) {
+		position: absolute;
+		top: -16px;
+		width: 8px;
+		height: 8px;
+		animation-name: fall;
+		animation-timing-function: linear;
+		animation-fill-mode: forwards;
+	}
+	@keyframes fall {
+		to { transform: translateY(520px) rotate(360deg); opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.reward-pop { animation: none; }
+	}
+
+	/* The certificate keeps light, print-friendly colors in both themes. */
+	.certificate {
+		--cu: 1rem;
+		font-size: var(--cu);
+		aspect-ratio: 11 / 8.5;
+		display: flex;
+		background: #ffffff;
+		color: #14181c;
+		padding: 10px;
+		border-radius: 2px;
+		background-image: repeating-linear-gradient(45deg, #6bbf2d 0 16px, #14181c 16px 32px);
+	}
+	.cert-inner {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: calc(2 * var(--cu));
+		background: #fffdf6;
+		border: 3px solid #14181c;
+		padding: calc(2 * var(--cu)) calc(2.5 * var(--cu));
+	}
+	.cert-inner {
+		position: relative;
+	}
+	.cert-seal,
+	.cert-honors {
+		display: none;
+	}
+	/* The full round's Graduate Diploma: gold where the certificate is green, a seal and an honors line. */
+	.certificate.is-graduate {
+		background-image: repeating-linear-gradient(45deg, #ffcd28 0 16px, #14181c 16px 32px);
+	}
+	.certificate.is-graduate .cert-inner {
+		border-color: #8a6200;
+		box-shadow: inset 0 0 0 6px #fffdf6, inset 0 0 0 8px #c99a06;
+		background: radial-gradient(ellipse at center, #fffdf6 55%, #fff4cf 100%);
+	}
+	.certificate.is-graduate .cert-seal {
+		display: block;
+		position: absolute;
+		bottom: calc(1.25 * var(--cu));
+		left: calc(1.25 * var(--cu));
+		width: calc(var(--gw) * var(--seal-px, 4px));
+		height: calc(var(--gh) * var(--seal-px, 4px));
+	}
+	.certificate.is-graduate .cert-honors {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: calc(0.8 * var(--cu));
+		font-weight: 700;
+		letter-spacing: 0.25em;
+		text-transform: uppercase;
+		color: #8a6200;
+		margin: -calc(0.75 * var(--cu)) 0 calc(1 * var(--cu));
+	}
+	.certificate.is-graduate .cert-kicker,
+	.certificate.is-graduate .cert-name,
+	.certificate.is-graduate .cert-sign {
+		color: #8a6200;
+	}
+	.cert-rivet {
+		flex: none;
+		width: calc(var(--gw) * var(--rivet-px, 6px));
+		height: calc(var(--gh) * var(--rivet-px, 6px));
+	}
+	.cert-body {
+		flex: 1;
+		text-align: center;
+	}
+	@media (max-width: 640px) {
+		.certificate:not(.is-full) {
+			aspect-ratio: auto;
+		}
+		.certificate:not(.is-full) .cert-inner {
+			flex-direction: column;
+			gap: calc(1 * var(--cu));
+			padding: calc(1.5 * var(--cu)) calc(1 * var(--cu));
+		}
+		.certificate:not(.is-full) .cert-rivet {
+			width: calc(var(--gw) * 4px);
+			height: calc(var(--gh) * 4px);
+		}
+		.certificate.is-graduate:not(.is-full) .cert-seal {
+			position: static;
+			order: -1;
+			width: calc(var(--gw) * 2px);
+			height: calc(var(--gh) * 2px);
+		}
+	}
+	.cert-kicker {
+		font-family: var(--font-mono);
+		font-size: calc(0.75 * var(--cu));
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: #457c1d;
+		margin-bottom: calc(0.5 * var(--cu));
+	}
+	.cert-title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(calc(1.5 * var(--cu)), 4vw, calc(2.4 * var(--cu)));
+		text-transform: uppercase;
+		line-height: 1.2;
+		margin-bottom: calc(1.25 * var(--cu));
+	}
+	.cert-small {
+		color: #4a5260;
+		font-size: calc(0.95 * var(--cu));
+	}
+	.cert-name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(calc(1.6 * var(--cu)), 5vw, calc(2.6 * var(--cu)));
+		color: #2e5313;
+		border-bottom: 2px solid #14181c;
+		display: inline-block;
+		min-width: 60%;
+		margin: calc(0.5 * var(--cu)) 0 calc(1 * var(--cu));
+		padding: 0 calc(1 * var(--cu)) calc(0.25 * var(--cu));
+		overflow-wrap: anywhere;
+	}
+	.cert-award {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: calc(1.4 * var(--cu));
+		margin: calc(0.25 * var(--cu)) 0 calc(1 * var(--cu));
+	}
+	.cert-footer {
+		display: flex;
+		justify-content: space-around;
+		gap: calc(1.5 * var(--cu));
+		margin-top: calc(2 * var(--cu));
+	}
+	.cert-footer > div {
+		min-width: calc(9 * var(--cu));
+	}
+	.cert-line {
+		border-bottom: 1px solid #14181c;
+		padding-bottom: calc(0.25 * var(--cu));
+		min-height: calc(1.75 * var(--cu));
+		font-weight: 600;
+	}
+	.cert-sign {
+		font-family: var(--font-pixel);
+		font-size: calc(0.85 * var(--cu));
+		color: #2e5313;
+	}
+	.cert-label {
+		font-family: var(--font-mono);
+		font-size: calc(0.7 * var(--cu));
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: #6b7280;
+		margin-top: calc(0.35 * var(--cu));
+	}
+
+	/* Full screen: the landscape certificate as big as the screen allows, on a dark stage.
+	   Script sets its width, --cu, and whole-pixel sprite sizes so the pixel art stays crisp. */
+	.cert-stage.is-full {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #14181c;
+	}
+	.certificate.is-full {
+		flex: none;
+	}
+	.certificate.is-full .cert-title {
+		font-size: calc(2.4 * var(--cu));
+	}
+	.certificate.is-full.is-graduate .cert-title {
+		font-size: calc(2 * var(--cu));
+	}
+	.certificate.is-full .cert-name {
+		font-size: calc(2.6 * var(--cu));
+	}
+	.cert-exit {
+		display: none;
+	}
+	.cert-stage.is-full .cert-exit {
+		display: block;
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+	}
+	@media print {
+		@page {
+			size: landscape;
+			margin: 0.4in;
+		}
+		:global(html.printing-cert),
+		:global(html.printing-cert body) {
+			background: #ffffff !important;
+		}
+		:global(html.printing-cert body > *:not(#print-root)) {
+			display: none !important;
+		}
+		.certificate {
+			aspect-ratio: auto;
+			height: 7.6in;
+			-webkit-print-color-adjust: exact;
+			print-color-adjust: exact;
+			break-inside: avoid;
+		}
+	}
+</style>

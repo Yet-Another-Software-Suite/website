@@ -1,13 +1,9 @@
 // Questions for /guidebook-quiz, from REV Robotics' FRC Guidebook V2.0 (2026).
-// `page` is the page number printed on the guidebook's page. Questions without one
+// The fields are described on QuizQuestion in src/components/Quiz.astro.
+// `ref` is the page number printed on the guidebook's page. Questions without one
 // cover shop basics the guidebook doesn't, like washers.
-// `answer` is the index of the correct option.
 // `core` groups ("gears": the Gearbox Ratios chart, "screws": hardware identification):
 // every quick round gets one question from each group.
-// `topic` groups questions that ask about the same thing, like the four on nyloc nuts.
-// A quick round asks at most one question per topic and per `core` group.
-// `keepOrder: true` keeps the options in order, for lettered answers like A, B, C.
-// `image` is a picture in public/quiz/, shown above the answers, with its `imageAlt`.
 export const guidebookUrl = "https://www.revrobotics.com/content/technical-resources/ION/FRC_Guidebook_V2.0.pdf";
 
 export const quizSections = [
@@ -21,7 +17,7 @@ export const quizSections = [
 				options: ["Button head", "Socket head cap", "Hex cap", "Flat head"],
 				answer: 0,
 				explain: "A button head has a low, rounded dome and a hex socket. Its short, low-profile head is what you usually want for brackets on extrusion.",
-				page: "4",
+				ref: "4",
 				core: "screws",
 				topic: "screw-heads",
 			},
@@ -32,7 +28,7 @@ export const quizSections = [
 				options: ["Button head", "Socket head cap", "Hex cap", "Carriage bolt"],
 				answer: 1,
 				explain: "A socket head cap screw has a tall, round head with a hex socket. It sticks up further than a button head.",
-				page: "4",
+				ref: "4",
 				core: "screws",
 				topic: "screw-heads",
 			},
@@ -43,7 +39,7 @@ export const quizSections = [
 				options: ["Button head", "Socket head cap", "Hex cap", "Set screw"],
 				answer: 2,
 				explain: "A hex cap screw has a six-sided head with no socket. You turn it with a wrench or nut driver instead of a hex key.",
-				page: "4",
+				ref: "4",
 				core: "screws",
 				topic: "screw-heads",
 			},
@@ -55,7 +51,7 @@ export const quizSections = [
 				keepOrder: true,
 				answer: 2,
 				explain: "C is the button head, with its low dome. A is a socket head cap screw and B is a hex cap screw.",
-				page: "4",
+				ref: "4",
 				core: "screws",
 				topic: "screw-heads",
 			},
@@ -67,7 +63,7 @@ export const quizSections = [
 				keepOrder: true,
 				answer: 1,
 				explain: "B has a nylon collar that grips the threads so it won't shake loose. A is a regular hex nut with nothing to stop it loosening from vibration, which is why the guidebook suggests nyloc nuts.",
-				page: "4",
+				ref: "4",
 				core: "screws",
 				topic: "nyloc",
 			},
@@ -79,7 +75,7 @@ export const quizSections = [
 				keepOrder: true,
 				answer: 2,
 				explain: "C is the shaft collar: a round ring with a big bore that slides over the shaft and a screw that clamps it in place. It keeps parts from sliding along the shaft. A is a bolt, and B is a nut, with a small threaded hole for a bolt.",
-				page: "21",
+				ref: "21",
 				core: "screws",
 				topic: "shaft-collars",
 			},
@@ -90,7 +86,7 @@ export const quizSections = [
 				options: ["Nyloc nut", "Regular hex nut", "Wing nut", "Coupling nut"],
 				answer: 0,
 				explain: "The colored nylon collar gives it away. It grips the threads so the nut won't shake loose.",
-				page: "4",
+				ref: "4",
 				core: "screws",
 				topic: "nyloc",
 			},
@@ -110,7 +106,7 @@ export const quizSections = [
 				options: ["A pop rivet", "A shoulder bolt", "A set screw", "A shaft collar"],
 				answer: 0,
 				explain: "A rivet tool pulls the mandrel until it snaps. That squishes the body so it holds both pieces together, and the mandrel is thrown away.",
-				page: "11",
+				ref: "11",
 				core: "screws",
 			},
 			{
@@ -123,14 +119,14 @@ export const quizSections = [
 				],
 				answer: 0,
 				explain: "Hardware is sized by diameter and threads per inch. #10-32 is about 3/16in across with 32 threads per inch. A 1/4-20 bolt is 1/4in across with 20 threads per inch.",
-				page: "4",
+				ref: "4",
 			},
 			{
 				q: "Which nut does the guidebook suggest to keep screws from loosening as the robot vibrates?",
 				options: ["Regular hex nut", "Wing nut", "Nyloc nut", "Coupling nut"],
 				answer: 2,
 				explain: "Nyloc nuts have a nylon collar that grips the threads, so they resist vibration.",
-				page: "4",
+				ref: "4",
 				topic: "nyloc",
 			},
 			{
@@ -143,7 +139,7 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "Thread the screw through the flat, threaded side first so the nylon collar engages the threads properly.",
-				page: "11",
+				ref: "11",
 				image: "/quiz/nyloc-sides.svg",
 				imageAlt: "Side view of a nyloc nut, with its flat side on the left and its nylon side on the right",
 				topic: "nyloc",
@@ -153,7 +149,7 @@ export const quizSections = [
 				options: ["A long hex cap screw, so it reaches the far wall", "A long socket head cap screw with a tall head", "A short screw with a low-profile button head", "A wood screw that cuts its own threads in the slot"],
 				answer: 2,
 				explain: "Shorter screws with a low-profile head, like a button head, are generally used for brackets on extrusion. Longer screws are for control system parts and thicker materials.",
-				page: "4",
+				ref: "4",
 				topic: "screw-heads",
 			},
 		],
@@ -166,14 +162,14 @@ export const quizSections = [
 				options: ["1/4in", "1/2in", "1in", "2in"],
 				answer: 1,
 				explain: "All 1in and smaller sides of REV's MAXTube have #10 clearance holes on a 1/2in pitch. Other brands of patterned extrusion use their own patterns, so check that your parts match.",
-				page: "6",
+				ref: "6",
 			},
 			{
 				q: "Which type of extrusion lets you place brackets anywhere and is a great option for linear motion?",
 				options: ["Patterned extrusion", "Plain stock", "T-slot extrusion", "Plywood"],
 				answer: 2,
 				explain: "T-slot extrusion isn't locked to a pitch, so brackets can go anywhere along the slots, and it works well for linear motion.",
-				page: "5",
+				ref: "5",
 			},
 			{
 				q: "Why does REV's ION Build System have 3-4-5 brackets?",
@@ -185,21 +181,21 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "A 45-45-90 triangle has a hypotenuse with an irrational length, so its holes miss the pattern. Sides in a 3-4-5 ratio keep every hole on pitch.",
-				page: "9-10",
+				ref: "9-10",
 			},
 			{
 				q: "What can happen if you over-tighten a bolt through a tube?",
 				options: ["The tube can crush or deform", "The bolt gets stronger", "The tube moves onto pitch", "Nothing, tighter is always better"],
 				answer: 0,
 				explain: "Over-tightening can crush the tube. For heavy-duty joints, support the tube from the inside, like with REV's MAXTube Internal Support.",
-				page: "10",
+				ref: "10",
 			},
 			{
 				q: "Why is polycarbonate a good material to mount your control system on?",
 				options: ["It's the cheapest material", "It doesn't conduct electricity", "It's magnetic", "It never cracks"],
 				answer: 1,
 				explain: "Polycarbonate is strong, flexible and doesn't conduct electricity, which makes it ideal for mounting electronics.",
-				page: "7",
+				ref: "7",
 				topic: "materials",
 			},
 			{
@@ -212,7 +208,7 @@ export const quizSections = [
 				],
 				answer: 0,
 				explain: "Teams check that a mechanism fits with a cheap prototype first, then build it in the final material. That saves money on every iteration.",
-				page: "7",
+				ref: "7",
 				topic: "materials",
 			},
 		],
@@ -225,7 +221,7 @@ export const quizSections = [
 				options: ["When one goes up, the other goes down", "They always change together, in the same direction", "They are unrelated, so gearing only changes one", "Only speed can be changed by gearing, not torque"],
 				answer: 0,
 				explain: "Transforming motion trades speed for torque or torque for speed. Gain one and you give up the other.",
-				page: "12",
+				ref: "12",
 				topic: "torque-speed",
 			},
 			{
@@ -233,7 +229,7 @@ export const quizSections = [
 				options: ["D-shaft", "Keyed shaft", "1/2in hex shaft", "A round shaft with set screws"],
 				answer: 2,
 				explain: "The six sides of a 1/2in hex shaft transfer torque reliably to wheels, gears, sprockets and more.",
-				page: "12",
+				ref: "12",
 				topic: "shafts",
 			},
 			{
@@ -246,7 +242,7 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "A D-shaft relies on set screws pressing on its flat side. They can fail under high torque and need re-tightening.",
-				page: "12",
+				ref: "12",
 				topic: "shafts",
 			},
 			{
@@ -254,7 +250,7 @@ export const quizSections = [
 				options: ["1/2in", "8mm", "13.75mm", "1.125in"],
 				answer: 1,
 				explain: "15T spline is 8mm across and spreads the load over 15 teeth.",
-				page: "13",
+				ref: "13",
 				topic: "shafts",
 			},
 			{
@@ -262,7 +258,7 @@ export const quizSections = [
 				options: ["Gears", "Sprockets and chain", "A single bearing", "Shaft collars"],
 				answer: 1,
 				explain: "Chain is ideal over long distances and is forgiving of small build errors.",
-				page: "14",
+				ref: "14",
 			},
 			{
 				q: "How should a properly tensioned chain be?",
@@ -274,7 +270,7 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "A tight chain wastes energy and wears parts out. A loose chain can slip off or skip teeth.",
-				page: "15",
+				ref: "15",
 				topic: "chain",
 			},
 			{
@@ -282,14 +278,14 @@ export const quizSections = [
 				options: ["5mm, the same as HTD belts", "1/4in, the same as #25 chain", "1/2in, the same as #50 chain", "3/8in, the same as #35 chain"],
 				answer: 1,
 				explain: "RT25 belts share #25 chain's 1/4in pitch, so the two can be swapped 1:1 on REV's MAX Pattern.",
-				page: "17",
+				ref: "17",
 			},
 			{
 				q: "Besides changing speed and torque, gears are also used to:",
 				options: ["Change the direction of rotation", "Store energy for later, like a spring", "Measure the angle of a mechanism", "Keep a shaft from sliding along its length"],
 				answer: 0,
 				explain: "Gears are compact and can reverse the direction of rotation.",
-				page: "17",
+				ref: "17",
 			},
 		],
 	},
@@ -306,7 +302,7 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "Put the highest ratio cartridge next to the motor, then mount the others in descending order.",
-				page: "19",
+				ref: "19",
 				topic: "planetary",
 			},
 			{
@@ -314,7 +310,7 @@ export const quizSections = [
 				options: ["12:1", "20:1", "60:1", "35:1"],
 				answer: 2,
 				explain: "Multiply each cartridge's ratio: 3 x 4 x 5 = 60:1.",
-				page: "19",
+				ref: "19",
 				topic: "planetary",
 			},
 			{
@@ -322,7 +318,7 @@ export const quizSections = [
 				options: ["Intakes and flywheels", "Drivetrains", "Elevators and arms", "Turrets"],
 				answer: 0,
 				explain: "Intakes and flywheels need speed more than torque, so they sit at the low end of the chart, from 1:1 to about 5:1.",
-				page: "19",
+				ref: "19",
 				core: "gears",
 			},
 			{
@@ -330,7 +326,7 @@ export const quizSections = [
 				options: ["Intakes and flywheels", "Drivetrains", "Elevators and arms", "Conveyors"],
 				answer: 2,
 				explain: "Elevators and arms lift weight against gravity, so they need the most torque and the highest ratios.",
-				page: "19",
+				ref: "19",
 				core: "gears",
 			},
 			{
@@ -338,7 +334,7 @@ export const quizSections = [
 				options: ["About 1:1 to 5:1", "About 4:1 to 13:1", "About 10:1 to 100:1", "Exactly 100:1"],
 				answer: 1,
 				explain: "Drivetrains sit in the middle of the chart, about 4:1 to 13:1, trading some speed for the torque to push. Other motors and gearboxes have their own best ranges.",
-				page: "19",
+				ref: "19",
 				core: "gears",
 			},
 			{
@@ -346,7 +342,7 @@ export const quizSections = [
 				options: ["More speed and less torque", "More torque and less speed", "More speed and more torque", "No change"],
 				answer: 1,
 				explain: "The chart's arrow runs from more speed on the left to more torque on the right. The chart's ranges are for REV's NEO 2.0 and MAXPlanetary, so check your own motor's load ratings too.",
-				page: "19",
+				ref: "19",
 				core: "gears",
 				topic: "torque-speed",
 			},
@@ -360,7 +356,7 @@ export const quizSections = [
 				options: ["One", "Two", "As many as possible", "None if it's short"],
 				answer: 1,
 				explain: "With only one support, a shaft can pivot under load. Two points of contact hold it steady.",
-				page: "20",
+				ref: "20",
 				topic: "shaft-support",
 			},
 			{
@@ -368,7 +364,7 @@ export const quizSections = [
 				options: ["Captured", "Near", "Far", "Floating"],
 				answer: 0,
 				explain: "A captured load sits between its two supports. If you can't capture it, keep the load as close to the supports as possible.",
-				page: "20",
+				ref: "20",
 				topic: "shaft-support",
 			},
 			{
@@ -376,7 +372,7 @@ export const quizSections = [
 				options: ["It becomes overconstrained and can bind", "It spins faster because the load is shared", "It becomes captured, which is the best setup", "It needs fewer spacers to stay aligned"],
 				answer: 0,
 				explain: "Every bearing adds a constraint. Too many can bind the shaft, stress the actuators and damage parts.",
-				page: "20",
+				ref: "20",
 				topic: "shaft-support",
 			},
 			{
@@ -384,7 +380,7 @@ export const quizSections = [
 				options: ["Tape wrapped around the shaft", "Spacers and shaft collars", "Tension from the chain or belt", "Rivets through the shaft"],
 				answer: 1,
 				explain: "Spacers and shaft collars hold parts in line and keep the shaft from sliding out.",
-				page: "21",
+				ref: "21",
 				topic: "shaft-collars",
 			},
 			{
@@ -392,14 +388,14 @@ export const quizSections = [
 				options: ["As the only way to stop a mechanism", "As a backup to stopping motion in code", "Never", "Only on drivetrains"],
 				answer: 1,
 				explain: "Hard stops can break parts, create pinch points and damage motors, so they back up the limits you set in code.",
-				page: "22",
+				ref: "22",
 			},
 			{
 				q: "A ratchet allows motion in how many directions?",
 				options: ["None, it locks the shaft in place", "One, using a pawl and gear", "Two, using a pawl and a spring", "Any direction, like a clutch"],
 				answer: 1,
 				explain: "A ratchet's pawl lets the gear turn one way and wedges in its teeth to stop the other way.",
-				page: "22",
+				ref: "22",
 			},
 		],
 	},
@@ -416,14 +412,14 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "A live axle turns with the wheel and drives it. A dead axle stays still and the wheel spins on bearings.",
-				page: "23",
+				ref: "23",
 			},
 			{
 				q: "Which wheel helps a differential drivetrain turn more easily?",
 				options: ["Mecanum", "Omni", "Flap", "Cone"],
 				answer: 1,
 				explain: "Omni wheels have rollers that slide sideways, so the robot turns with less scrub.",
-				page: "26",
+				ref: "26",
 				topic: "differential-turning",
 			},
 			{
@@ -431,7 +427,7 @@ export const quizSections = [
 				options: ["All rollers point the same way", "In an X pattern when seen from above", "Only on the front", "On two wheels only"],
 				answer: 1,
 				explain: "Two left-handed and two right-handed wheels form an X from above. Driving same-handed pairs opposite ways moves the robot sideways.",
-				page: "26",
+				ref: "26",
 				topic: "mecanum",
 			},
 			{
@@ -439,7 +435,7 @@ export const quizSections = [
 				options: ["It can't drive straight forward without strafing at the same time", "It's easier to push around because the wheels are rollers", "It needs eight motors, two for each wheel", "It can't turn in place, only drive and strafe"],
 				answer: 1,
 				explain: "Mecanum is very maneuverable, but its rollers make the robot easier to push.",
-				page: "27",
+				ref: "27",
 				topic: "mecanum",
 			},
 			{
@@ -447,7 +443,7 @@ export const quizSections = [
 				options: ["Lower the middle wheel", "Remove a motor", "Use smaller bumpers", "Raise the middle wheel"],
 				answer: 0,
 				explain: "Lowering the middle wheel means not every wheel touches the floor at once, so turning has less friction.",
-				page: "27",
+				ref: "27",
 				topic: "differential-turning",
 			},
 			{
@@ -455,7 +451,7 @@ export const quizSections = [
 				options: ["Both drive the wheel", "One drives the wheel and one steers it", "One drives and one runs the intake", "One is a spare"],
 				answer: 1,
 				explain: "Each module has a drive motor and a steering motor, so every wheel can point any direction.",
-				page: "27",
+				ref: "27",
 				topic: "swerve",
 			},
 			{
@@ -468,7 +464,7 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "The absolute encoder on the steering measures the angle the wheel has pivoted to. Because it's absolute, it knows that angle the moment the robot powers on, so your code can aim every wheel without lining them up by hand first.",
-				page: "28",
+				ref: "28",
 				topic: "swerve",
 			},
 		],
@@ -481,7 +477,7 @@ export const quizSections = [
 				options: ["Collect, Circulate, Deposit", "Detect, Approach, Release", "Lift, Rotate, Release", "Grab, Balance, Throw"],
 				answer: 0,
 				explain: "Collecting picks a game element up, circulating moves it inside the robot and depositing scores or leaves it.",
-				page: "29",
+				ref: "29",
 				topic: "mechanism-actions",
 			},
 			{
@@ -489,7 +485,7 @@ export const quizSections = [
 				options: ["Collecting", "Circulating", "Depositing", "Constraining"],
 				answer: 2,
 				explain: "Launching is depositing, just like placing, dropping or stacking.",
-				page: "29",
+				ref: "29",
 				topic: "mechanism-actions",
 			},
 			{
@@ -502,7 +498,7 @@ export const quizSections = [
 				],
 				answer: 0,
 				explain: "Heavier wheels store more energy, and closed loop control brings the speed back up between shots.",
-				page: "32",
+				ref: "32",
 				topic: "flywheel",
 			},
 			{
@@ -510,7 +506,7 @@ export const quizSections = [
 				options: ["The battery voltage when the shot is fired", "The space between the hood and the flywheel", "How much the robot weighs, pressing it down", "The size of the bumper gap it enters through"],
 				answer: 1,
 				explain: "The gap between the hood and the flywheel sets the squish. Compression, flywheel speed and hood angle shape the shot.",
-				page: "32",
+				ref: "32",
 				topic: "flywheel",
 			},
 			{
@@ -518,14 +514,14 @@ export const quizSections = [
 				options: ["Cascading", "Continuous", "Scissor", "Turret"],
 				answer: 1,
 				explain: "Continuous elevators extend one stage at a time. Cascading elevators move every stage at once, so their position is an estimate.",
-				page: "34",
+				ref: "34",
 			},
 			{
 				q: "Why does a four bar arm keep a bucket of water from spilling?",
 				options: ["Its end stays parallel to the main support", "It moves faster than a single-pivot arm", "It has more joints, so they absorb the sloshing", "It uses pneumatics to hold the bucket level"],
 				answer: 0,
 				explain: "The opposite bars stay parallel, so whatever is on the end keeps its orientation.",
-				page: "38",
+				ref: "38",
 				topic: "four-bar",
 			},
 			{
@@ -538,7 +534,7 @@ export const quizSections = [
 				],
 				answer: 1,
 				explain: "A chain or belt replaces one bar. It's usually lighter than extrusion.",
-				page: "38",
+				ref: "38",
 				topic: "four-bar",
 			},
 		],
@@ -551,21 +547,21 @@ export const quizSections = [
 				options: ["Move to a specific angle", "Spin continuously in both directions", "Run on electricity from the battery", "Turn a gear or a pulley"],
 				answer: 0,
 				explain: "Servos can be told to move to a specific angle. Some can also run continuously.",
-				page: "39",
+				ref: "39",
 			},
 			{
 				q: "What does a brushless motor need to run?",
 				options: ["Only a battery and a breaker, wired straight to it", "A motor controller designed for brushless motors", "Brushes that are replaced every few events", "A pneumatic tank to cool its windings"],
 				answer: 1,
 				explain: "Without brushes to sequence the power, a brushless motor needs a matching motor controller to commutate it.",
-				page: "39",
+				ref: "39",
 			},
 			{
 				q: "What is special about a pneumatic cylinder's output?",
 				options: ["It's binary: fully extended or fully retracted", "It can stop anywhere along its stroke", "It spins, like a motor with no gearbox", "It measures distance, like an encoder"],
 				answer: 0,
 				explain: "A cylinder is either extended or retracted, which is great for repeating the same motion, like deploying an intake.",
-				page: "40",
+				ref: "40",
 			},
 		],
 	},
