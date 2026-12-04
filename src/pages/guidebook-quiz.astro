@@ -1,5 +1,6 @@
 ---
 import { guidebookUrl, quizSections } from "../data/guidebookQuiz.js";
+import gradRivet from "../assets/rivet/graduating-sprite.png";
 import hardHatRivet from "../assets/rivet/hard-hat.png";
 import Layout from "../layouts/Layout.astro";
 
@@ -80,7 +81,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 			<div id="results" class="hidden relative overflow-hidden mt-10 bg-graphite-panel border border-yass-600 rounded-sm p-6 sm:p-8 text-center" aria-live="polite">
 				<div id="confetti" class="confetti" aria-hidden="true"></div>
-				<img id="reward-rivet" src={hardHatRivet.src} alt="Rivet in a hard hat, cheering you on" width="124" height="144" class="hidden mx-auto mb-4 pixelated reward-pop" />
+				<img id="reward-rivet" src={hardHatRivet.src} alt="Rivet in a hard hat, cheering you on" style="--gw: 31; --gh: 36" data-hat={hardHatRivet.src} data-grad={gradRivet.src} class="rivet-sprite hidden mx-auto mb-4 pixelated reward-pop" />
 				<p id="reward-badge" class="hidden inline-block font-mono text-xs uppercase tracking-wider font-bold px-3 py-1.5 rounded-sm bg-yass-600 text-on-accent mb-4"></p>
 				<p class="font-mono text-xs uppercase tracking-wider text-faint mb-2">Your score</p>
 				<p class="text-4xl sm:text-5xl font-bold text-yass-600 mb-3"><span id="final-score"></span></p>
@@ -105,7 +106,7 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 
 				<div id="certificate" class="certificate">
 					<div class="cert-inner">
-						<img src={hardHatRivet.src} alt="Rivet, the YASS mascot, in a hard hat" width="186" height="216" class="cert-rivet pixelated" />
+						<img id="cert-rivet" src={hardHatRivet.src} alt="Rivet, the YASS mascot, in a hard hat" style="--gw: 31; --gh: 36" class="cert-rivet pixelated" />
 						<div class="cert-body">
 						<p class="cert-kicker">Yet Another Software Suite</p>
 						<p class="cert-title">Certificate of Achievement</p>
@@ -207,7 +208,17 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 					? `${percent}%. Amazing work! You really know your robots. Go for 100% to earn Rivet's certificate.`
 					: `${percent}%. Great start! Every answer you missed is a new thing you learned. Read the study guide and go again.`;
 			const badge = document.getElementById("reward-badge")!;
-			badge.textContent = perfect ? "Guidebook Master" : "Guidebook Pro";
+			// A perfect score on every question in the full round earns the graduation Rivet.
+			const graduate = perfect && mode === "full";
+			badge.textContent = graduate ? "Guidebook Graduate" : perfect ? "Guidebook Master" : "Guidebook Pro";
+			for (const id of ["reward-rivet", "cert-rivet"]) {
+				const img = document.getElementById(id) as HTMLImageElement;
+				const reward = document.getElementById("reward-rivet")!;
+				img.src = graduate ? reward.dataset.grad! : reward.dataset.hat!;
+				img.alt = graduate ? "Rivet in a graduation cap, holding a diploma" : "Rivet in a hard hat, cheering you on";
+				img.style.setProperty("--gw", graduate ? "29" : "31");
+				img.style.setProperty("--gh", graduate ? "39" : "36");
+			}
 			badge.classList.toggle("hidden", !great);
 			document.getElementById("reward-rivet")!.classList.toggle("hidden", !great);
 			results.classList.remove("hidden");
@@ -348,6 +359,11 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	.pixelated {
 		image-rendering: pixelated;
 	}
+	/* Rivet sprites are sized in whole art pixels (--gw x --gh) so every pixel stays the same size. */
+	.rivet-sprite {
+		width: calc(var(--gw) * 4px);
+		height: calc(var(--gh) * 4px);
+	}
 	.reward-pop {
 		animation: pop 0.5s ease-out;
 	}
@@ -398,6 +414,8 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 	}
 	.cert-rivet {
 		flex: none;
+		width: calc(var(--gw) * 6px);
+		height: calc(var(--gh) * 6px);
 	}
 	.cert-body {
 		flex: 1;
@@ -413,8 +431,8 @@ const studyGuideUrl = "/blog/frc-guidebook-study-guide";
 			padding: 1.5rem 1rem;
 		}
 		.cert-rivet {
-			width: 124px;
-			height: 144px;
+			width: calc(var(--gw) * 4px);
+			height: calc(var(--gh) * 4px);
 		}
 	}
 	.cert-kicker {
