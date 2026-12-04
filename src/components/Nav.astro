@@ -1,6 +1,7 @@
 ---
 import mascot from "../assets/logo/mascot.png";
 import ThemeToggle from "./ThemeToggle.astro";
+import { quizzes } from "../data/quizzes.js";
 
 const links = [
 	{ href: "/", label: "Home" },
@@ -12,7 +13,11 @@ const links = [
 	{ href: "/contact", label: "Contact" },
 ];
 
-const currentPath = new URL(Astro.request.url).pathname;
+// Built pages end in a slash ("/blog/"), so drop it to match the links.
+const currentPath = new URL(Astro.request.url).pathname.replace(/(.)\/$/, "$1");
+// The Quizzes menu goes after this link.
+const quizzesAfter = "/blog";
+const onQuiz = quizzes.some((quiz) => quiz.href === currentPath);
 ---
 
 <header class="sticky top-0 z-50 bg-graphite/90 backdrop-blur-sm border-b border-graphite-border">
@@ -24,6 +29,7 @@ const currentPath = new URL(Astro.request.url).pathname;
 
 		<div class="hidden xl:flex items-center gap-6">
 			{links.map((link) => (
+				<>
 				<a
 					href={link.href}
 					class={`font-mono text-xs uppercase tracking-wider transition-colors ${
@@ -36,6 +42,34 @@ const currentPath = new URL(Astro.request.url).pathname;
 				>
 					{link.label}
 				</a>
+				{link.href === quizzesAfter && (
+					<div class="quiz-menu relative flex">
+						<button
+							id="quiz-menu-toggle"
+							type="button"
+							aria-expanded="false"
+							aria-controls="quiz-menu"
+							class={`group inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider transition-colors ${onQuiz ? "text-yass-600" : "text-dim hover:text-yass-600"}`}
+						>
+							Quizzes
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 motion-safe:transition-transform group-aria-expanded:rotate-180" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+							</svg>
+						</button>
+						<div id="quiz-menu" class="hidden absolute left-1/2 -translate-x-1/2 top-full mt-3 min-w-60 bg-graphite-panel border border-graphite-border rounded-sm shadow-lg py-2">
+							{quizzes.map((quiz) => (
+								<a
+									href={quiz.href}
+									aria-current={currentPath === quiz.href ? "page" : undefined}
+									class={`block px-4 py-2.5 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-graphite ${currentPath === quiz.href ? "text-yass-600" : "text-dim hover:text-yass-600"}`}
+								>
+									{quiz.label}
+								</a>
+							))}
+						</div>
+					</div>
+				)}
+				</>
 			))}
 			<a
 				href="https://discord.gg/yass"
@@ -71,6 +105,7 @@ const currentPath = new URL(Astro.request.url).pathname;
 	<div id="mobile-menu" class="hidden xl:hidden border-t border-graphite-border px-4 sm:px-6 py-4">
 		<div class="flex flex-col gap-4">
 			{links.map((link) => (
+				<>
 				<a
 					href={link.href}
 					class={`font-mono text-sm uppercase tracking-wider transition-colors ${
@@ -83,6 +118,23 @@ const currentPath = new URL(Astro.request.url).pathname;
 				>
 					{link.label}
 				</a>
+				{link.href === quizzesAfter && (
+					<div>
+						<p class={`font-mono text-sm uppercase tracking-wider ${onQuiz ? "text-yass-600" : "text-dim"}`}>Quizzes</p>
+						<div class="flex flex-col gap-3 mt-3 pl-4 border-l border-graphite-border">
+							{quizzes.map((quiz) => (
+								<a
+									href={quiz.href}
+									aria-current={currentPath === quiz.href ? "page" : undefined}
+									class={`font-mono text-xs uppercase tracking-wider transition-colors ${currentPath === quiz.href ? "text-yass-600" : "text-dim hover:text-yass-600"}`}
+								>
+									{quiz.label}
+								</a>
+							))}
+						</div>
+					</div>
+				)}
+				</>
 			))}
 			<a
 				href="https://discord.gg/yass"
@@ -122,8 +174,30 @@ const currentPath = new URL(Astro.request.url).pathname;
 		});
 	}
 
+	// The Quizzes menu opens on click, and closes on a click outside it or Escape.
+	function initQuizMenu() {
+		const toggle = document.getElementById("quiz-menu-toggle");
+		const menu = document.getElementById("quiz-menu");
+		if (!toggle || !menu) return;
+		const setOpen = (open: boolean) => {
+			menu.classList.toggle("hidden", !open);
+			toggle.setAttribute("aria-expanded", String(open));
+		};
+		toggle.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+		document.addEventListener("click", (event) => {
+			if (!toggle.parentElement!.contains(event.target as Node)) setOpen(false);
+		});
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && !menu.classList.contains("hidden")) {
+				setOpen(false);
+				toggle.focus();
+			}
+		});
+	}
+
 	document.addEventListener("DOMContentLoaded", () => {
 		initThemeToggle();
 		initMobileMenu();
+		initQuizMenu();
 	});
 </script>
