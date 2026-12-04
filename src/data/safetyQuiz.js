@@ -404,7 +404,7 @@ export const quizSections = [
 				topic: "carts",
 			},
 			{
-				q: "When may you step onto the field to get your robot?",
+				q: "When should you step onto the field to get your robot?",
 				options: ["Through an open gate, once the field lights turn green", "Over the guardrail, if the gate is crowded with other teams", "Through any gate, as soon as the match timer reaches zero", "Whenever the referees announce that the score is final"],
 				answer: 0,
 				explain: "Enter and exit the field only through open gates, and only when the field lights are green. Never step over the guardrail.",
@@ -431,7 +431,7 @@ export const quizSections = [
 				topic: "pit-tools",
 			},
 			{
-				q: "How may you solder in the pit?",
+				q: "How should you solder in the pit?",
 				options: ["With an electric iron or gun only", "With a small butane torch", "With a gas-powered soldering iron", "Not at all, at any event"],
 				answer: 0,
 				explain: "Soldering may be done with an electric iron or gun only.",
@@ -439,7 +439,7 @@ export const quizSections = [
 				topic: "soldering",
 			},
 			{
-				q: "Which of these may you not bring to an FRC event?",
+				q: "Which of these should you not bring to an FRC event?",
 				options: ["A drone", "A first-aid kit", "Spare safety glasses", "A battery charger"],
 				answer: 0,
 				explain: "Drones, skateboards, hoverboards, helium tanks, air horns and walkie-talkies don't belong at events.",
@@ -453,7 +453,7 @@ export const quizSections = [
 				...gm("section 14.5", 155),
 			},
 			{
-				q: "May a 3D printer run overnight in your pit?",
+				q: "Should a 3D printer run overnight in your pit?",
 				options: ["No, nothing automated runs overnight", "Yes, if it's fully enclosed", "Yes, if a mentor stays with it", "Only on the last night of the event"],
 				answer: 0,
 				explain: "No 3D printers or other automated manufacturing may run overnight in the pit.",

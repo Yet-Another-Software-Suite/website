@@ -255,7 +255,7 @@ export const quizSections = [
 				...gm("G208", 58),
 			},
 			{
-				q: "After a match, when may you go onto the field to get your robot?",
+				q: "After a match, when should you go onto the field to get your robot?",
 				options: ["When the field lights turn green", "When the field lights turn purple", "When the match timer reaches zero", "When the final score is announced"],
 				answer: 0,
 				explain: "The Head Referee has the field lights turned green when it's safe to retrieve robots. Purple means stay off the field.",

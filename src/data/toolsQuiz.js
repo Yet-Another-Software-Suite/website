@@ -135,7 +135,7 @@ export const quizSections = [
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=8"
 			},
 			{
-				"q": "May you take a tool's guard off to see the cut better?",
+				"q": "Should you take a tool's guard off to see the cut better?",
 				"options": [
 					"No, guards must stay on while the tool is used",
 					"Yes, as long as you're extra careful with your hands",
@@ -250,7 +250,7 @@ export const quizSections = [
 				"imageAlt": "The plug end of an extension cord. One of its prongs is bent, and the cord's outer jacket is cut open, showing the colored wires inside."
 			},
 			{
-				"q": "May you plug in or unplug a cord with wet hands?",
+				"q": "Should you plug in or unplug a cord with wet hands?",
 				"options": [
 					"No, your hands must be dry",
 					"Yes, if the plug is grounded",
@@ -363,7 +363,7 @@ export const quizSections = [
 				"imageAlt": "A bench grinder seen from the side. The gap between the tongue guard, at the top front of the wheel guard, and the wheel is circled in blue"
 			},
 			{
-				"q": "May you adjust a bench grinder's work rest while the wheel is spinning?",
+				"q": "Should you adjust a bench grinder's work rest while the wheel is spinning?",
 				"options": [
 					"No, only with the wheel stopped",
 					"Yes, as long as you do it slowly",
@@ -426,7 +426,7 @@ export const quizSections = [
 				"imageAlt": "Two drill presses with a wooden part on the table. In A, a hand holds the part down. In B, a clamp holds the part to the table."
 			},
 			{
-				"q": "When may you change the drilling depth or move the part?",
+				"q": "When should you change the drilling depth or move the part?",
 				"options": [
 					"Only once the bit has stopped",
 					"Whenever the bit is raised up",
@@ -488,7 +488,7 @@ export const quizSections = [
 				"imageAlt": "Two band saws cutting the same wooden part. In A, the guard is lowered to just above the part. In B, the blade guard is raised high, leaving a long stretch of blade exposed above the part."
 			},
 			{
-				"q": "When may you reach in for a piece you just cut on the band saw?",
+				"q": "When should you reach in for a piece you just cut on the band saw?",
 				"options": [
 					"Only once the blade has stopped",
 					"Right away, while the blade is slowing down",
@@ -603,7 +603,7 @@ export const quizSections = [
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
 			},
 			{
-				"q": "Which blades may you put on a chop or compound miter saw?",
+				"q": "Which blades should you put on a chop or compound miter saw?",
 				"options": [
 					"Only the recommended size, rated for the saw's RPM",
 					"Any blade that fits on the saw's arbor",
@@ -660,7 +660,7 @@ export const quizSections = [
 		"name": "Mills",
 		"questions": [
 			{
-				"q": "When may you measure a part that's still clamped on the mill?",
+				"q": "When should you measure a part that's still clamped on the mill?",
 				"options": [
 					"Only once the cutter has stopped",
 					"While it spins, if you move slowly",
@@ -848,7 +848,7 @@ export const quizSections = [
 				"topic": "air-cleaning"
 			},
 			{
-				"q": "May you blow dust off your clothes with an air gun?",
+				"q": "Should you blow dust off your clothes with an air gun?",
 				"options": [
 					"No, never point an air gun at anyone, yourself included",
 					"Yes, as long as the pressure is turned down low enough",
@@ -970,7 +970,7 @@ export const quizSections = [
 				"core": "hands"
 			},
 			{
-				"q": "A machine won't run with its cover open, because of a safety switch. May you bypass it to clean the machine while it runs?",
+				"q": "A machine won't run with its cover open, because of a safety switch. Should you bypass it to clean the machine while it runs?",
 				"options": [
 					"No, bypassing it to clean a running machine causes amputations",
 					"Yes, if you only clean the parts that are far from the blade",
