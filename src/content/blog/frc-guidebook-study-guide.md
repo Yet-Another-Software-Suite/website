@@ -70,10 +70,8 @@ This is where a spinning motor becomes a robot that does something. It's also ex
 
 **Formulas to know:**
 
-- For two same-size sprockets, links of #25 chain (or teeth on one of REV's RT25 belts) = (center-to-center distance x 8) + teeth on one sprocket. For 4in and 24T: (4 x 8) + 24 = **56**.
 - Pitch diameter = module x teeth.
 - Center-to-center distance = half of one pitch diameter + half of the other.
-- Two of REV's ION gears that add up to **80 teeth** sit 2in apart on REV's MAX Pattern.
 
 ## Gearboxes (page 19)
 
