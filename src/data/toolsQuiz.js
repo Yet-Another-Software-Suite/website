@@ -66,6 +66,75 @@ export const quizSections = [
 		]
 	},
 	{
+		"name": "Hammers",
+		"questions": [
+			{
+				"q": "A hammer's wooden handle is cracked, and the head wobbles. What can happen?",
+				"options": [
+					"The head can fly off and hit you or someone else",
+					"The handle bends a little more on every swing",
+					"It hits softer, so nails just take longer to drive",
+					"Nothing, as long as you grip it up near the head"
+				],
+				"answer": 0,
+				"explain": "If a wooden handle on a tool like a hammer or an axe is loose, splintered or cracked, the head can fly off and hit the user or someone nearby. Wooden handles must not be splintered. Take the hammer out of use.",
+				"ref": "OSHA 3080, Hand and Power Tools, page 3",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=7",
+				"topic": "hammer-handle",
+				"image": "/quiz/tools/hammer-cracked.svg",
+				"imageAlt": "A claw hammer with a wooden handle. The handle has a long crack running along it near the head, and the head has come loose on the handle, tilted with a gap around it."
+			},
+			{
+				"q": "Bob was asked to smash an old desk with a sledgehammer. Why does he need safety glasses?",
+				"options": [
+					"Hammering sends chips and splinters flying at your eyes",
+					"He doesn't: OSHA only asks for glasses on power tools",
+					"Only to keep the sweat from running into his eyes",
+					"He doesn't, as long as he shuts his eyes tight on every swing"
+				],
+				"answer": 0,
+				"explain": "OSHA lists hammering, along with chipping, grinding, sawing and power tools, as a way for chips to get into your eyes. Bob needs safety glasses. A shirt wouldn't hurt either.",
+				"ref": "OSHA 3151, Personal Protective Equipment, page 10",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=12",
+				"topic": "bob-desk",
+				"image": "/quiz/tools/bob-desk.svg",
+				"imageAlt": "Bob, in sandals, beach shorts and a headband, with no shirt and no safety glasses, grins as he smashes an old desk in half with a sledgehammer. A drawer is flying off, and splinters are flying, one of them toward his face."
+			},
+			{
+				"q": "Bob is smashing the desk in sandals. What should he have on his feet?",
+				"options": [
+					"Sturdy shoes that protect his feet from falling pieces",
+					"Nothing at all: bare feet give him the best grip on the floor",
+					"Sandals are fine, as long as the straps are on tight",
+					"Thick wool socks, so splinters can't get between his toes"
+				],
+				"answer": 0,
+				"explain": "Wear protective footwear when heavy objects or tools might fall on your feet, or when nails or sharp pieces could go through ordinary shoes. A sledgehammer and a falling desk are both.",
+				"ref": "OSHA 3151, Personal Protective Equipment, page 19",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=21",
+				"topic": "bob-desk",
+				"image": "/quiz/tools/bob-desk.svg",
+				"imageAlt": "Bob, in sandals, beach shorts and a headband, with no shirt and no safety glasses, grins as he smashes an old desk in half with a sledgehammer. A drawer is flying off, and splinters are flying, one of them toward his face."
+			},
+			{
+				"q": "Bob has finished off the desk. What should he do about the floor?",
+				"options": [
+					"Sweep it up, so no one slips near the tools and pieces",
+					"Leave the pieces for whoever uses the space after him",
+					"Nothing, since the pieces are all too big to slip on",
+					"Kick everything under a bench, out of everyone's way"
+				],
+				"answer": 0,
+				"explain": "Keep floors as clean and dry as possible, so no one slips while using, or walking around, dangerous hand tools.",
+				"ref": "OSHA 3080, Hand and Power Tools, page 4",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=8",
+				"topic": "bob-desk",
+				"image": "/quiz/tools/bob-desk.svg",
+				"imageAlt": "Bob, in sandals, beach shorts and a headband, with no shirt and no safety glasses, grins as he smashes an old desk in half with a sledgehammer. A drawer is flying off, and splinters are flying, one of them toward his face."
+			}
+		]
+	},
+	{
 		"name": "Power Tools",
 		"questions": [
 			{
