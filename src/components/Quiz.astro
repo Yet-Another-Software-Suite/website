@@ -24,6 +24,8 @@ export interface QuizQuestion {
 	/** A picture in public/, shown above the answers. */
 	image?: string;
 	imageAlt?: string;
+	/** A short caption shown under the picture. */
+	imageNote?: string;
 }
 
 export interface QuizSection {
@@ -145,8 +147,14 @@ const quickCount = Math.min(15, questions.length);
 							<span class="number"></span>{question.section}
 						</p>
 						<h2 class="font-bold text-ink text-lg mb-4">{question.q}</h2>
-						{question.image && (
+						{question.image && !question.imageNote && (
 							<img src={question.image} alt={question.imageAlt} width="360" height="200" loading="lazy" class="quiz-image" />
+						)}
+						{question.image && question.imageNote && (
+							<figure class="quiz-figure">
+								<img src={question.image} alt={question.imageAlt} width="360" height="200" loading="lazy" class="quiz-image" />
+								<figcaption class="text-sm italic text-faint">{question.imageNote}</figcaption>
+							</figure>
 						)}
 						<div class="options grid gap-2">
 							{question.options.map((option, optionIndex) => (
@@ -658,6 +666,13 @@ const quickCount = Math.min(15, questions.length);
 		margin: 0 0 1rem;
 		border: 1px solid var(--color-graphite-border);
 		border-radius: 12px;
+	}
+	.quiz-figure {
+		margin: 0 0 1rem;
+		max-width: 360px;
+	}
+	.quiz-figure .quiz-image {
+		margin-bottom: 0.375rem;
 	}
 	.question[hidden] {
 		display: none;
