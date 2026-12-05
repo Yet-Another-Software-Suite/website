@@ -10,6 +10,7 @@ export const gameManualUrl = "https://firstfrc.blob.core.windows.net/frc2026/Man
 const awardsUrl = "https://www.firstinspires.org/robotics/frc/awards";
 const submittedAwardsUrl = "https://www.firstinspires.org/resource-library/frc/submitted-awards";
 const judgeManualUrl = "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf";
+const waterUrl = "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html";
 const csaUrl = "https://www.firstinspires.org/community/volunteers/roles/control-system-advisor";
 
 // Each link opens the Game Manual PDF at the page it cites.
@@ -439,6 +440,15 @@ export const quizSections = [
 				answer: 0,
 				explain: "Don't save seats in the stands.",
 				...gm("E901", 159),
+			},
+			{
+				q: "It's a long event day of matches, scouting and cheering. Why keep drinking water?",
+				options: ["Low water can muddle your thinking and your mood", "You don't need to indoors: water is only for hot days", "Mostly so your voice lasts through all of the cheering", "Energy drinks do the same job and keep you awake too"],
+				answer: 0,
+				explain: "Water isn't just for hot days. Dehydration can cause unclear thinking and mood changes, which you don't want in the drive team or the scouting stands. Carry a reusable water bottle, and choose water over sugary drinks like soda and energy drinks.",
+				ref: "CDC, About Water and Healthier Drinks",
+				refUrl: waterUrl,
+				topic: "water",
 			},
 		],
 	},
