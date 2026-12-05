@@ -9,7 +9,6 @@
 export const gameManualUrl = "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf";
 const awardsUrl = "https://www.firstinspires.org/robotics/frc/awards";
 const submittedAwardsUrl = "https://www.firstinspires.org/resource-library/frc/submitted-awards";
-const judgeManualUrl = "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf";
 const waterUrl = "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html";
 const csaUrl = "https://www.firstinspires.org/community/volunteers/roles/control-system-advisor";
 
