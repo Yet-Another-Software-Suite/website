@@ -494,11 +494,11 @@ export const quizSections = [
 				"imageAlt": "A drill press with its parts labeled: the belt and pulleys under the top cover, the chuck that holds the bit, the drill bit, the feed handle that lowers the bit, and the table."
 			},
 			{
-				"q": "Which picture shows the right way to hold a part for drilling on a drill press?",
+				"q": "Which picture shows the right way to hold a small part for drilling on a drill press?",
 				"options": [
 					"A, clamped to the table",
 					"B, held down by hand",
-					"Both are fine for small parts",
+					"Both, if you press down hard",
 					"Neither: let the bit hold it"
 				],
 				"answer": 0,
