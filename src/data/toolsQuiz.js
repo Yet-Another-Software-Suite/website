@@ -176,8 +176,8 @@ export const quizSections = [
 				"explain": "Secure work with clamps or a vise, freeing both hands to operate the tool.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 4",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=8",
-				"image": "/quiz/tools/vise-clamp.svg",
-				"imageAlt": "Two ways to hold a part. On the left, a bench vise mounted on a bench, gripping a part between its jaws. On the right, a clamp holding a part down to the bench."
+				"image": "/quiz/tools/hand-drill-part.svg",
+				"imageAlt": "A cordless hand drill pointing down at a small metal part that sits on a workbench, about to drill it."
 			},
 			{
 				"q": "Why should you keep your finger off the switch while carrying a plugged-in tool?",
