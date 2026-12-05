@@ -380,10 +380,10 @@ export const quizSections = [
 		name: "Lifting and Moving Robots",
 		questions: [
 			{
-				q: "How many people does the Safety Manual prefer for lifting a robot?",
-				options: ["Two", "One", "Four", "Six"],
+				q: "Before lifting the robot, how should you decide how many people lift it?",
+				options: ["Make sure there are enough to lift it safely", "Always exactly two, however heavy the robot is", "As few as you can, so no one trips over anyone", "Whoever is closest, so it gets done quickly"],
 				answer: 0,
-				explain: "Before lifting, check that there are enough people to lift safely. Two people are preferred.",
+				explain: "Before a lift, the Safety Manual asks: are there enough people to perform the lift safely? Two people are preferred, so bring in more lifters when the robot's weight or size calls for it.",
 				...sm(13, "5.3.1"),
 				topic: "lifting",
 			},
