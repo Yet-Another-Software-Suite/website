@@ -1168,15 +1168,15 @@ export const quizSections = [
 				"imageNote": "Inspired by a real-world act of stupidity at the 2025 Manor district event."
 			},
 			{
-				"q": "How many people should lift a competition robot?",
+				"q": "Before lifting the robot, how should you decide how many people lift it?",
 				"options": [
-					"Two, which is preferred",
-					"One, so no one trips",
-					"Four, one for each corner",
-					"As many as can fit"
+					"Make sure there are enough to lift it safely",
+					"Always exactly two, however heavy the robot is",
+					"As few as you can, so no one trips over anyone",
+					"Whoever is closest, so it gets done quickly"
 				],
 				"answer": 0,
-				"explain": "Before lifting, make sure there are enough people to lift safely. Two people are preferred.",
+				"explain": "Before a lift, the Safety Manual asks: are there enough people to perform the lift safely? Two people are preferred, so bring in more lifters when the robot's weight or size calls for it.",
 				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
 				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
 				"topic": "lift-people"
