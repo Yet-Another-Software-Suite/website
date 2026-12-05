@@ -1232,6 +1232,24 @@ export const quizSections = [
 		]
 	},
 	{
+		"name": "Water and Heat",
+		"questions": [
+			{
+				"q": "You're working hard in a hot shop or pit. How much water should you drink?",
+				"options": [
+					"About a cup every 15 to 20 minutes",
+					"Only once you start to feel really thirsty",
+					"One big bottle at lunch, then one at dinner",
+					"An energy drink instead, for the caffeine"
+				],
+				"answer": 0,
+				"explain": "For moderate work in the heat, NIOSH says to drink 1 cup (8 oz.) of water every 15 to 20 minutes, and to avoid alcohol and drinks with high caffeine or sugar, like energy drinks. Don't overdo it either: no more than 6 cups an hour.",
+				"ref": "CDC NIOSH, Heat Stress: Workplace Recommendations",
+				"refUrl": "https://www.cdc.gov/niosh/heat-stress/recommendations/index.html"
+			}
+		]
+	},
+	{
 		"name": "Compressed Air",
 		"questions": [
 			{
