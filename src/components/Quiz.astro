@@ -283,7 +283,9 @@ const quickCount = Math.min(15, questions.length);
 	const submitPanel = document.getElementById("submit-panel")!;
 	const submitButton = document.getElementById("submit-quiz") as HTMLButtonElement;
 	// The full round is graded on submit; the quick round gives feedback right away.
+	// Double-clicking Full starts a full round that gives feedback right away too.
 	let submitted = false;
+	let instant = false;
 	const results = document.getElementById("results")!;
 	const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".mode-btn"));
 	let mode = "quick";
@@ -352,9 +354,12 @@ const quickCount = Math.min(15, questions.length);
 			card.querySelector(".number")!.textContent = `${i + 1}. `;
 			quiz.appendChild(card);
 		});
-		for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+		for (const button of modeButtons) {
+			button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+			if (button.dataset.mode === "full") button.textContent = `${button.dataset.label}${instant ? " \u00b7 instant" : ""}`;
+		}
 		submitted = false;
-		submitPanel.classList.toggle("hidden", mode !== "full");
+		submitPanel.classList.toggle("hidden", mode !== "full" || instant);
 		document.getElementById("missed")!.classList.add("hidden");
 		results.classList.add("hidden");
 		document.getElementById("certificate-panel")!.classList.add("hidden");
@@ -365,7 +370,7 @@ const quickCount = Math.min(15, questions.length);
 	function update() {
 		const answered = active.filter((card) => card.dataset.result);
 		const score = answered.filter((card) => card.dataset.result === "right").length;
-		if (mode === "full" && !submitted) {
+		if (mode === "full" && !instant && !submitted) {
 			const chosen = active.filter((card) => card.querySelector(".is-selected")).length;
 			const left = active.length - chosen;
 			barStatus.textContent = `Answered ${chosen} / ${active.length}`;
@@ -376,7 +381,7 @@ const quickCount = Math.min(15, questions.length);
 				: "Every question is answered. You can still change any answer before you submit.";
 			return;
 		}
-		barStatus.textContent = mode === "full"
+		barStatus.textContent = mode === "full" && !instant
 			? `Score ${score} / ${active.length}`
 			: `Score ${score} / ${answered.length} \u00b7 ${active.length - answered.length} to go`;
 		if (answered.length === active.length) {
@@ -448,7 +453,7 @@ const quickCount = Math.min(15, questions.length);
 		const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".option");
 		if (!button || button.disabled) return;
 		const card = button.closest<HTMLLIElement>(".question")!;
-		if (mode === "full") {
+		if (mode === "full" && !instant) {
 			// Pick (or change) an answer; nothing is graded until submit.
 			for (const option of card.querySelectorAll<HTMLButtonElement>(".option")) {
 				option.classList.toggle("is-selected", option === button);
@@ -505,10 +510,20 @@ const quickCount = Math.min(15, questions.length);
 	});
 
 	for (const button of modeButtons) {
+		button.dataset.label = button.textContent!.trim();
 		button.addEventListener("click", () => {
 			mode = button.dataset.mode!;
+			instant = false;
 			start();
 		});
+		// A double-click on Full skips the wait: each answer is graded as soon as you pick it.
+		if (button.dataset.mode === "full") {
+			button.addEventListener("dblclick", () => {
+				mode = "full";
+				instant = true;
+				start();
+			});
+		}
 	}
 	function celebrate(count: number, graduate = false) {
 		const box = document.getElementById("confetti")!;
@@ -608,6 +623,7 @@ const quickCount = Math.min(15, questions.length);
 
 <style>
 	.mode-btn {
+		user-select: none;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		text-transform: uppercase;
