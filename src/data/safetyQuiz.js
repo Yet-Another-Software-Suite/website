@@ -175,7 +175,7 @@ export const quizSections = [
 			},
 			{
 				q: "Bob switched off the soldering iron and left it lying on his notes. What's the problem?",
-				options: ["It stays hot after it's switched off", "None, since it cools as soon as it's off", "None, once the tip has been wiped clean", "None, if it was on for under a minute"],
+				options: ["It stays hot after it's switched off", "Solder can drip off the cold tip onto his notes", "The tip goes dull unless it's stored upright", "Someone might borrow it without asking him"],
 				image: "/quiz/safety/bob-solder-iron.svg",
 				imageAlt: "Bob walks away from the bench giving a thumbs up. Behind him, a soldering iron lies on the bench on top of a page of notes, out of its holder, and the paper under its tip is smoking.",
 				answer: 0,

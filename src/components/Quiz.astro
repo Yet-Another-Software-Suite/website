@@ -81,6 +81,10 @@ const { title, shortName, path, description, intro, source, sources, studyGuide,
 	Astro.props;
 const questions = sections.flatMap((section) => section.questions.map((question) => ({ ...question, section: section.name })));
 const quickCount = Math.min(15, questions.length);
+// Catch-all answers like "None of them", "Both" or "Neither" always go last when the options are shuffled.
+// "How many" questions are skipped, since there "None" is just a number.
+const catchAll = /^(none\b|neither\b|both\b|either\b|any of (them|these)\b|all (of|three|four)\b|all[,:])/i;
+const goesLast = (question: QuizQuestion, option: string) => !/how many/i.test(question.q) && catchAll.test(option);
 ---
 
 <Layout title={`${title} - Yet Another Software Suite`} description={description} url={`https://yassrobotics.com${path}`}>
@@ -167,7 +171,7 @@ const quickCount = Math.min(15, questions.length);
 						)}
 						<div class="options grid gap-2">
 							{question.options.map((option, optionIndex) => (
-								<button type="button" class="option" data-correct={optionIndex === question.answer ? "true" : "false"}>
+								<button type="button" class="option" data-correct={optionIndex === question.answer ? "true" : "false"} data-last={goesLast(question, option) ? "true" : undefined}>
 									{option}
 								</button>
 							))}
@@ -304,7 +308,10 @@ const quickCount = Math.min(15, questions.length);
 		const options = card.querySelector(".options")!;
 		const buttons = Array.from(options.children) as HTMLButtonElement[];
 		// Lettered answers (A, B, C) stay in order; shuffling them doesn't help.
-		for (const button of card.dataset.keepOrder ? buttons : shuffle(buttons)) {
+		const order = card.dataset.keepOrder ? buttons : shuffle(buttons);
+		// Catch-all answers stay at the bottom.
+		order.sort((a, b) => Number(a.dataset.last === "true") - Number(b.dataset.last === "true"));
+		for (const button of order) {
 			button.disabled = false;
 			button.classList.remove("is-correct", "is-wrong", "is-missed", "is-selected");
 			button.setAttribute("aria-pressed", "false");
