@@ -4,7 +4,7 @@
 import gradRivet from "../assets/rivet/graduating-sprite.png";
 import hardHatRivet from "../assets/rivet/hard-hat.png";
 import Layout from "../layouts/Layout.astro";
-import { acknowledgment } from "../data/quizzes.js";
+import { disclaimer } from "../data/quizzes.js";
 
 export interface QuizQuestion {
 	q: string;
@@ -84,8 +84,8 @@ const quickCount = Math.min(15, questions.length);
 ---
 
 <Layout title={`${title} - Yet Another Software Suite`} description={description} url={`https://yassrobotics.com${path}`}>
-	<script is:inline define:vars={{ ack: acknowledgment, path }}>
-		// Send readers to the acknowledgment until they accept its current version.
+	<script is:inline define:vars={{ ack: disclaimer, path }}>
+		// Send readers to the disclaimer until they accept its current version.
 		let accepted = true;
 		try {
 			accepted = localStorage.getItem(ack.storageKey) === ack.version;
@@ -268,7 +268,7 @@ const quickCount = Math.min(15, questions.length);
 			</div>
 
 			<p class="mt-10 text-xs text-faint text-center leading-relaxed" set:html={credit} />
-			<p class="mt-3 text-xs text-faint text-center"><a href={acknowledgment.href} class="underline underline-offset-2 hover:text-yass-600">Read the quiz acknowledgment</a></p>
+			<p class="mt-3 text-xs text-faint text-center"><a href={disclaimer.href} class="underline underline-offset-2 hover:text-yass-600">Read the quiz disclaimer</a></p>
 		</div>
 	</section>
 </Layout>

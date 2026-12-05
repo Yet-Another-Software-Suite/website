@@ -13,6 +13,7 @@ export default defineConfig({
 	// Posts that were renamed after they were published.
 	redirects: {
 		"/blog/yams-a301-and-more": "/blog/yams-a301-wrapper",
+		"/quiz-acknowledgment": "/quiz-disclaimer",
 	},
 
 	vite: {
