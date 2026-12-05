@@ -106,7 +106,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Secure work with clamps or a vise, freeing both hands to operate the tool.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 4",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=8"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=8",
+				"image": "/quiz/tools/vise-clamp.svg",
+				"imageAlt": "Two ways to hold a part. On the left, a bench vise mounted on a bench, gripping a part between its jaws. On the right, a clamp holding a part down to the bench."
 			},
 			{
 				"q": "Why should you keep your finger off the switch while carrying a plugged-in tool?",
@@ -191,7 +193,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "In a double-insulated tool, an internal layer of protective insulation completely isolates the external housing.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 6",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=10"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=10",
+				"image": "/quiz/tools/double-insulated.svg",
+				"imageAlt": "A power tool's label showing its ratings and the double-insulated symbol: a small square inside a larger square."
 			},
 			{
 				"q": "Can you use an electric tool in a damp or wet place?",
@@ -207,17 +211,20 @@ export const quizSections = [
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=11"
 			},
 			{
-				"q": "Working in a damp area, what should your tools be plugged into?",
+				"q": "You're working in a damp area. Which of these should your tools be plugged into?",
 				"options": [
-					"A GFCI (ground-fault circuit interrupter)",
-					"A surge protector power strip on the floor",
-					"A long, heavy-duty outdoor extension cord",
-					"Any outlet that has a cover plate on it"
+					"A, the ordinary wall outlet",
+					"B, the outlet with TEST and RESET buttons",
+					"C, the power strip",
+					"Any of them, if the cord is dry"
 				],
-				"answer": 0,
-				"explain": "In damp locations, inspect cords and equipment and use a ground-fault circuit interrupter (GFCI).",
+				"answer": 1,
+				"explain": "In damp locations, use a ground-fault circuit interrupter (GFCI): the outlet with TEST and RESET buttons. It cuts the power in a fraction of a second if current leaks, like through water or you.",
 				"ref": "OSHA 3294, Electrical Safety QuickCard, page 1",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3294.pdf#page=1"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3294.pdf#page=1",
+				"keepOrder": true,
+				"image": "/quiz/tools/outlets.svg",
+				"imageAlt": "Three places to plug in. A is an ordinary wall outlet. B is a wall outlet with TEST and RESET buttons between its two sockets: a GFCI. C is a power strip."
 			},
 			{
 				"q": "What should you check before using an extension cord?",
@@ -231,7 +238,9 @@ export const quizSections = [
 				"explain": "Cords must be visually inspected before use for loose parts, deformed and missing pins, and damage to the outer jacket or insulation, including pinched or crushed spots.",
 				"ref": "29 CFR 1910.334(a)(2)(i)",
 				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334",
-				"topic": "cord-check"
+				"topic": "cord-check",
+				"image": "/quiz/tools/cord-parts.svg",
+				"imageAlt": "The plug end of an extension cord with its parts labeled: the pins, or prongs, on the plug, and the jacket, the cord's outer covering."
 			},
 			{
 				"q": "You find an extension cord like the one in the picture. What should happen to it?",
@@ -310,7 +319,9 @@ export const quizSections = [
 				"explain": "The spindle speed must not exceed the maximum operating speed marked on the wheel.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 7",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=11",
-				"core": "grinders"
+				"core": "grinders",
+				"image": "/quiz/tools/wheel-label.svg",
+				"imageAlt": "A grinding wheel with a paper label in its center that gives its size and its maximum speed in RPM."
 			},
 			{
 				"q": "Why should you never clamp a hand-held angle grinder in a vise to use it?",
@@ -375,7 +386,9 @@ export const quizSections = [
 				"ref": "29 CFR 1910.215(a)(4)",
 				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215",
 				"core": "grinders",
-				"topic": "gaps"
+				"topic": "gaps",
+				"image": "/quiz/tools/grinder-parts.svg",
+				"imageAlt": "A bench grinder seen from the side, with its parts labeled: the wheel, the guard over the top and back, the tongue guard at the top front, and the work rest in front of the wheel."
 			},
 			{
 				"q": "A saw blade fits on your angle grinder. Can you use it?",
@@ -389,7 +402,9 @@ export const quizSections = [
 				"explain": "OSHA prohibits accessories the manufacturer didn't design or recommend. A saw blade that fits can still cause loss of control, cuts and amputations.",
 				"ref": "OSHA fact sheet 3950, Safe Use of Portable and Hand-Held Power Tools, page 1",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3950.pdf#page=1",
-				"core": "grinders"
+				"core": "grinders",
+				"image": "/quiz/tools/angle-grinder-saw-blade.svg",
+				"imageAlt": "A hand-held angle grinder seen from the side, with a toothed saw blade mounted on it where a grinding disc would go."
 			}
 		]
 	},
@@ -407,7 +422,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Amputations typically happen when the operator's gloves, loose clothing or jewelry get entangled in the rotating drill bit.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 41",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=43"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=43",
+				"image": "/quiz/tools/drill-press-parts.svg",
+				"imageAlt": "A drill press with its parts labeled: the belt and pulleys under the top cover, the chuck that holds the bit, the drill bit, the feed handle that lowers the bit, and the table."
 			},
 			{
 				"q": "Which picture shows the right way to hold a part for drilling on a drill press?",
@@ -436,7 +453,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Don't adjust the drill press while the bit is still rotating.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 42",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44",
+				"image": "/quiz/tools/drill-press-parts.svg",
+				"imageAlt": "A drill press with its parts labeled: the belt and pulleys under the top cover, the chuck that holds the bit, the drill bit, the feed handle that lowers the bit, and the table."
 			},
 			{
 				"q": "You need to move the belt to change a drill press's speed. What do you do first?",
@@ -449,7 +468,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "A cord-and-plug drill press doesn't need a lock if it's unplugged and the plug is in the exclusive control of the person working on it.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 42",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=44",
+				"image": "/quiz/tools/drill-press-parts.svg",
+				"imageAlt": "A drill press with its parts labeled: the belt and pulleys under the top cover, the chuck that holds the bit, the drill bit, the feed handle that lowers the bit, and the table."
 			}
 		]
 	},
@@ -468,7 +489,9 @@ export const quizSections = [
 				"explain": "Contact with the blade is the most common cause of injury, and a band saw can't be completely guarded.",
 				"ref": "OSHA Machine Guarding eTool, Band Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/band",
-				"topic": "band-saw"
+				"topic": "band-saw",
+				"image": "/quiz/tools/band-saw-parts.svg",
+				"imageAlt": "A band saw with its parts labeled: the blade, a continuous band that runs around wheels inside the frame; the adjustable upper blade guard; and the table."
 			},
 			{
 				"q": "Which band saw has its blade guard set the right way?",
@@ -499,7 +522,9 @@ export const quizSections = [
 				"explain": "Don't retrieve material until the blade has stopped.",
 				"ref": "OSHA Machine Guarding eTool, Band Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/band",
-				"topic": "band-saw"
+				"topic": "band-saw",
+				"image": "/quiz/tools/band-saw-parts.svg",
+				"imageAlt": "A band saw with its parts labeled: the blade, a continuous band that runs around wheels inside the frame; the adjustable upper blade guard; and the table."
 			},
 			{
 				"q": "You need to cut a tight curve. Which blade should you use?",
@@ -512,7 +537,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Don't force a wide blade around a small radius; use a narrow blade for sharp turns.",
 				"ref": "OSHA Machine Guarding eTool, Hand-Held Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld",
+				"image": "/quiz/tools/blade-widths.svg",
+				"imageAlt": "A board with a tight curve drawn on it, next to the cross sections of two band saw blades: a wide blade and a narrow blade."
 			},
 			{
 				"q": "Using a jigsaw, where else can the blade cut you?",
@@ -525,7 +552,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Contact with the blade can also happen below the stock being cut.",
 				"ref": "OSHA Machine Guarding eTool, Hand-Held Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/handheld",
+				"image": "/quiz/tools/jigsaw-parts.svg",
+				"imageAlt": "A jigsaw cutting a board that hangs over the edge of a bench, with its parts labeled: the trigger in the handle, the shoe that rests on the board, and the blade."
 			},
 			{
 				"q": "When should a dull saw blade be replaced?",
@@ -538,7 +567,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Dull or badly tensioned saws must be removed before they start to make the material stick, jam or kick back.",
 				"ref": "29 CFR 1910.213(s)(1)",
-				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.213"
+				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.213",
+				"image": "/quiz/tools/kickback.svg",
+				"imageAlt": "A table saw seen from the side. The spinning blade has caught a board and is throwing it back toward the person feeding it: kickback."
 			}
 		]
 	},
@@ -556,7 +587,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "A chop saw is a circular saw on a spring-loaded pivoting arm. Compound miter saws are chop saws that can also make bevel cuts as well as miter cuts.",
 				"ref": "OSHA Machine Guarding eTool, Chop Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop",
+				"image": "/quiz/tools/miter-bevel.svg",
+				"imageAlt": "Two boards. On the left, a miter cut: the end is cut at an angle across the board's wide face, seen from above. On the right, a bevel cut: the end is cut at an angle through the board's thickness, seen from the side."
 			},
 			{
 				"q": "How do most serious miter saw injuries happen?",
@@ -570,7 +603,9 @@ export const quizSections = [
 				"explain": "The operator's hands may slip off the stock while pushing into the blade, causing severe cuts and amputations. Hands too close to the blade cause them too.",
 				"ref": "OSHA Machine Guarding eTool, Miter Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter",
-				"topic": "miter-hands"
+				"topic": "miter-hands",
+				"image": "/quiz/tools/miter-saw-parts.svg",
+				"imageAlt": "A compound miter saw seen from the side, with its parts labeled: the handle with its trigger, the blade guard over the blade, the fence the board rests against, and the base."
 			},
 			{
 				"q": "Which picture shows a safe place for your hand while cutting on a miter saw?",
@@ -600,7 +635,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Clamp the part to the fence with one hand and work the saw with the other: one hand secures the material, and the other stays firmly on the handle.",
 				"ref": "OSHA Machine Guarding eTool, Chop Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop",
+				"image": "/quiz/tools/miter-saw-parts.svg",
+				"imageAlt": "A compound miter saw seen from the side, with its parts labeled: the handle with its trigger, the blade guard over the blade, the fence the board rests against, and the base."
 			},
 			{
 				"q": "Which blades should you put on a chop or compound miter saw?",
@@ -613,7 +650,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Use only blades of the recommended size and RPM rating.",
 				"ref": "OSHA Machine Guarding eTool, Chop Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop",
+				"image": "/quiz/tools/miter-saw-parts.svg",
+				"imageAlt": "A compound miter saw seen from the side, with its parts labeled: the handle with its trigger, the blade guard over the blade, the fence the board rests against, and the base."
 			},
 			{
 				"q": "What should you always wear when using a miter saw?",
@@ -639,7 +678,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "The miter saw's guard must automatically adjust itself to the thickness of the material.",
 				"ref": "OSHA Machine Guarding eTool, Miter Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/miter",
+				"image": "/quiz/tools/miter-saw-parts.svg",
+				"imageAlt": "A compound miter saw seen from the side, with its parts labeled: the handle with its trigger, the blade guard over the blade, the fence the board rests against, and the base."
 			},
 			{
 				"q": "A chop saw's guard is slow to come back down. What do you do?",
@@ -652,7 +693,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "If a guard seems slow to return to its normal position, adjust or repair it immediately.",
 				"ref": "OSHA Machine Guarding eTool, Chop Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/chop",
+				"image": "/quiz/tools/miter-saw-parts.svg",
+				"imageAlt": "A compound miter saw seen from the side, with its parts labeled: the handle with its trigger, the blade guard over the blade, the fence the board rests against, and the base."
 			}
 		]
 	},
@@ -671,7 +714,9 @@ export const quizSections = [
 				"explain": "Measuring the part, or loading and unloading it, while the cutter is still rotating is a frequent cause of milling machine amputations.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 43",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=45",
-				"topic": "mill-stopped"
+				"topic": "mill-stopped",
+				"image": "/quiz/tools/mill-parts.svg",
+				"imageAlt": "A milling machine with its parts labeled: the spindle, the cutter at the end of the spindle, the vise that holds the part, the vise handle, and the table."
 			},
 			{
 				"q": "You switch the mill off to swap a part. When is it safe to reach in?",
@@ -685,7 +730,9 @@ export const quizSections = [
 				"explain": "In one OSHA case, a worker shut a mill off and started replacing parts while the cutter was still moving, and lost three fingers.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 43",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=45",
-				"topic": "mill-stopped"
+				"topic": "mill-stopped",
+				"image": "/quiz/tools/mill-parts.svg",
+				"imageAlt": "A milling machine with its parts labeled: the spindle, the cutter at the end of the spindle, the vise that holds the part, the vise handle, and the table."
 			},
 			{
 				"q": "Should you wear gloves while running the mill?",
@@ -698,7 +745,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Don't wear gloves, jewelry or loose clothing on a mill, and tie long hair back. In one OSHA case, the cutter caught a glove's tip and pulled the hand in.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 44",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46",
+				"image": "/quiz/tools/mill-parts.svg",
+				"imageAlt": "A milling machine with its parts labeled: the spindle, the cutter at the end of the spindle, the vise that holds the part, the vise handle, and the table."
 			},
 			{
 				"q": "How should you clear chips from around the mill's cutter?",
@@ -711,7 +760,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Never reach around the cutter to remove chips while the machine is in motion.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 44",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46",
+				"image": "/quiz/tools/mill-parts.svg",
+				"imageAlt": "A milling machine with its parts labeled: the spindle, the cutter at the end of the spindle, the vise that holds the part, the vise handle, and the table."
 			},
 			{
 				"q": "You're tightening the mill vise. Which way should your force on the handle go?",
@@ -724,7 +775,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Set up the vise so you push or pull away from the cutter. If your hand slips, it moves away from the cutter, not into it.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 44",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=46",
+				"image": "/quiz/tools/mill-parts.svg",
+				"imageAlt": "A milling machine with its parts labeled: the spindle, the cutter at the end of the spindle, the vise that holds the part, the vise handle, and the table."
 			}
 		]
 	},
@@ -743,7 +796,9 @@ export const quizSections = [
 				"explain": "Kickback happens when the blade catches the stock and throws it back toward the operator. It's more likely when ripping, with a blade at the wrong height, or with a poorly kept blade.",
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
-				"topic": "kickback"
+				"topic": "kickback",
+				"image": "/quiz/tools/table-saw-parts.svg",
+				"imageAlt": "A table saw seen from above, with its parts labeled: the blade, the spreader right behind the blade, the clear blade guard over them, the rip fence, and a push stick pushing a board past the blade."
 			},
 			{
 				"q": "The picture shows a table saw from above, set up to rip a board. Where should you stand?",
@@ -773,7 +828,9 @@ export const quizSections = [
 				"explain": "On a ripsaw, a spreader keeps the material from squeezing the blade and kicking back. Anti-kickback fingers hold the stock down if it does.",
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
-				"topic": "kickback"
+				"topic": "kickback",
+				"image": "/quiz/tools/table-saw-parts.svg",
+				"imageAlt": "A table saw seen from above, with its parts labeled: the blade, the spreader right behind the blade, the clear blade guard over them, the rip fence, and a push stick pushing a board past the blade."
 			},
 			{
 				"q": "How should you feed a small piece past a table saw blade?",
@@ -786,7 +843,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Use a push stick for small pieces and for pushing stock past the blade, so your hands stay away from it.",
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
+				"image": "/quiz/tools/table-saw-parts.svg",
+				"imageAlt": "A table saw seen from above, with its parts labeled: the blade, the spreader right behind the blade, the clear blade guard over them, the rip fence, and a push stick pushing a board past the blade."
 			},
 			{
 				"q": "You switch off the table saw. What do you do until the blade stops?",
@@ -812,7 +871,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "The guard over the blade must adjust to the thickness of the material being cut and remain in contact with it.",
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table"
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
+				"image": "/quiz/tools/table-saw-parts.svg",
+				"imageAlt": "A table saw seen from above, with its parts labeled: the blade, the spreader right behind the blade, the clear blade guard over them, the rip fence, and a push stick pushing a board past the blade."
 			},
 			{
 				"q": "Which kind of cut is kickback more likely on?",
@@ -826,7 +887,9 @@ export const quizSections = [
 				"explain": "Kickbacks are more likely when ripping than when crosscutting. Guide the wood parallel to the rip fence.",
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
-				"topic": "kickback"
+				"topic": "kickback",
+				"image": "/quiz/tools/rip-crosscut.svg",
+				"imageAlt": "A board with its wood grain running along its length. A rip cut runs along the length, with the grain. A crosscut runs across the board, across the grain."
 			}
 		]
 	},
@@ -845,7 +908,9 @@ export const quizSections = [
 				"explain": "Compressed air may be used for cleaning only below 30 psi, and only with effective chip guarding and PPE.",
 				"ref": "29 CFR 1910.242(b)",
 				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.242",
-				"topic": "air-cleaning"
+				"topic": "air-cleaning",
+				"image": "/quiz/tools/air-chip-guard.svg",
+				"imageAlt": "An air blow gun with its nozzle fitted with a chip guard, a round shield that stops chips from flying back at you, and its trigger."
 			},
 			{
 				"q": "Should you blow dust off your clothes with an air gun?",
@@ -877,7 +942,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Ordinary prescription lenses won't provide adequate protection. Use safety eyewear made to your prescription, or eyewear that fits over your glasses.",
 				"ref": "OSHA 3151, Personal Protective Equipment, page 10",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=12"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=12",
+				"image": "/quiz/tools/glasses.svg",
+				"imageAlt": "Two pairs of glasses. On the left, everyday prescription glasses with thin frames and no side protection. On the right, safety glasses with side shields and Z87 marked on the frame."
 			},
 			{
 				"q": "You're grinding with a face shield. Is the shield enough on its own?",
@@ -890,7 +957,9 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Face shields don't provide adequate protection against impact hazards on their own; wear them with goggles or safety glasses.",
 				"ref": "OSHA 3151, Personal Protective Equipment, page 12",
-				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=14"
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=14",
+				"image": "/quiz/tools/face-shield.svg",
+				"imageAlt": "A face shield: a clear plastic visor hanging from a headband, covering the face from the forehead to below the chin."
 			},
 			{
 				"q": "The louder a noise is, the...",
@@ -939,7 +1008,9 @@ export const quizSections = [
 				"explain": "Even smooth, slowly rotating shafts can grip hair and clothing.",
 				"ref": "OSHA Machine Guarding eTool, Hazardous Motions",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/introduction/hazardous-motions-actions",
-				"core": "hands"
+				"core": "hands",
+				"image": "/quiz/tools/spinning-shaft.svg",
+				"imageAlt": "A machine with a smooth, round shaft sticking out of it, spinning, shown by curved arrows around the shaft."
 			},
 			{
 				"q": "Does an emergency stop button count as a machine guard?",
@@ -953,7 +1024,9 @@ export const quizSections = [
 				"explain": "Emergency stops are not machine safeguarding: they neither detect nor prevent exposure to the hazard.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 18",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=20",
-				"core": "hands"
+				"core": "hands",
+				"image": "/quiz/tools/emergency-stop.svg",
+				"imageAlt": "A machine's control panel with a green start button and a big red mushroom-shaped emergency stop button on a yellow background."
 			},
 			{
 				"q": "You switch off a bench grinder. How should the wheel stop?",
@@ -967,7 +1040,9 @@ export const quizSections = [
 				"explain": "Trying to stop a rotating wheel by hand causes amputations. In one OSHA case, a worker tried to stop a wheel with scrap steel, slipped, and lost a fingertip.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 45",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=47",
-				"core": "hands"
+				"core": "hands",
+				"image": "/quiz/tools/grinder-parts.svg",
+				"imageAlt": "A bench grinder seen from the side, with its parts labeled: the wheel, the guard over the top and back, the tongue guard at the top front, and the work rest in front of the wheel."
 			},
 			{
 				"q": "A machine won't run with its cover open, because of a safety switch. Should you bypass it to clean the machine while it runs?",
@@ -981,7 +1056,9 @@ export const quizSections = [
 				"explain": "Bypassing a machine's safety switch to clean it while it's running is a common cause of amputations, on grinders and mills alike.",
 				"ref": "OSHA 3170, Safeguarding Equipment and Protecting Employees from Amputations, page 45",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf#page=47",
-				"core": "hands"
+				"core": "hands",
+				"image": "/quiz/tools/interlock-switch.svg",
+				"imageAlt": "A machine with its hinged cover open. A small safety switch on the frame, where the cover closes, is labeled: the machine won't run unless the cover presses it."
 			},
 			{
 				"q": "A machine jams. You switch it off and take the guard off to clear it. When can you reach in?",

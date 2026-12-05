@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="A power tool's label showing its ratings and the double-insulated symbol: a small square inside a larger square">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="60" y="40" width="240" height="120" rx="10" fill="#f4f5f7"/><text x="80" y="72" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#14181c" stroke="none" text-anchor="start">DRILL</text><text x="80" y="96" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#8a929e" stroke="none" text-anchor="start">120V~ 60Hz 7A</text><text x="80" y="118" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#8a929e" stroke="none" text-anchor="start">0-2500 RPM</text><rect x="228" y="86" width="44" height="44" fill="none" stroke-width="3"/><rect x="238" y="96" width="24" height="24" fill="none" stroke-width="3"/><circle cx="250" cy="132" r="3" fill="#14181c" stroke="none"/><line x1="250" y1="132" x2="250.0" y2="170" stroke="#14181c" stroke-width="1.5"/><text x="250.0" y="184" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="middle">double-insulated symbol</text>
+</g>
+</svg>

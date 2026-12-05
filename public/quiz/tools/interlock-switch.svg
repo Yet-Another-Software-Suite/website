@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="A machine with its hinged cover open. A small safety switch on the frame, where the cover closes, is labeled: the machine won't run unless the cover presses it">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="60" y="70" width="200" height="100" rx="6" fill="#c9ced6"/><path d="M60 70 L120 20 L310 20 L260 70 Z" fill="#8a929e" fill-opacity="0.8"/><circle cx="160" cy="120" r="26" fill="#ffffff"/><circle cx="160" cy="120" r="6" fill="#8a929e"/><rect x="236" y="74" width="16" height="12" rx="2" fill="#ffcd28"/><circle cx="252" cy="80" r="3" fill="#14181c" stroke="none"/><line x1="252" y1="80" x2="260.3" y2="110" stroke="#14181c" stroke-width="1.5"/><text x="264.3" y="114" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="start">safety switch</text><circle cx="200" cy="30" r="3" fill="#14181c" stroke="none"/><line x1="200" y1="30" x2="250.0" y2="14" stroke="#14181c" stroke-width="1.5"/><text x="254.0" y="18" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="start">cover (open)</text>
+</g>
+</svg>

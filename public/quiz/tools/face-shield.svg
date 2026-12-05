@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="A face shield: a clear plastic visor hanging from a headband, covering the face from the forehead to below the chin">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M120 50 C150 30 210 30 240 50" fill="none" stroke-width="10"/><path d="M116 54 L244 54 L250 170 C210 186 150 186 110 170 Z" fill="#cfe3f7" fill-opacity="0.7" stroke="#2d6fbf"/><circle cx="180" cy="34" r="3" fill="#14181c" stroke="none"/><line x1="180" y1="34" x2="270.0" y2="22" stroke="#14181c" stroke-width="1.5"/><text x="274.0" y="26" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="start">headband</text><circle cx="240" cy="120" r="3" fill="#14181c" stroke="none"/><line x1="240" y1="120" x2="274.1" y2="130" stroke="#14181c" stroke-width="1.5"/><text x="278.1" y="134" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="start">clear visor</text>
+</g>
+</svg>

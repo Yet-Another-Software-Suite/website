@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="A board with a tight curve drawn on it, next to the cross sections of two band saw blades: a wide blade and a narrow blade">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="30" y="40" width="160" height="120" rx="4" fill="#d9a066"/><path d="M30 120 C80 120 90 60 120 60 C150 60 150 100 190 100" fill="none" stroke-dasharray="6 5" stroke-width="2.5"/><text x="110" y="182" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a929e" stroke="none" text-anchor="middle">a tight curve</text><rect x="230" y="60" width="90" height="10" fill="#c9ced6"/><text x="275" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="middle">wide blade</text><rect x="250" y="120" width="40" height="10" fill="#c9ced6"/><text x="270" y="150" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14181c" stroke="none" text-anchor="middle">narrow blade</text>
+</g>
+</svg>

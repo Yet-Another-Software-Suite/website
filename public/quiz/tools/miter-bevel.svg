@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="Two boards. On the left, a miter cut: the end is cut at an angle across the board's wide face, seen from above. On the right, a bevel cut: the end is cut at an angle through the board's thickness, seen from the side">
+<rect width="360" height="200" rx="12" fill="#ffffff"/>
+<g stroke="#14181c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<line x1="180" y1="20" x2="180" y2="180" stroke="#e1e4e8" stroke-width="2"/><path d="M20 70 L140 70 L160 120 L20 120 Z" fill="#d9a066"/><text x="90" y="150" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#14181c" stroke="none" text-anchor="middle">miter cut</text><text x="90" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#8a929e" stroke="none" text-anchor="middle">seen from above</text><path d="M200 82 L320 82 L340 108 L200 108 Z" fill="#d9a066"/><text x="270" y="150" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#14181c" stroke="none" text-anchor="middle">bevel cut</text><text x="270" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#8a929e" stroke="none" text-anchor="middle">seen from the side</text>
+</g>
+</svg>
