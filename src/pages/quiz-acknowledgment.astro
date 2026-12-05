@@ -1,6 +1,5 @@
 ---
 // The terms every reader accepts before taking a quiz. Quiz.astro sends readers here until they do.
-// The accept box stays disabled until the reader scrolls to the end of the terms.
 import Layout from "../layouts/Layout.astro";
 import { acknowledgment, quizzes } from "../data/quizzes.js";
 
@@ -19,15 +18,11 @@ const effective = "December 4, 2026";
 			<h1 class="text-4xl sm:text-5xl font-bold mb-4 text-ink">Quiz Acknowledgment</h1>
 			<p class="font-mono text-faint text-sm mb-8">Effective {effective}</p>
 			<p class="text-dim leading-relaxed mb-6">
-				Before you take any YASS study quiz, read the terms below to the end. When you reach the end, you can accept them and continue. If you are under 18, we encourage you to read them with a parent, guardian or team mentor.
+				Before you take any YASS study quiz, read and accept the terms below. If you are under 18, we encourage you to read them with a parent, guardian or team mentor.
 			</p>
 
 			<div
-				id="ack-terms"
-				class="ack-terms bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6 text-sm sm:text-base text-dim leading-relaxed space-y-6"
-				tabindex="0"
-				role="region"
-				aria-label="Quiz acknowledgment terms"
+				class="bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6 text-sm sm:text-base text-dim leading-relaxed space-y-6"
 			>
 				<div>
 					<h2 class="text-lg font-bold text-ink mb-2">1. Use of artificial intelligence</h2>
@@ -85,14 +80,7 @@ const effective = "December 4, 2026";
 				</div>
 
 				<div>
-					<h2 class="text-lg font-bold text-ink mb-2">8. Alternatives</h2>
-					<p>
-						If you prefer study material written entirely by people, other community resources are available, such as those from <a href="https://www.thecompassalliance.org/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-2 hover:text-yass-600">The Compass Alliance</a>. Whatever material you use, check that it reflects the current season's documents.
-					</p>
-				</div>
-
-				<div>
-					<h2 class="text-lg font-bold text-ink mb-2">9. Provided as is</h2>
+					<h2 class="text-lg font-bold text-ink mb-2">8. Provided as is</h2>
 					<p class="mb-3">
 						The Quizzes are provided "as is" and "as available", without warranty of any kind, express or implied, including any warranty of accuracy, completeness or fitness for a particular purpose. They are revised over time, and questions may be added, changed or removed without notice.
 					</p>
@@ -102,19 +90,18 @@ const effective = "December 4, 2026";
 				</div>
 
 				<div>
-					<h2 class="text-lg font-bold text-ink mb-2">10. Questions and concerns</h2>
+					<h2 class="text-lg font-bold text-ink mb-2">9. Questions and concerns</h2>
 					<p>
 						Please send any questions or concerns about the Quizzes to <a href={`mailto:${email}`} class="text-ink underline underline-offset-2 hover:text-yass-600">{email}</a>.
 					</p>
 				</div>
 
-				<p id="ack-end" class="text-ink font-semibold">Good luck this season.</p>
+				<p class="text-ink font-semibold">Good luck this season.</p>
 			</div>
 
 			<form id="ack-form" class="mt-6 space-y-4">
-				<p id="ack-hint" class="font-mono text-xs uppercase tracking-wider text-faint" aria-live="polite">Scroll to the end of the terms to continue.</p>
 				<label class="ack-check flex items-start gap-3 text-ink">
-					<input type="checkbox" id="ack-agree" class="mt-1 w-4 h-4 accent-yass-600" disabled />
+					<input type="checkbox" id="ack-agree" class="mt-1 w-4 h-4 accent-yass-600" />
 					<span>I have read this acknowledgment in full, I understand it, and I agree to its terms.</span>
 				</label>
 				<button type="submit" id="ack-submit" class="ack-submit inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors" disabled>
@@ -135,21 +122,6 @@ const effective = "December 4, 2026";
 </Layout>
 
 <style>
-	.ack-terms {
-		max-height: min(28rem, 60vh);
-		overflow-y: auto;
-		overscroll-behavior: contain;
-	}
-
-	.ack-terms:focus-visible {
-		outline: 2px solid var(--color-yass-600);
-		outline-offset: 2px;
-	}
-
-	.ack-check:has(input:disabled) {
-		opacity: 0.5;
-	}
-
 	.ack-submit:disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
@@ -159,10 +131,7 @@ const effective = "December 4, 2026";
 <script>
 	import { acknowledgment, quizzes } from "../data/quizzes.js";
 
-	const terms = document.getElementById("ack-terms") as HTMLElement;
-	const end = document.getElementById("ack-end") as HTMLElement;
 	const form = document.getElementById("ack-form") as HTMLFormElement;
-	const hint = document.getElementById("ack-hint") as HTMLElement;
 	const agree = document.getElementById("ack-agree") as HTMLInputElement;
 	const submit = document.getElementById("ack-submit") as HTMLButtonElement;
 	const done = document.getElementById("ack-done") as HTMLElement;
@@ -171,24 +140,8 @@ const effective = "December 4, 2026";
 	const next = new URLSearchParams(location.search).get("next")?.replace(/(.)\/$/, "$1");
 	const target = quizzes.find((quiz) => quiz.href === next)?.href;
 
-	function reachedEnd() {
-		agree.disabled = false;
-		hint.textContent = "Check the box to accept.";
-		observer.disconnect();
-	}
-
-	// The box unlocks once the last line of the terms has scrolled into view.
-	const observer = new IntersectionObserver(
-		(entries) => {
-			if (entries.some((entry) => entry.isIntersecting)) reachedEnd();
-		},
-		{ root: terms, threshold: 1 },
-	);
-	observer.observe(end);
-
 	agree.addEventListener("change", () => {
 		submit.disabled = !agree.checked;
-		hint.textContent = agree.checked ? "Ready to continue." : "Check the box to accept.";
 	});
 
 	form.addEventListener("submit", (event) => {
