@@ -117,6 +117,22 @@ export const quizSections = [
 				"imageAlt": "Bob, in sandals, beach shorts and a headband, with no shirt and no safety glasses, grins as he smashes an old desk in half with a sledgehammer. A drawer is flying off, and splinters are flying, one of them toward his face."
 			},
 			{
+				"q": "Bob is smashing the desk with no shirt, in beach shorts. What should he wear instead?",
+				"options": [
+					"A shirt and long pants, to shield his skin from splinters",
+					"Nothing more: bare skin shrugs off splinters and chips",
+					"Shorter shorts, so there's less cloth for anything to snag",
+					"A loose, baggy hoodie, so he can swing freely in it"
+				],
+				"answer": 0,
+				"explain": "OSHA says anyone who could be hurt by impacts from tools and materials, or by cuts, must wear body protection. Flying chunks and splinters call for clothes that cover your arms and legs, and loose clothing can catch, so keep it fitted.",
+				"ref": "OSHA 3151, Personal Protective Equipment, page 30",
+				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=32",
+				"topic": "bob-desk",
+				"image": "/quiz/tools/bob-desk.svg",
+				"imageAlt": "Bob, in sandals, beach shorts and a headband, with no shirt and no safety glasses, grins as he smashes an old desk in half with a sledgehammer. A drawer is flying off, and splinters are flying, one of them toward his face."
+			},
+			{
 				"q": "Bob has finished off the desk. What should he do about the floor?",
 				"options": [
 					"Sweep it up, so no one slips near the tools and pieces",
