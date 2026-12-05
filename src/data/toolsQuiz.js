@@ -963,6 +963,258 @@ export const quizSections = [
 		]
 	},
 	{
+		"name": "Tie-Downs and Travel",
+		"questions": [
+			{
+				"q": "Bob loaded the robot's cart into the box truck. What did he forget?",
+				"options": [
+					"To chock or lock the wheels, and strap the cart down",
+					"To leave the cart's brakes off so it can settle in",
+					"To turn the robot on so it can hold itself still",
+					"Nothing: the truck's walls will stop the cart for him"
+				],
+				"answer": 0,
+				"explain": "Cargo that can roll must be held by chocks, wedges or a cradle that can't come loose on the road, and tied down. These federal rules are written for commercial trucks, but they're the right standard for any truck carrying your robot.",
+				"ref": "49 CFR 393.106, FMCSA cargo securement rules",
+				"refUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.106",
+				"topic": "box-truck",
+				"image": "/quiz/tools/bob-box-truck.svg",
+				"imageAlt": "A box truck cut away to show its cargo area. The robot's cart has no chocks and nothing holding it: it has rolled forward and slammed into the front wall. Boxes have tumbled across the floor, and an unused strap hangs on the wall. Bob stands at the open back door giving a thumbs up."
+			},
+			{
+				"q": "How should boxes be packed in a box truck so they can't shift?",
+				"options": [
+					"Tight against the walls and each other, or tied down",
+					"With gaps between them, so air can flow all around them",
+					"Loosely, so they slide around instead of breaking",
+					"Stacked as high as they'll go, down the middle"
+				],
+				"answer": 0,
+				"explain": "In a truck with strong walls, cargo counts as secured when each piece is touching, or very close to, a wall or other cargo, so it can't shift or tip. Otherwise, tie it down.",
+				"ref": "49 CFR 393.102, FMCSA cargo securement rules",
+				"refUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.102",
+				"topic": "box-truck",
+				"image": "/quiz/tools/bob-box-truck.svg",
+				"imageAlt": "A box truck cut away to show its cargo area. The robot's cart has no chocks and nothing holding it: it has rolled forward and slammed into the front wall. Boxes have tumbled across the floor, and an unused strap hangs on the wall. Bob stands at the open back door giving a thumbs up."
+			},
+			{
+				"q": "A ratchet strap's webbing is cut partway through. Can you still use it?",
+				"options": [
+					"No, damaged tie-downs must not be used",
+					"Yes, if the cut side faces away from the load",
+					"Yes, as long as it holds when you tug on it",
+					"Yes, for light loads that weigh under 100 lb"
+				],
+				"answer": 0,
+				"explain": "Tie-downs must be in working order, with no cuts or other damage that weakens them. Replace a damaged strap.",
+				"ref": "49 CFR 393.104, FMCSA cargo securement rules",
+				"refUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.104",
+				"topic": "strap-damage",
+				"image": "/quiz/tools/ratchet-strap.svg",
+				"imageAlt": "A ratchet strap with its parts labeled: a hook at each end, the webbing (the flat woven strap), the ratchet that tightens it, and a label sewn onto the webbing that reads WLL 1,500 lb, its working load limit."
+			},
+			{
+				"q": "Bob's strap was too long, so he tied a knot in it. Is that OK?",
+				"options": [
+					"No, tie-downs must never have knots in them",
+					"Yes, a knot makes the strap stronger there",
+					"Yes, as long as the knot is pulled really tight",
+					"Yes, if he tapes the knot so it can't slip"
+				],
+				"answer": 0,
+				"explain": "Tie-downs and securing devices must not contain knots: a knot weakens the strap. Roll up or tie off the extra tail instead, without knotting the part that holds the load.",
+				"ref": "49 CFR 393.104, FMCSA cargo securement rules",
+				"refUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.104",
+				"topic": "strap-damage",
+				"image": "/quiz/tools/bob-knot.svg",
+				"imageAlt": "Bob gives a thumbs up next to a crate on a truck floor. The yellow strap over the crate was too long, so he tied a big knot in it."
+			},
+			{
+				"q": "A strap's label says 1,500 lb, but it hooks to an anchor rated for 500 lb. What's its working load limit?",
+				"options": [
+					"500 lb, because it's only as strong as its weakest part",
+					"1,500 lb, the number that's printed on the strap's own label",
+					"2,000 lb, the strap and the anchor added together",
+					"1,000 lb, halfway between the two different ratings"
+				],
+				"answer": 0,
+				"explain": "A tie-down's working load limit is the lowest limit of any of its parts, including the ratchet, or of the anchor points it's hooked to, whichever is less.",
+				"ref": "49 CFR 393.108, FMCSA cargo securement rules",
+				"refUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.108",
+				"image": "/quiz/tools/ratchet-strap.svg",
+				"imageAlt": "A ratchet strap with its parts labeled: a hook at each end, the webbing (the flat woven strap), the ratchet that tightens it, and a label sewn onto the webbing that reads WLL 1,500 lb, its working load limit."
+			},
+			{
+				"q": "Bob is hauling the pit gear to the event in a pickup. What should he have done?",
+				"options": [
+					"Laid tall items flat and strapped everything down",
+					"Stacked it higher, so the whole load packs tighter",
+					"Driven faster, so he'd get there before it falls",
+					"Left the tarp loose, so the wind can't grab it"
+				],
+				"answer": 0,
+				"explain": "Lay tall items flat, and securely fasten all large items directly to the vehicle, including tarps and covers. Nothing you're hauling should be able to slide, shift or fall out.",
+				"ref": "Washington State Department of Ecology, Tips for Securing Loads",
+				"refUrl": "https://ecology.wa.gov/getattachment/1f183805-c3ab-4d73-850b-332769960b3a/TipsForSecuringLoads-TextOnly.pdf",
+				"topic": "pickup",
+				"image": "/quiz/tools/bob-pickup.svg",
+				"imageAlt": "A pickup truck driving down the road with boxes stacked far above the cab, a loose tarp flapping off the back like a flag, and a box flying off the back. Bob is driving, waving out of the window."
+			},
+			{
+				"q": "How should a tarp over a pickup's load be fastened?",
+				"options": [
+					"Tightly to the truck, at every one of its corners",
+					"By just one corner, so it can flap out of the way of the load",
+					"It doesn't need to be: the load holds it down",
+					"With one bungee cord across the very middle"
+				],
+				"answer": 0,
+				"explain": "Use tarps or nets for loose material, and fasten covers tightly at all corners. A loose tarp can blow off and become road debris itself.",
+				"ref": "Texas Department of Insurance, Cargo Securement safety tips",
+				"refUrl": "https://tdi.texas.gov/tips/safety/cargo-securement.html",
+				"topic": "pickup",
+				"image": "/quiz/tools/bob-pickup.svg",
+				"imageAlt": "A pickup truck driving down the road with boxes stacked far above the cab, a loose tarp flapping off the back like a flag, and a box flying off the back. Bob is driving, waving out of the window."
+			},
+			{
+				"q": "Driving to the event, you hear whipping or rattling from your load. What should you do?",
+				"options": [
+					"Stop and check your cargo",
+					"Turn the radio up louder",
+					"Speed up to get there sooner",
+					"Keep going, it's only wind"
+				],
+				"answer": 0,
+				"explain": "If you hear whipping or rattling sounds while driving, stop and check your cargo.",
+				"ref": "Washington State Department of Ecology, Tips for Securing Loads",
+				"refUrl": "https://ecology.wa.gov/getattachment/1f183805-c3ab-4d73-850b-332769960b3a/TipsForSecuringLoads-TextOnly.pdf",
+				"topic": "recheck"
+			},
+			{
+				"q": "On a long drive to an event, when should you re-check your tie-downs?",
+				"options": [
+					"After the first few miles, then regularly",
+					"Only when you get to the event",
+					"Only if something actually falls off the truck",
+					"Never, once they're tight they stay tight"
+				],
+				"answer": 0,
+				"explain": "Straps loosen as the load settles. Re-inspect the cargo after driving the first few miles, and regularly on long hauls.",
+				"ref": "Texas Department of Insurance, Cargo Securement safety tips",
+				"refUrl": "https://tdi.texas.gov/tips/safety/cargo-securement.html",
+				"topic": "recheck"
+			},
+			{
+				"q": "Bob tossed the spare robot batteries into his trunk with the tools. What can happen?",
+				"options": [
+					"A terminal can touch metal and short circuit",
+					"The bumps in the road slowly drain all of their charge",
+					"The cold trunk ruins the batteries for good",
+					"Nothing: robot batteries are sealed and safe"
+				],
+				"answer": 0,
+				"explain": "Take special care with spare batteries in transport: loose batteries, or their terminals, can touch metal items and short circuit. Pack them so they can't move or touch tools.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 8",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=8",
+				"image": "/quiz/tools/bob-car-batteries.svg",
+				"imageAlt": "A car cut away to show its trunk. Two spare robot batteries tumble around loose with a wrench, and a spark flies where a battery's terminal touches the wrench. Bob is driving and whistling."
+			}
+		]
+	},
+	{
+		"name": "Lifting",
+		"questions": [
+			{
+				"q": "What did Bob do wrong?",
+				"options": [
+					"He bent at the waist and lifted with his back",
+					"He lifted it too slowly, so it got heavier and heavier",
+					"He should've held it farther from his body",
+					"He forgot to twist around toward the cart"
+				],
+				"answer": 0,
+				"explain": "Lift with your legs, keeping your back straight. Bend your knees, get a good handhold and keep the robot close. Bob bent over with straight legs and a rounded back, and his back paid for it.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
+				"topic": "lift-back",
+				"image": "/quiz/tools/lift-wrong.svg",
+				"imageAlt": "Bob, alone, bends over at the waist with his legs straight and his back rounded to lift a heavy robot off the floor. A red lightning bolt flashes at his lower back, and he says OW."
+			},
+			{
+				"q": "Bob and a teammate are lifting the robot. What are they doing right?",
+				"options": [
+					"Knees bent, backs straight, robot held close",
+					"Lifting fast, to get it over with quickly",
+					"Holding it out at arm's length, for balance",
+					"Each lifting whenever they're personally ready"
+				],
+				"answer": 0,
+				"explain": "Bend your knees, keep your back straight, and keep the robot close to your body. Two people are preferred, and they lift at the same time.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
+				"topic": "lift-back",
+				"image": "/quiz/tools/lift-right.svg",
+				"imageAlt": "Bob and a teammate lift a robot together, one on each side, counting 1, 2, 3, lift. Both have their knees bent and their backs straight, and they hold the robot close between them."
+			},
+			{
+				"q": "How many people should lift a competition robot?",
+				"options": [
+					"Two, which is preferred",
+					"One, so no one trips",
+					"Four, one for each corner",
+					"As many as can fit"
+				],
+				"answer": 0,
+				"explain": "Before lifting, make sure there are enough people to lift safely. Two people are preferred.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
+				"topic": "lift-people",
+				"image": "/quiz/tools/lift-right.svg",
+				"imageAlt": "Bob and a teammate lift a robot together, one on each side, counting 1, 2, 3, lift. Both have their knees bent and their backs straight, and they hold the robot close between them."
+			},
+			{
+				"q": "You're carrying the robot and need to turn toward the cart. How should you turn?",
+				"options": [
+					"Move your feet to turn your whole body",
+					"Twist at the waist and keep your feet set",
+					"Swing the robot around with your arms",
+					"Turn your head first, and your back will follow"
+				],
+				"answer": 0,
+				"explain": "Don't twist your body: use your feet to turn your entire frame.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13"
+			},
+			{
+				"q": "Before you lift the robot, what should you check on it?",
+				"options": [
+					"That all its parts are secured, so nothing can fall",
+					"That the battery is fully charged for the next match",
+					"That the bumpers show the right alliance color",
+					"That the code on it is the newest version"
+				],
+				"answer": 0,
+				"explain": "Make sure the robot is safe to move: are all parts secured, so an arm won't fall and hit someone? Is anyone still working on it? Are there enough people?",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13"
+			},
+			{
+				"q": "Who should start the lift?",
+				"options": [
+					"One person who coordinates, so everyone lifts together",
+					"Whoever is the strongest, as soon as they're ready to go",
+					"Everyone on their own, whenever they each feel ready",
+					"The person with the best grip on the robot, alone"
+				],
+				"answer": 0,
+				"explain": "Appoint someone to coordinate the lift, so everyone is ready and lifts at the same time.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
+				"topic": "lift-people"
+			}
+		]
+	},
+	{
 		"name": "Compressed Air",
 		"questions": [
 			{
