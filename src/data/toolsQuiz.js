@@ -388,9 +388,7 @@ export const quizSections = [
 				"explain": "The spindle speed must not exceed the maximum operating speed marked on the wheel.",
 				"ref": "OSHA 3080, Hand and Power Tools, page 7",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf#page=11",
-				"core": "grinders",
-				"image": "/quiz/tools/wheel-label.svg",
-				"imageAlt": "A grinding wheel with a paper label in its center that gives its size and its maximum speed in RPM."
+				"core": "grinders"
 			},
 			{
 				"q": "Why should you never clamp a hand-held angle grinder in a vise to use it?",
@@ -636,9 +634,7 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Dull or badly tensioned saws must be removed before they start to make the material stick, jam or kick back.",
 				"ref": "29 CFR 1910.213(s)(1)",
-				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.213",
-				"image": "/quiz/tools/kickback.svg",
-				"imageAlt": "A table saw seen from the side. The spinning blade has caught a board and is throwing it back toward the person feeding it: kickback."
+				"refUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.213"
 			}
 		]
 	},
@@ -650,7 +646,7 @@ export const quizSections = [
 				"options": [
 					"A chop saw that can make bevel cuts as well as miter cuts",
 					"A table saw with a sliding fence for cutting angles",
-					"A band saw that tilts so it can cut compound curves",
+					"A band saw whose table tilts for bevel cuts as well as curves",
 					"A hand-held circular saw clamped onto a miter box"
 				],
 				"answer": 0,
@@ -898,8 +894,8 @@ export const quizSections = [
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
 				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
 				"topic": "kickback",
-				"image": "/quiz/tools/table-saw-parts.svg",
-				"imageAlt": "A table saw seen from above, with its parts labeled: the blade, the spreader right behind the blade, the clear blade guard over them, the rip fence, and a push stick pushing a board past the blade."
+				"image": "/quiz/tools/kickback.svg",
+				"imageAlt": "A table saw seen from the side. The spinning blade has caught a board and is throwing it back toward Bob, who is feeding it: kickback."
 			},
 			{
 				"q": "How should you feed a small piece past a table saw blade?",
@@ -912,9 +908,7 @@ export const quizSections = [
 				"answer": 0,
 				"explain": "Use a push stick for small pieces and for pushing stock past the blade, so your hands stay away from it.",
 				"ref": "OSHA Machine Guarding eTool, Table Saws",
-				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table",
-				"image": "/quiz/tools/table-saw-parts.svg",
-				"imageAlt": "A table saw seen from above, with its parts labeled: the blade, the spreader right behind the blade, the clear blade guard over them, the rip fence, and a push stick pushing a board past the blade."
+				"refUrl": "https://www.osha.gov/etools/machine-guarding/saws/table"
 			},
 			{
 				"q": "You switch off the table saw. What do you do until the blade stops?",
@@ -1185,9 +1179,7 @@ export const quizSections = [
 				"explain": "Before lifting, make sure there are enough people to lift safely. Two people are preferred.",
 				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
 				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
-				"topic": "lift-people",
-				"image": "/quiz/tools/lift-right.svg",
-				"imageAlt": "Bob and a teammate lift a robot together, one on each side, counting 1, 2, 3, lift. Both have their knees bent and their backs straight, and they hold the robot close between them."
+				"topic": "lift-people"
 			},
 			{
 				"q": "You're carrying the robot and need to turn toward the cart. How should you turn?",
@@ -1282,7 +1274,7 @@ export const quizSections = [
 				"ref": "OSHA 3151, Personal Protective Equipment, page 10",
 				"refUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf#page=12",
 				"image": "/quiz/tools/glasses.svg",
-				"imageAlt": "Two pairs of glasses. On the left, everyday prescription glasses with thin frames and no side protection. On the right, safety glasses with side shields and Z87 marked on the frame."
+				"imageAlt": "A pair of everyday prescription glasses with thin frames and no side protection."
 			},
 			{
 				"q": "You're grinding with a face shield. Is the shield enough on its own?",
