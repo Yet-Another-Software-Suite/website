@@ -1157,6 +1157,22 @@ export const quizSections = [
 				"imageAlt": "Bob and a teammate lift a robot together, one on each side, counting 1, 2, 3, lift. Both have their knees bent and their backs straight, and they hold the robot close between them."
 			},
 			{
+				"q": "Bob is showing off by holding the robot up over his head. What's wrong with that?",
+				"options": [
+					"It's far from his body, and it can fall on him",
+					"Nothing, as long as he doesn't walk while holding it",
+					"He should hold it with one hand, to keep the other free",
+					"He should've turned the robot on, so it feels lighter"
+				],
+				"answer": 0,
+				"explain": "Keep the robot close to your body when you lift it, and lift with a partner: two people are preferred. Over your head, the robot is as far from your body as it can get, and if it slips, it lands on you. Bob, please put it down.",
+				"ref": "FIRST Safety Manual, Rev. Sep. 2026, page 13",
+				"refUrl": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=13",
+				"topic": "lift-overhead",
+				"image": "/quiz/tools/lift-overhead.svg",
+				"imageAlt": "Bob holds the whole robot up over his head with his arms straight up, grinning and saying TA-DA. The robot tilts and wobbles, his knees shake, and he's sweating."
+			},
+			{
 				"q": "How many people should lift a competition robot?",
 				"options": [
 					"Two, which is preferred",
