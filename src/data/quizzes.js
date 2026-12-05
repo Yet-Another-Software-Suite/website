@@ -12,5 +12,5 @@ export const disclaimer = {
 	href: "/quiz-disclaimer",
 	label: "Quiz Disclaimer",
 	storageKey: "quizDisclaimer",
-	version: "1.3",
+	version: "1.4",
 };
