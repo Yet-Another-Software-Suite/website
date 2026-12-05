@@ -1,0 +1,197 @@
+---
+// The terms every reader accepts before taking a quiz. Quiz.astro sends readers here until they do.
+// The accept box stays disabled until the reader scrolls to the end of the terms.
+import Layout from "../layouts/Layout.astro";
+import { acknowledgment, quizzes } from "../data/quizzes.js";
+
+const email = "rivet@yassrobotics.com";
+const effective = "December 4, 2026";
+---
+
+<Layout
+	title="Quiz Acknowledgment - Yet Another Software Suite"
+	description="The terms for using the YASS study quizzes: how they were made, how they are reviewed, and what they are and are not."
+	url={`https://yassrobotics.com${acknowledgment.href}`}
+>
+	<section class="py-16 sm:py-20 px-4 sm:px-6">
+		<div class="max-w-3xl mx-auto">
+			<p class="font-mono text-xs uppercase tracking-wider text-faint mb-4">Study quizzes</p>
+			<h1 class="text-4xl sm:text-5xl font-bold mb-4 text-ink">Quiz Acknowledgment</h1>
+			<p class="font-mono text-faint text-sm mb-8">Effective {effective}</p>
+			<p class="text-dim leading-relaxed mb-6">
+				Before you take any YASS study quiz, read the terms below to the end. When you reach the end, you can accept them and continue. If you are under 18, we encourage you to read them with a parent, guardian or team mentor.
+			</p>
+
+			<div
+				id="ack-terms"
+				class="ack-terms bg-graphite-panel border border-graphite-border rounded-sm p-5 sm:p-6 text-sm sm:text-base text-dim leading-relaxed space-y-6"
+				tabindex="0"
+				role="region"
+				aria-label="Quiz acknowledgment terms"
+			>
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">1. Use of artificial intelligence</h2>
+					<p>
+						The YASS study quizzes (the "Quizzes"), including their questions, answer choices, explanations and illustrations, were prepared with the assistance of artificial intelligence tools. If you do not wish to use material prepared with the assistance of artificial intelligence, do not continue. You are welcome to use study material that you or your team have written yourselves instead, and we encourage anyone who does to keep that material current with each season's documents.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">2. Human review and sources</h2>
+					<p>
+						Every question has been reviewed by people. Each question cites the primary source for its correct answer, such as a document published by <em>FIRST</em>, REV Robotics, the U.S. Occupational Safety and Health Administration (OSHA) or another public agency, and explains the reasoning for that answer. Where a quiz and its cited source differ, the source governs.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">3. Format</h2>
+					<p>
+						Questions and answer choices are presented in no particular order. A quick round is a random subset of the full question set, so the questions you see, and your score, may differ from one attempt to the next.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">4. No data collection</h2>
+					<p>
+						The Quizzes run entirely in your web browser. YASS does not collect, record or receive your answers, your scores, the number of attempts you make, or whether you complete a quiz, and has no means of knowing any of them. Your browser keeps only a note that you accepted this acknowledgment, so that you are not asked again. You can remove that note at any time by clearing this site's data in your browser.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">5. Open-book use</h2>
+					<p>
+						You may consult the cited sources while taking a quiz. We recommend against it. Answering from memory first, and then reviewing the sources for any question you missed, gives a truer picture of what you will know in the shop or at an event.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">6. Status of the Quizzes</h2>
+					<p class="mb-3">
+						The Quizzes are a free resource offered to the robotics community. They are not official material of, and are not affiliated with or endorsed by, <em>FIRST</em>, REV Robotics, OSHA or any other organization they cite. They are not a certification, and they do not replace the source documents, your team's safety training or the supervision of qualified adults.
+					</p>
+					<p>
+						By accepting, you agree to refer to the Quizzes only as a community study resource. You agree not to describe them as official material, as a certification, or as unreviewed, low-quality machine-generated content.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">7. Alternatives</h2>
+					<p>
+						If you prefer study material written entirely by people, other community resources are available, such as those from <a href="https://www.thecompassalliance.org/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-2 hover:text-yass-600">The Compass Alliance</a>. Whatever material you use, check that it reflects the current season's documents.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">8. Provided as is</h2>
+					<p class="mb-3">
+						The Quizzes are provided "as is" and "as available", without warranty of any kind, express or implied, including any warranty of accuracy, completeness or fitness for a particular purpose. They are revised over time, and questions may be added, changed or removed without notice.
+					</p>
+					<p>
+						To the fullest extent permitted by law, YASS and its contributors are not liable for any loss, damage or injury arising from the use of the Quizzes. Always follow the official documents, your team's and venue's safety rules, and the instructions of your mentors and event staff.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="text-lg font-bold text-ink mb-2">9. Questions and concerns</h2>
+					<p>
+						Please send any questions or concerns about the Quizzes to <a href={`mailto:${email}`} class="text-ink underline underline-offset-2 hover:text-yass-600">{email}</a>.
+					</p>
+				</div>
+
+				<p id="ack-end" class="text-ink font-semibold">Good luck this season.</p>
+			</div>
+
+			<form id="ack-form" class="mt-6 space-y-4">
+				<p id="ack-hint" class="font-mono text-xs uppercase tracking-wider text-faint" aria-live="polite">Scroll to the end of the terms to continue.</p>
+				<label class="ack-check flex items-start gap-3 text-ink">
+					<input type="checkbox" id="ack-agree" class="mt-1 w-4 h-4 accent-yass-600" disabled />
+					<span>I have read this acknowledgment in full, I understand it, and I agree to its terms.</span>
+				</label>
+				<button type="submit" id="ack-submit" class="ack-submit inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm bg-yass-600 text-on-accent font-bold hover:bg-yass-500 transition-colors" disabled>
+					Accept and continue &rarr;
+				</button>
+			</form>
+
+			<div id="ack-done" class="mt-8" hidden>
+				<p class="text-ink font-semibold mb-3" aria-live="polite">You have accepted the acknowledgment. Pick a quiz:</p>
+				<ul class="space-y-2">
+					{quizzes.map((quiz) => (
+						<li><a href={quiz.href} class="text-ink underline underline-offset-2 hover:text-yass-600">{quiz.label}</a></li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.ack-terms {
+		max-height: min(28rem, 60vh);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	.ack-terms:focus-visible {
+		outline: 2px solid var(--color-yass-600);
+		outline-offset: 2px;
+	}
+
+	.ack-check:has(input:disabled) {
+		opacity: 0.5;
+	}
+
+	.ack-submit:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+</style>
+
+<script>
+	import { acknowledgment, quizzes } from "../data/quizzes.js";
+
+	const terms = document.getElementById("ack-terms") as HTMLElement;
+	const end = document.getElementById("ack-end") as HTMLElement;
+	const form = document.getElementById("ack-form") as HTMLFormElement;
+	const hint = document.getElementById("ack-hint") as HTMLElement;
+	const agree = document.getElementById("ack-agree") as HTMLInputElement;
+	const submit = document.getElementById("ack-submit") as HTMLButtonElement;
+	const done = document.getElementById("ack-done") as HTMLElement;
+
+	// Only send readers back to one of our quizzes.
+	const next = new URLSearchParams(location.search).get("next")?.replace(/(.)\/$/, "$1");
+	const target = quizzes.find((quiz) => quiz.href === next)?.href;
+
+	function reachedEnd() {
+		agree.disabled = false;
+		hint.textContent = "Check the box to accept.";
+		observer.disconnect();
+	}
+
+	// The box unlocks once the last line of the terms has scrolled into view.
+	const observer = new IntersectionObserver(
+		(entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) reachedEnd();
+		},
+		{ root: terms, threshold: 1 },
+	);
+	observer.observe(end);
+
+	agree.addEventListener("change", () => {
+		submit.disabled = !agree.checked;
+		hint.textContent = agree.checked ? "Ready to continue." : "Check the box to accept.";
+	});
+
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!agree.checked) return;
+		try {
+			localStorage.setItem(acknowledgment.storageKey, acknowledgment.version);
+		} catch {}
+		if (target) {
+			location.href = target;
+		} else {
+			form.hidden = true;
+			done.hidden = false;
+		}
+	});
+</script>
