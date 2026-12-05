@@ -12,5 +12,5 @@ export const acknowledgment = {
 	href: "/quiz-acknowledgment",
 	label: "Quiz Acknowledgment",
 	storageKey: "quizAcknowledgment",
-	version: "2026-12-04b",
+	version: "1.2",
 };
