@@ -473,15 +473,6 @@ export const quizSections = [
 				topic: "impact",
 			},
 			{
-				q: "What was the FIRST Impact Award called before?",
-				options: ["The Chairman's Award", "The Founder's Award", "The Spirit Award", "The Dean's List Award"],
-				answer: 0,
-				explain: "The FIRST Impact Award was formerly the Chairman's Award.",
-				ref: "the 2027 FRC Judge Manual",
-				refUrl: judgeManualUrl,
-				topic: "impact",
-			},
-			{
 				q: "Who can be nominated for the FIRST Leadership Award (formerly Dean's List)?",
 				options: ["Students in 10th or 11th grade", "Mentors who teach engineering", "Teams with the best robot design", "Volunteers at many events"],
 				answer: 0,
