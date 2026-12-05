@@ -1171,7 +1171,7 @@ export const quizSections = [
 				"topic": "lift-overhead",
 				"image": "/quiz/tools/lift-overhead.svg",
 				"imageAlt": "Bob holds the whole robot up over his head with his arms straight up, grinning and saying TA-DA. The robot tilts and wobbles, his knees shake, and he's sweating.",
-				"imageNote": "Inspired by a real-world act of stupidity."
+				"imageNote": "Inspired by a real-world act of stupidity at the 2025 Manor district event."
 			},
 			{
 				"q": "How many people should lift a competition robot?",
