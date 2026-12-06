@@ -3,11 +3,16 @@
 // on third-party sites, so instead of embedding live iframes we mirror a
 // handful of posts as self-hosted cards that link back to the real post.
 // Swap the image/caption/url here to feature different posts.
+import contribute from "../assets/instagram/ig-contribute.jpg";
 import thanksgiving from "../assets/instagram/ig-thanksgiving.jpg";
 import partners from "../assets/instagram/ig-partners.jpg";
-import meme from "../assets/instagram/ig-meme.jpg";
 
 const posts = [
+	{
+		image: contribute,
+		caption: "Want to help YASS without becoming a partner team or joining the dev team? Even small contributions, like fixing a typo in the docs, make a big difference. Rivet speaks for the code, but he can't do it alone.",
+		url: "https://www.instagram.com/yassrobotics/p/DgixkZWhNhK/",
+	},
 	{
 		image: thanksgiving,
 		caption: "Happy Thanksgiving from Rivet and the YASS team!",
@@ -17,11 +22,6 @@ const posts = [
 		image: partners,
 		caption: "Introducing Team YASS for 2026-2027! So excited to partner with these fantastic teams to help shape the future of FRC!",
 		url: "https://www.instagram.com/yassrobotics/p/Df8b3U6jdt_/",
-	},
-	{
-		image: meme,
-		caption: "This is what happens when a programmer does marketing. Tag a team that should try YASS this year!",
-		url: "https://www.instagram.com/yassrobotics/p/DfxrSGSsMuY/",
 	},
 ];
 
