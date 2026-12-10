@@ -89,6 +89,7 @@ We use AI tools to help write YAMS, its docs and its examples, and experienced m
 
 - **Test on your robot.** Run YAMS or YAGSL on real hardware and tell us what works and what doesn't. This is the one thing we can't do for ourselves.
 - **Report bugs with a log.** Open an issue on [GitHub](https://github.com/Yet-Another-Software-Suite/YAMS/issues) with the steps to make it happen and a DataLog.
+- **Email us.** For questions, concerns, or a log you'd rather not post in public, email [rivet@yassrobotics.com](mailto:rivet@yassrobotics.com).
 - **Add a test.** Browse the [unit tests](https://yams.yassrobotics.com/api-reference/unit-tests/unit-tests) and fill a gap you find.
 - **Ask and answer questions** in our [Discord](https://discord.gg/yass).
 
