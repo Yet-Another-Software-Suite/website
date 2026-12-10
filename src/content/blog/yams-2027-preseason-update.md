@@ -77,6 +77,8 @@ A swerve drive has a lot of settings that have to be exactly right: CAN IDs, inv
 
 The [YAGSL config site](https://config.yagsl.com) now has a **Guided Setup** beta that checks your robot with you, one module at a time. You turn each module and roll each wheel by hand, and it checks the readings against your config. It catches swapped modules, swapped encoder IDs, inversions and gear ratios that are slightly off. If the robot program crashes at startup, it walks you through the usual causes.
 
+![Guided Setup's steps, one after another, on the demo robot: the config, creating the project, connecting, turning each module, recording the wheel offsets, rolling each wheel, rotating the robot, tuning the azimuth and the drive, the spin test, and saving the config](../../assets/blog/yams-2027-preseason-update/guided-setup.gif)
+
 Guided Setup is new, and like YAMS it has only been tested in simulation so far. If you help teams with swerve at events, we'd especially like to hear which problems you see most often, so Guided Setup can check for them.
 
 ## How we use AI
