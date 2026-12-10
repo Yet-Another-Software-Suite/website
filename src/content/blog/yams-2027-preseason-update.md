@@ -36,6 +36,10 @@ When something isn't working, it helps to know what YAMS is doing for you. [Wher
 
 YAMS keeps its own live tuning instead of WPILib's new tunables. WPILib's tunables don't directly take values with units, and they don't cover every value YAMS lets you tune. In YAMS, you tune a setpoint as an angle in degrees or a speed in rotations per second, not as a bare number you have to convert in your head.
 
+**A sneak peek:** we're working on the [YAMS Live Tuner](https://tuning.yassrobotics.com), which walks you through tuning a mechanism from your browser, one step at a time. It has a demo robot, so you can try it without one. More on it soon.
+
+![The YAMS Live Tuner's steps on its demo robot, one after another: picking the mechanism, the safety checklist, checking the motor's direction, its range of motion, and live tuning an arm as it moves to a new setpoint](../../assets/blog/yams-2027-preseason-update/live-tuner.gif)
+
 If you hit a bug in live tuning, please tell us. The next section shows how to send us exactly what happened.
 
 ## When something goes wrong, send us a log
@@ -68,6 +72,8 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
 Everything the config turns on is now also written to the DataLog under `MyMechanism/MyMotor`. [Telemetry](https://yams.yassrobotics.com/documentation/understanding/telemetry) shows the C++ version, and [How do I view my DataLog in AdvantageScope?](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope) walks you through opening it.
 
 **YAGSL now records a DataLog by default.** Every time your robot code runs, on the robot or in simulation, the swerve drive is logged under `Swerve/`. You don't have to add anything. See [View your DataLog in AdvantageScope](https://yagsl.yassrobotics.com/tune-and-extend/view-your-datalog-in-advantagescope).
+
+![A YAGSL DataLog open in AdvantageScope: dragging the timeline moves the robot along its recorded path on the 2D Field tab, while the sidebar lists the log's Swerve fields: the chassis, the gyro, each module's azimuth, drive and encoder, the pose and the module states](../../assets/blog/yams-2027-preseason-update/advantagescope-yagsl-datalog.gif)
 
 ## Swerve setup checks
 
