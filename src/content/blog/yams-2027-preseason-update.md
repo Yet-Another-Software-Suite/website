@@ -73,7 +73,7 @@ Everything the config turns on is now also written to the DataLog under `MyMecha
 
 **YAGSL now records a DataLog by default.** Every time your robot code runs, on the robot or in simulation, the swerve drive is logged under `Swerve/`. You don't have to add anything. See [View your DataLog in AdvantageScope](https://yagsl.yassrobotics.com/tune-and-extend/view-your-datalog-in-advantagescope).
 
-![Opening a YAGSL DataLog in AdvantageScope: File, then Open Log(s), then a .wpilog file from the robot project's logs folder. The sidebar then shows the log's 218 fields over 73 seconds, starting with Swerve](../../assets/blog/yams-2027-preseason-update/advantagescope-yagsl-datalog.gif)
+![A DataLog from YAGSL's Commands v3 example, recorded in simulation, open in AdvantageScope: Swerve/pose is dragged from the sidebar onto the 2D Field tab, then scrubbing the timeline drives the robot around its autonomous square, turning at each corner](../../assets/blog/yams-2027-preseason-update/advantagescope-yagsl-datalog.gif)
 
 ## Swerve setup checks
 
