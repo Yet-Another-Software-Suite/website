@@ -75,6 +75,8 @@ Everything the config turns on is now also written to the DataLog under `MyMecha
 
 ![A DataLog from YAGSL's Commands v3 example, recorded in simulation, open in AdvantageScope: Swerve/pose is dragged from the sidebar onto the 2D Field tab, then scrubbing the timeline drives the robot around its autonomous square, turning at each corner](../../assets/blog/yams-2027-preseason-update/advantagescope-yagsl-datalog.gif)
 
+![A swerve drive DataLog in AdvantageScope: Swerve, states, current is dragged from the sidebar into the Swerve tab's Sources list, and the four module arrows then move as the timeline plays](../../assets/blog/yams-2027-preseason-update/advantagescope-datalog-swerve-tab.gif)
+
 ## Swerve setup checks
 
 A swerve drive has a lot of settings that have to be exactly right: CAN IDs, inversions, offsets and gear ratios. A wrong one can be hard to find, for students and for the people helping them at events.
