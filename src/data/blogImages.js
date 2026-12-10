@@ -12,8 +12,10 @@ import yass2027Alpha7 from "../assets/blog/yass-2027-alpha7/systemcoretesting-ya
 import frcGuidebookStudyGuide from "../assets/blog/frc-guidebook-study-guide/01-hero.png";
 import helpMakeYassBetter from "../assets/blog/help-make-yass-better/01-hero.png";
 import partnerTeams from "../assets/blog/partner-teams-2026-2027/01-hero.webp";
+import yams2027PreseasonUpdate from "../assets/blog/yams-2027-preseason-update/01-hero.png";
 
 export const blogImages = {
+	"yams-2027-preseason-update": yams2027PreseasonUpdate,
 	"frc-guidebook-study-guide": frcGuidebookStudyGuide,
 	"help-make-yass-better": helpMakeYassBetter,
 	"partner-teams-2026-2027": partnerTeams,

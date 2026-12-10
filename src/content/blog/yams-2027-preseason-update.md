@@ -2,7 +2,8 @@
 title: "YAMS 2027 pre-season progress update"
 sortDate: 2026-12-14T15:00:00Z
 excerpt: "Where YAMS stands before the 2027 season: how it's tested, how it fits with WPILib and your vendor's libraries, how to record a DataLog when something goes wrong, and where we'd love your help."
-logoHeader: true
+image: "yams-2027-preseason-update"
+imageAlt: "Rivet, the YASS frog mascot with his monocle and mustache, standing beside a big gold question mark"
 ---
 
 The 2027 season is getting close, and YAMS has changed a lot this offseason. We've also heard a lot of feedback from teams, some of it critical. That's useful, and we'd rather hear it than not.
@@ -57,14 +58,12 @@ public Robot() {
 Then give the arm's motor a telemetry config with a DataLog name:
 
 ```java
-// What the arm motor publishes: the MID fields, live and to the DataLog.
-SmartMotorControllerTelemetryConfig armMotorTelemetry = new SmartMotorControllerTelemetryConfig()
-    .withTelemetryVerbosity(TelemetryVerbosity.MID)
-    .withDataLogName("Arm/ArmMotor");
-
 SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
     // ... the rest of your arm's config
-    .withTelemetry("ArmMotor", armMotorTelemetry);
+    // What the arm motor publishes: the MID fields, live and to the DataLog.
+    .withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig()
+        .withTelemetryVerbosity(TelemetryVerbosity.MID)
+        .withDataLogName("Arm/ArmMotor"));
 ```
 
 Everything the config turns on is now also written to the DataLog under `Arm/ArmMotor`. [Telemetry](https://yams.yassrobotics.com/documentation/understanding/telemetry) shows the C++ version, and [How do I view my DataLog in AdvantageScope?](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope) walks you through opening it.
