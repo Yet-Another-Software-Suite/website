@@ -44,7 +44,7 @@ A bug report with a log is one we can usually fix. Without one, we're guessing.
 
 A DataLog is a file your robot writes while it runs. You open it afterwards in AdvantageScope, and it shows exactly what your mechanism was told to do and what it did.
 
-To record a YAMS `Arm`, start WPILib's `DataLogManager` once in your `Robot` constructor:
+To record any YAMS motor controller, start WPILib's `DataLogManager` once in your `Robot` constructor:
 
 ```java
 // Robot.java
@@ -55,18 +55,17 @@ public Robot() {
 }
 ```
 
-Then give the arm's motor a telemetry config with a DataLog name:
+Then give the motor controller a telemetry config with a DataLog name. It works the same for every `SmartMotorController`, whatever mechanism it drives:
 
 ```java
 SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
-    // ... the rest of your arm's config
-    // What the arm motor publishes: the MID fields, live and to the DataLog.
-    .withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig()
-        .withTelemetryVerbosity(TelemetryVerbosity.MID)
-        .withDataLogName("Arm/ArmMotor"));
+    // ... the rest of your motor controller's config
+    // What this motor controller publishes: the MID fields, live and to the DataLog.
+    .withTelemetry("MyMotor", new SmartMotorControllerTelemetryConfig(TelemetryVerbosity.MID)
+        .withDataLogName("MyMechanism/MyMotor"));
 ```
 
-Everything the config turns on is now also written to the DataLog under `Arm/ArmMotor`. [Telemetry](https://yams.yassrobotics.com/documentation/understanding/telemetry) shows the C++ version, and [How do I view my DataLog in AdvantageScope?](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope) walks you through opening it.
+Everything the config turns on is now also written to the DataLog under `MyMechanism/MyMotor`. [Telemetry](https://yams.yassrobotics.com/documentation/understanding/telemetry) shows the C++ version, and [How do I view my DataLog in AdvantageScope?](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope) walks you through opening it.
 
 **YAGSL now records a DataLog by default.** Every time your robot code runs, on the robot or in simulation, the swerve drive is logged under `Swerve/`. You don't have to add anything. See [View your DataLog in AdvantageScope](https://yagsl.yassrobotics.com/tune-and-extend/view-your-datalog-in-advantagescope).
 
