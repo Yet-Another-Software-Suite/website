@@ -1,5 +1,5 @@
 ---
-title: "YAMS 2027 pre-season progress update"
+title: "YAMS and YAGSL 2027 Pre-season update"
 sortDate: 2026-12-14T15:00:00Z
 excerpt: "Where YAMS stands before the 2027 season: how it's tested, how it fits with WPILib and your vendor's libraries, how to record a DataLog when something goes wrong, and where we'd love your help."
 image: "yams-2027-preseason-update"
