@@ -1,22 +1,24 @@
 ---
 title: "YAMS and YAGSL 2027 Pre-season update"
 sortDate: 2026-12-14T15:00:00Z
-excerpt: "Where YAMS stands before the 2027 season: how it's tested, how it fits with WPILib and your vendor's libraries, how to record a DataLog when something goes wrong, and where we'd love your help."
+excerpt: "Where YAMS and YAGSL stand before the 2027 season: how YAMS and YAGSL are tested, how YAMS fits with WPILib and your vendor's libraries, how to record a DataLog when something goes wrong, YAGSL's new swerve setup checks, and where we'd love your help."
 image: "yams-2027-preseason-update"
 imageAlt: "Rivet, the YASS frog mascot with his monocle and mustache, standing beside a big gold question mark"
 ---
 
-The 2027 season is getting close, and YAMS has changed a lot this offseason. We've also heard a lot of feedback from teams, some of it critical. That's useful, and we'd rather hear it than not.
+The 2027 season is getting close, and YAMS and YAGSL have both changed a lot this offseason. YAGSL now builds its swerve drive on YAMS, so the two go together. We've also heard a lot of feedback from teams, some of it critical. That's useful, and we'd rather hear it than not.
 
-This update covers four things people have asked about: how YAMS is tested, how much of it you have to use, how to show us what went wrong when something breaks, and how you can help.
+This update covers what people have asked about: how YAMS and YAGSL are tested, how much of it you have to use, how to show us what went wrong when something breaks, the new swerve setup checks for YAGSL, and how you can help.
 
-## How YAMS is tested
+## How YAMS and YAGSL are tested
 
 YAMS has **more than 700 unit tests**: over 400 in Java and over 300 in C++. They check mechanisms, motor controller wrappers, gearing, closed loop control, live tuning, telemetry, swerve and more.
 
 The tests run in simulation, so they need no robot. YAMS's simulation is built on WPILib's physics simulation and on each vendor's own simulation, such as CTRE's Phoenix 6 simulation and REVLib's SPARK simulation. So the tests run through the same vendor code your robot program uses.
 
 Every pull request runs the tests its changes can affect, and every change merged into YAMS runs all of them.
+
+**YAGSL has its own unit tests too: more than 250.** They check that YAGSL reads every part of a swerve config correctly, from the drive and each module to gearing, PID and CAN buses. They also check that it builds the right devices from that config: SPARK MAX, SPARK Flex, TalonFX, TalonFXS and Nova motor controllers, their encoders, and gyros such as the NavX. They run against the latest YAMS source, not a released YAMS, so a change to YAMS that would break YAGSL shows up before it's released. Each example robot project also has a smoke test that starts it in simulation.
 
 Simulation can't catch everything, and we want to be honest about that. It doesn't show CAN bus timing, backlash and friction in a real gearbox, wiring problems, or firmware behavior a vendor's simulation doesn't model. That's where teams with robots make the biggest difference.
 
