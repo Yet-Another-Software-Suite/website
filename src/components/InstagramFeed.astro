@@ -3,11 +3,16 @@
 // on third-party sites, so instead of embedding live iframes we mirror a
 // handful of posts as self-hosted cards that link back to the real post.
 // Swap the image/caption/url here to feature different posts.
+import yall from "../assets/instagram/ig-yall.jpg";
 import yagslVideo from "../assets/instagram/ig-yagsl-video.jpg";
 import contribute from "../assets/instagram/ig-contribute.jpg";
-import thanksgiving from "../assets/instagram/ig-thanksgiving.jpg";
 
 const posts = [
+	{
+		image: yall,
+		caption: "YALL is officially rebranding! Introducing Yet Another Localization Library! Check it out at yall.yassrobotics.com",
+		url: "https://www.instagram.com/yassrobotics/p/DgyctnOgpZK/",
+	},
 	{
 		image: yagslVideo,
 		caption: "New YouTube video! Part 1 of 4 for YAGSL 2027, by 3481 BroncBotz. Check it out on our YouTube channel!",
@@ -17,11 +22,6 @@ const posts = [
 		image: contribute,
 		caption: "Want to help YASS? Even small contributions, like fixing a typo in the docs, make a big difference!",
 		url: "https://www.instagram.com/yassrobotics/p/DgixkZWhNhK/",
-	},
-	{
-		image: thanksgiving,
-		caption: "Happy Thanksgiving from Rivet and the YASS team!",
-		url: "https://www.instagram.com/yassrobotics/p/DgNmWzitfpY/",
 	},
 ];
 
