@@ -22,7 +22,7 @@ Every pull request runs the tests its changes can affect, and every change merge
 
 Simulation can't catch everything, and we want to be honest about that. It doesn't show CAN bus timing, backlash and friction in a real gearbox, wiring problems, or firmware behavior a vendor's simulation doesn't model. That's where teams with robots make the biggest difference.
 
-**Every test group and every test class has its own page in our docs.** Read what each test checks in [YAMS's unit tests](https://yams.yassrobotics.com/api-reference/unit-tests/unit-tests). If you find a gap, or hit a bug that a test should have caught, adding that test is a great first pull request. The page shows how to run the tests yourself.
+**Every YAMS test group and every test class has its own page in our docs.** Read what each test checks in [YAMS's unit tests](https://yams.yassrobotics.com/api-reference/unit-tests/unit-tests). If you find a gap, or hit a bug that a test should have caught, adding that test is a great first pull request. The page shows how to run the tests yourself.
 
 ## Use as much of YAMS as you want
 
@@ -91,7 +91,7 @@ Guided Setup is new, and like YAMS it has only been tested in simulation so far.
 
 ## How we use AI
 
-We use AI tools to help write YAMS, its docs and its examples, and experienced mentors review every change before it's merged. The tests above are part of how we check those changes. Our [CONTRIBUTING.md](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/CONTRIBUTING.md) explains how we use it, and how you can too.
+We use AI tools to help write YAMS and YAGSL, its docs and its examples, and experienced mentors review every change before it's merged. The tests above are part of how we check those changes. Our [CONTRIBUTING.md](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/CONTRIBUTING.md) explains how we use it, and how you can too.
 
 ## How you can help
 
