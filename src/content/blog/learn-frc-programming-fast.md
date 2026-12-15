@@ -76,6 +76,27 @@ Prefer AdvantageScope? Turn on its tuning mode and edit the values under `NT:/Tu
 
 Tune it the way WPILib's tuning tutorials showed you: feedforward first, then feedback. When it behaves well in simulation, you'll know what to look for on the real robot.
 
+## Step 6: Learn how mechanisms work
+
+You've tuned a mechanism. Now find out why it behaves the way it does. The **Understanding** section of the [YAMS docs](https://yams.yassrobotics.com) explains each kind of mechanism in plain words: how it moves, what makes it hard to control, and what to watch for.
+
+- [Arms](https://yams.yassrobotics.com/documentation/understanding/arms)
+- [Elevators](https://yams.yassrobotics.com/documentation/understanding/elevators)
+- [Turrets and wrists](https://yams.yassrobotics.com/documentation/understanding/turrets-wrists)
+- [Flywheels and intakes](https://yams.yassrobotics.com/documentation/understanding/flywheels-intakes)
+- [Swerve drive](https://yams.yassrobotics.com/documentation/understanding/swerve-drive)
+- [When mechanism commands end](https://yams.yassrobotics.com/documentation/understanding/run-vs-runto)
+
+You don't have to read them all at once. Start with the mechanism your team is building, and follow the links as your questions come up. When you're ready to build one, the how-to guides, such as [How do I configure and tune an arm?](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-configure-and-tune-an-arm), take you through it step by step.
+
+## Learning is never done
+
+Here's a secret every experienced programmer knows: **nobody knows everything.** Not the mentor who's been in FIRST for fifteen years, not the people who write the libraries, and not us. We all have the docs open in another tab. We look things up, every single day.
+
+So come back to all of these, again and again: WPILib's docs, your vendor's docs, the YAMS docs, and every other guide that helps you. Each time you return, you'll understand a little more than the last time, and you'll notice things you skipped before. That's not falling behind. That's exactly how learning works.
+
+You are **never** expected to know everything. What matters is that you keep trying, keep asking questions and keep learning. Every great robot programmer started exactly where you are now, with a blank file and a lot of curiosity. Stay curious, help the people learning beside you, and enjoy the build.
+
 ## More resources
 
 Want to go further into command-based programming? These explain it from different angles:
