@@ -1,15 +1,20 @@
 ---
 import { getCollection, render } from "astro:content";
 import PostHeader from "../../components/PostHeader.astro";
+import { isPublished } from "../../data/blogDates.js";
 import { blogImages } from "../../data/blogImages.js";
 import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
 	const posts = await getCollection("blog");
-	const chronological = [...posts].sort((a, b) => a.data.sortDate.valueOf() - b.data.sortDate.valueOf());
+	// Every post gets a page, but only published ones are linked from other posts: a scheduled post
+	// (dated in the future) isn't in "More from the blog" or Previous/Next until its date.
+	const published = posts.filter((p) => isPublished(p));
+	const chronological = [...published].sort((a, b) => a.data.sortDate.valueOf() - b.data.sortDate.valueOf());
 
-	return chronological.map((post, index) => {
-		const otherPosts = posts
+	return posts.map((post) => {
+		const index = chronological.indexOf(post);
+		const otherPosts = published
 			.filter((p) => p.id !== post.id)
 			.sort((a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf())
 			.slice(0, 6);
@@ -18,8 +23,9 @@ export async function getStaticPaths() {
 			params: { slug: post.id },
 			props: {
 				post,
-				prevPost: chronological[index - 1] ?? null,
-				nextPost: chronological[index + 1] ?? null,
+				// A scheduled post's own page links back to the newest published post.
+				prevPost: index >= 0 ? (chronological[index - 1] ?? null) : (chronological.at(-1) ?? null),
+				nextPost: index >= 0 ? (chronological[index + 1] ?? null) : null,
 				otherPosts,
 			},
 		};

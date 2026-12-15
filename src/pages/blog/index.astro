@@ -8,10 +8,12 @@
 import { getCollection } from "astro:content";
 import mascot from "../../assets/logo/mascot.png";
 import { BLOG_TOPICS } from "../../content.config";
+import { isPublished } from "../../data/blogDates.js";
 import { blogImages } from "../../data/blogImages.js";
 import Layout from "../../layouts/Layout.astro";
 
-const posts = (await getCollection("blog")).sort(
+// Scheduled posts (dated in the future) stay off this page until their date: see blogDates.js.
+const posts = (await getCollection("blog", (post) => isPublished(post))).sort(
 	(a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf(),
 );
 const [featured] = posts;
