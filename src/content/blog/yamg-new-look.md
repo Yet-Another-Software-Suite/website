@@ -1,7 +1,7 @@
 ---
 title: "YAMG has a new look"
 sortDate: 2026-10-21
-topics: ["YAMG"]
+topics: ["YAMG", "Community"]
 excerpt: "YAMG now matches yassrobotics.com: graphite and Bright Fern green, the blueprint grid, and the same fonts. The form is easier to scan, the brake mode switch says Brake or Coast, and every mechanism starts with gains and a gear ratio that work."
 image: "yamg-new-look"
 imageAlt: "YAMG in its new look, generating an arm, with green form sections and the generated code in a graphite panel"

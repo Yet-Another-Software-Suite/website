@@ -2,7 +2,7 @@ import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
 
 // The topics a post can be filed under, in the order the blog's topic filters show them.
-export const BLOG_TOPICS = ["YAMS", "YAGSL", "YALL", "YAMG", "FRC Plugin", "Guides", "Community"] as const;
+export const BLOG_TOPICS = ["YAMS", "YAGSL", "YALL", "YAMG", "Tuning", "Guides", "Community"] as const;
 
 const blog = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),

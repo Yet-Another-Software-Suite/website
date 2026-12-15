@@ -1,7 +1,7 @@
 ---
 title: "The FRC plugin works with IntelliJ IDEA 2026.3"
 sortDate: 2026-11-12T21:00:00Z
-topics: ["FRC Plugin"]
+topics: ["Community"]
 excerpt: "FRC plugin 2026.6.7 is out for IntelliJ IDEA 2026.3. The RioLog console is now the SystemCore Console: it connects to the SystemCore, starts when you deploy, and no longer eats a CPU core."
 logoHeader: true
 ---

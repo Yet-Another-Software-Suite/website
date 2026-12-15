@@ -1,7 +1,7 @@
 ---
 title: "The FRC plugin now works in CLion"
 sortDate: 2026-10-16
-topics: ["FRC Plugin"]
+topics: ["Community"]
 excerpt: "The FRC plugin's 2026.6.5 beta adds CLion support for WPILib C++ robot projects, so code insight works through WPILib, YAMS and your other vendordeps."
 image: "frc-plugin-clion"
 imageAlt: "A YAMS C++ arm subsystem open in CLion 2026.2 with the FRC plugin, with parameter hints from the WPILib and YAMS headers"

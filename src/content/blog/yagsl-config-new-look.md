@@ -1,7 +1,7 @@
 ---
 title: "The YAGSL config generator has a new look"
 sortDate: 2026-10-21
-topics: ["YAGSL"]
+topics: ["YAGSL", "Community"]
 excerpt: "config.yagsl.com now matches yassrobotics.com and YAMG: graphite and Bright Fern green, the blueprint grid, the same fonts and the YAGSL logo. The Quick Start Guide has the new look too, both pages fit a phone, and there's a first look at Live mode, with SysId built in."
 image: "yagsl-config-new-look"
 imageAlt: "The YAGSL swerve drive config generator in its new look, on the Gyro tab, with a green pixel title and the YAGSL logo"

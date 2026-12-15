@@ -71,7 +71,7 @@ The post starts here.
 | --- | --- | --- |
 | `title` | Yes | The post's title, on the post and in the blog list. |
 | `sortDate` | Yes | Orders the posts, newest first, and is the date shown. Give a time, such as `2026-12-03T23:00:00Z`: a bare date is read as midnight UTC and shows as the day before in American time zones. |
-| `topics` | Yes | One or more of `YAMS`, `YAGSL`, `YALL`, `YAMG`, `FRC Plugin`, `Guides` and `Community`, such as `["YAMS", "YAGSL"]`. They label the post's card and decide which topic filters on the blog page show it. The list is `BLOG_TOPICS` in [`src/content.config.ts`](src/content.config.ts): add a topic there, and it gets a filter once a post uses it. |
+| `topics` | Yes | One or more of `YAMS`, `YAGSL`, `YALL`, `YAMG`, `Tuning`, `Guides` and `Community`, such as `["YAMS", "YAGSL"]`. They label the post's card and decide which topic filters on the blog page show it. The list is `BLOG_TOPICS` in [`src/content.config.ts`](src/content.config.ts): add a topic there, and it gets a filter once a post uses it. |
 | `excerpt` | Yes | The summary in the blog list, and the description in link previews. |
 | `image` | One of these two | The header image's name in [`src/data/blogImages.js`](src/data/blogImages.js) (see [Header image](#header-image)). |
 | `logoHeader` | One of these two | `true` shows the YASS logo header instead of an image. |

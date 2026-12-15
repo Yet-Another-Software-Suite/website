@@ -1,7 +1,7 @@
 ---
 title: "What's new in YAMS since alpha 7, and every breaking change"
 sortDate: 2026-11-05
-topics: ["YAMS"]
+topics: ["YAMS", "Tuning"]
 excerpt: "A Thrifty Nova that runs its own closed loop, wraps over any range and takes a feedforward without a motion profile, the A301, new arm examples in Commands v2 and v3, mechanisms on a 3D robot model and LQR live tuning. Plus every breaking change since alpha 7, and the bugs we fixed."
 image: "yams-whats-new"
 imageAlt: "The latest YAMS release on GitHub, with its table of example robot projects to download for Commands v2 and v3"
