@@ -1,6 +1,7 @@
 ---
 title: "YAMS and YAGSL are ready for 2027 alpha 7"
 sortDate: 2026-10-15
+topics: ["YAMS", "YAGSL"]
 excerpt: "YAMS and YAGSL run on WPILib 2027.0.0-alpha-7 and the SystemCore, and they're now listed in WPILib's SystemcoreTesting repo. Here's what's in them, and why you should try them this offseason."
 image: "yass-2027-alpha7"
 imageAlt: "The YASS page in WPILib's SystemcoreTesting repository on GitHub"

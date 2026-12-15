@@ -1,6 +1,7 @@
 ---
 title: "ADRC comes to YAMS, thanks to Team 8331"
 sortDate: 2026-11-14T21:45:00Z
+topics: ["YAMS"]
 excerpt: "YAMS can now run an ADRC, an Active Disturbance Rejection Controller, in place of a PID and its feedforward. There's no kG, kS or kV to tune: it finds gravity, friction and game pieces on its own. All of its math is by FRC Team 8331, Carson Graham Robotics. We reworked the API and ported it to C++, so it works on every YAMS motor controller in Java and C++."
 logoHeader: true
 ---

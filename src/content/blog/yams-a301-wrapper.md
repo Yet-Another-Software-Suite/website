@@ -1,6 +1,7 @@
 ---
 title: "YAMS drives the FIRST A301"
 sortDate: 2026-11-05T12:00:00Z
+topics: ["YAMS"]
 excerpt: "The new A301Wrapper lets YAMS drive FIRST's A301 smart motor like any other motor controller, in Java and C++. Here's how to set one up, what it can and can't do, and an arm example you can run in simulation today, in Commands v2 and v3."
 image: "A301"
 imagePosition: "center 20%"

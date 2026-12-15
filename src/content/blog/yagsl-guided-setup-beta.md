@@ -1,6 +1,7 @@
 ---
 title: "Try Guided Setup, the YAGSL config site's new beta"
 sortDate: 2026-12-15T18:00:00Z
+topics: ["YAGSL"]
 excerpt: "Guided Setup walks you from an empty config to a tuned swerve drive: it builds your robot project, checks each module live while you turn it by hand, records the wheel offsets and tunes your gains. It's open to everyone, stays in beta for the whole 2027-2028 season, and runs 100% offline from your SystemCore."
 image: "yagsl-guided-setup-beta"
 imageFull: true

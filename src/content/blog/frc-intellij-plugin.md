@@ -1,6 +1,7 @@
 ---
 title: "We're taking on the FRC IntelliJ plugin"
 sortDate: 2026-10-03
+topics: ["FRC Plugin"]
 excerpt: "The FRC plugin for IntelliJ IDEA works with IntelliJ IDEA 2026.2 again. We're maintaining it now, and 6.0.2 is out with simulation, profiling and Gradle JVM fixes."
 logoHeader: true
 ---

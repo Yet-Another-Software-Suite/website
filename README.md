@@ -58,6 +58,7 @@ Every post starts with front matter between `---` lines:
 ---
 title: "YAMS drives the FIRST A301"
 sortDate: 2026-11-05T23:00:00Z
+topics: ["YAMS"]
 excerpt: "One or two sentences for the blog list and link previews."
 image: "yams-a301-wrapper"
 imageAlt: "What the header image shows, for screen readers"
@@ -70,6 +71,7 @@ The post starts here.
 | --- | --- | --- |
 | `title` | Yes | The post's title, on the post and in the blog list. |
 | `sortDate` | Yes | Orders the posts, newest first, and is the date shown. Give a time, such as `2026-12-03T23:00:00Z`: a bare date is read as midnight UTC and shows as the day before in American time zones. |
+| `topics` | Yes | One or more of `YAMS`, `YAGSL`, `YALL`, `YAMG`, `FRC Plugin`, `Guides` and `Community`, such as `["YAMS", "YAGSL"]`. They label the post's card and decide which topic filters on the blog page show it. The list is `BLOG_TOPICS` in [`src/content.config.ts`](src/content.config.ts): add a topic there, and it gets a filter once a post uses it. |
 | `excerpt` | Yes | The summary in the blog list, and the description in link previews. |
 | `image` | One of these two | The header image's name in [`src/data/blogImages.js`](src/data/blogImages.js) (see [Header image](#header-image)). |
 | `logoHeader` | One of these two | `true` shows the YASS logo header instead of an image. |
@@ -79,7 +81,7 @@ The post starts here.
 | `displayDate` | No | Text to show in place of the date, such as `"Fall 2026"`. `sortDate` still orders the post. |
 | `source` | No | A link to where the post first appeared. It's shown at the end as "Originally posted on Chief Delphi". |
 
-A post needs exactly one of `image` or `logoHeader: true`, and `imageAlt` whenever it has an `image`. The build fails with a message if either is wrong.
+A post needs at least one topic, exactly one of `image` or `logoHeader: true`, and `imageAlt` whenever it has an `image`. The build fails with a message if either is wrong.
 
 ### Photos
 

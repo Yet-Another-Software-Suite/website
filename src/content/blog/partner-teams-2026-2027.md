@@ -1,6 +1,7 @@
 ---
 title: "Meet the 2026-2027 partner teams"
 sortDate: 2026-11-19T23:00:00Z
+topics: ["Community"]
 excerpt: "Thirteen FRC teams are partnering with YASS for 2026-2027, from our four founding teams to teams joining this year. Here's who they are and what a partner team does."
 image: "partner-teams-2026-2027"
 imageFull: true

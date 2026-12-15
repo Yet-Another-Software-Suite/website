@@ -1,6 +1,7 @@
 ---
 title: "Help make YASS better"
 sortDate: 2026-12-03T23:00:00Z
+topics: ["Community"]
 excerpt: "YAGSL, YAMS, YALL, YAMG, the YAGSL config generator and the YAMS Live Tuner all accept pull requests, and we'd love more people helping: fixing bugs, writing docs, testing on robots and building examples. Here's how to start."
 image: "help-make-yass-better"
 imageAlt: "Rivet, the YASS frog mascot, standing beside three potted plants: a sprout, a small plant and a little tree, each bigger than the last"

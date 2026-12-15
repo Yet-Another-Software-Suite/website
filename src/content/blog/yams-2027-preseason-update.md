@@ -1,6 +1,7 @@
 ---
 title: "YAMS and YAGSL 2027 Pre-season update"
 sortDate: 2026-12-14T15:00:00Z
+topics: ["YAMS", "YAGSL"]
 excerpt: "Where YAMS and YAGSL stand before the 2027 season: how YAMS and YAGSL are tested, how YAMS fits with WPILib and your vendor's libraries, how to record a DataLog when something goes wrong, YAGSL's new swerve setup checks, and where we'd love your help."
 image: "yams-2027-preseason-update"
 imageAlt: "Rivet, the YASS frog mascot with his monocle and mustache, standing beside a big gold question mark"

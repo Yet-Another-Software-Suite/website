@@ -1,13 +1,22 @@
 ---
+// The blog's landing page: a search box and topic filters at the top, the newest post as a large
+// featured card, then every other post as a card grid, nine to a page.
+//
+// Every post is in the HTML, so the page works without JavaScript. The script at the bottom does the
+// searching, filtering and paging in the browser, and keeps them in the address (?q=, ?topic=,
+// ?page=) so a search can be shared and the Back button undoes it.
 import { getCollection } from "astro:content";
 import mascot from "../../assets/logo/mascot.png";
+import { BLOG_TOPICS } from "../../content.config";
 import { blogImages } from "../../data/blogImages.js";
 import Layout from "../../layouts/Layout.astro";
 
 const posts = (await getCollection("blog")).sort(
 	(a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf(),
 );
-const [latest, ...rest] = posts;
+const [featured] = posts;
+
+const PAGE_SIZE = 9;
 
 function formatDate(post) {
 	return (
@@ -16,7 +25,47 @@ function formatDate(post) {
 	);
 }
 
-const latestImg = latest?.data.image ? blogImages[latest.data.image] : null;
+/** A topic as it is written in the address: "FRC Plugin" is "frc-plugin". */
+const topicSlug = (topic) => topic.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/** The dot beside each topic label, in that library's color. */
+const TOPIC_DOT = {
+	YAMS: "bg-yass-600",
+	YAGSL: "bg-sapphire",
+	YALL: "bg-yall",
+	YAMG: "bg-yamg",
+};
+
+// Only topics that have posts get a filter.
+const topics = BLOG_TOPICS.map((topic) => ({
+	name: topic,
+	slug: topicSlug(topic),
+	count: posts.filter((p) => p.data.topics.includes(topic)).length,
+})).filter((t) => t.count > 0);
+
+/** A post's Markdown as plain words, for searching: no code, links, images or markup. */
+function plainText(markdown = "") {
+	return markdown
+		.replace(/```[\s\S]*?```/g, " ")
+		.replace(/<[^>]+>/g, " ")
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+		.replace(/[#>*_`|~-]+/g, " ")
+		.replace(/\s+/g, " ")
+		.trim()
+		.toLowerCase();
+}
+
+// What the search looks through for each post.
+const searchIndex = posts.map((post) => ({
+	id: post.id,
+	topics: post.data.topics.map(topicSlug),
+	title: post.data.title.toLowerCase(),
+	excerpt: `${post.data.excerpt} ${post.data.topics.join(" ")}`.toLowerCase(),
+	body: plainText(post.body),
+}));
+
+const featuredImg = featured?.data.image ? blogImages[featured.data.image] : null;
 ---
 
 <Layout
@@ -24,74 +73,383 @@ const latestImg = latest?.data.image ? blogImages[latest.data.image] : null;
 	description="Release notes, competition updates, and everything else from the teams building YASS."
 	url="https://yassrobotics.com/blog"
 >
-	<section class="py-16 sm:py-20 px-4 sm:px-6">
-		<div class="max-w-3xl mx-auto text-center">
-			<h1 class="text-4xl sm:text-5xl font-bold mb-4 sm:mb-6 text-yass-600">
-				Blog
-			</h1>
-			<p class="text-base sm:text-lg text-dim leading-relaxed">
-				Release notes, competition updates, and everything else we've been building.
-			</p>
+	<section class="pt-16 sm:pt-20 pb-8 px-4 sm:px-6">
+		<div class="max-w-6xl mx-auto">
+			<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+				<div>
+					<h1 class="text-4xl sm:text-5xl font-bold mb-3 text-yass-600">Blog</h1>
+					<p class="text-base sm:text-lg text-dim leading-relaxed max-w-xl">
+						Release notes, competition updates, and everything else we've been building.
+					</p>
+				</div>
+
+				<form id="blog-search" role="search" action="/blog" method="get" class="w-full md:w-80 shrink-0">
+					<label for="blog-search-input" class="sr-only">Search the blog</label>
+					<div class="relative">
+						<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-faint pointer-events-none">
+							<circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" stroke-linecap="round" />
+						</svg>
+						<input
+							id="blog-search-input"
+							name="q"
+							type="search"
+							placeholder="Search posts"
+							autocomplete="off"
+							class="w-full pl-9 pr-12 py-2.5 rounded-sm border border-graphite-border bg-graphite-panel text-ink placeholder:text-faint focus:outline-none focus:border-yass-600"
+						/>
+						<kbd id="blog-search-key" aria-hidden="true" class="hidden sm:block absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-faint border border-graphite-border rounded-sm px-1.5 leading-5">/</kbd>
+					</div>
+				</form>
+			</div>
+
+			<nav aria-label="Topics" class="flex flex-wrap gap-2">
+				<a
+					href="/blog"
+					data-topic=""
+					aria-current="true"
+					class="topic-filter font-mono text-xs uppercase tracking-wider px-3 py-1.5 rounded-sm border border-graphite-border text-dim hover:border-yass-600 hover:text-ink transition-colors"
+				>
+					All <span class="text-faint">{posts.length}</span>
+				</a>
+				{topics.map((t) => (
+					<a
+						href={`/blog?topic=${t.slug}`}
+						data-topic={t.slug}
+						class="topic-filter font-mono text-xs uppercase tracking-wider px-3 py-1.5 rounded-sm border border-graphite-border text-dim hover:border-yass-600 hover:text-ink transition-colors"
+					>
+						{t.name} <span class="text-faint">{t.count}</span>
+					</a>
+				))}
+			</nav>
 		</div>
 	</section>
 
-	{latest ? (
-		<section class="py-16 sm:py-20 px-4 sm:px-6 bg-graphite-panel/40 border-y border-graphite-border">
-			<div class="max-w-4xl mx-auto">
+	{featured ? (
+		<section class="pb-16 sm:pb-20 px-4 sm:px-6">
+			<div class="max-w-6xl mx-auto">
 				<a
-					href={`/blog/${latest.id}`}
-					class="block bg-graphite-panel border border-graphite-border rounded-sm overflow-hidden hover:border-yass-600 transition-colors mb-8"
+					id="blog-featured"
+					href={`/blog/${featured.id}`}
+					class="group grid md:grid-cols-2 bg-graphite-panel border border-graphite-border rounded-sm overflow-hidden hover:border-yass-600 transition-colors mb-10"
 				>
-					{latestImg ? (
-						<img src={latestImg.src} alt={latest.data.imageAlt} class="w-full h-48 sm:h-64 object-cover" style={`object-position: ${latest.data.imagePosition};`} />
+					{featuredImg ? (
+						<img
+							src={featuredImg.src}
+							alt={featured.data.imageAlt}
+							class="w-full h-56 sm:h-72 md:h-full md:min-h-80 object-cover"
+							style={`object-position: ${featured.data.imagePosition};`}
+						/>
 					) : (
-						<div class="h-32 sm:h-40 flex items-center justify-center bg-graphite-raised">
-							<img src={mascot.src} alt="YASS logo" class="w-14 h-14 object-contain" />
+						<div class="h-56 md:h-full md:min-h-80 flex items-center justify-center bg-graphite-raised">
+							<img src={mascot.src} alt="YASS logo" class="w-20 h-20 object-contain" />
 						</div>
 					)}
-					<div class="p-6">
-						<p class="text-yass-600 font-mono font-semibold text-xs uppercase tracking-wide mb-2">Latest Post</p>
-						<p class="font-mono text-faint text-sm mb-1">{formatDate(latest)}</p>
-						<h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">{latest.data.title}</h2>
-						<p class="text-sm sm:text-base text-dim leading-relaxed">{latest.data.excerpt}</p>
-						<p class="mt-4 font-mono text-xs uppercase tracking-wider text-yass-600">Read the full post &rarr;</p>
+					<div class="p-6 sm:p-8 flex flex-col justify-center">
+						<p class="text-yass-600 font-mono font-semibold text-xs uppercase tracking-wide mb-3">Latest post</p>
+						<div class="flex flex-wrap gap-x-4 gap-y-1 mb-3">
+							{featured.data.topics.map((topic) => (
+								<span class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-dim">
+									<span aria-hidden="true" class={`w-2 h-2 rounded-full ${TOPIC_DOT[topic] ?? "bg-faint"}`}></span>{topic}
+								</span>
+							))}
+						</div>
+						<h2 class="text-2xl sm:text-3xl font-bold text-ink mb-3 group-hover:text-yass-600 transition-colors">{featured.data.title}</h2>
+						<p class="font-mono text-faint text-sm mb-3">{formatDate(featured)}</p>
+						<p class="text-sm sm:text-base text-dim leading-relaxed">{featured.data.excerpt}</p>
+						<p class="mt-5 font-mono text-xs uppercase tracking-wider text-yass-600">Read the full post &rarr;</p>
 					</div>
 				</a>
 
-				<div class="grid gap-4 sm:gap-5">
-					{rest.map((post) => {
+				<div class="flex items-baseline justify-between gap-4 mb-5">
+					<h2 id="blog-list-heading" class="font-mono text-sm uppercase tracking-wider text-ink scroll-mt-24">More posts</h2>
+					<p id="blog-status" aria-live="polite" class="font-mono text-xs text-faint"></p>
+				</div>
+
+				<ul id="blog-list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+					{posts.map((post, i) => {
 						const img = post.data.image ? blogImages[post.data.image] : null;
 						return (
-							<a
-								href={`/blog/${post.id}`}
-								class="block bg-graphite-panel border border-graphite-border rounded-sm overflow-hidden hover:border-yass-600 transition-colors"
-							>
-								<div class="sm:flex sm:items-center">
-									{img && (
+							<li data-id={post.id} hidden={i === 0 ? true : undefined} class="blog-card">
+								<a
+									href={`/blog/${post.id}`}
+									class="group flex flex-col h-full bg-graphite-panel border border-graphite-border rounded-sm overflow-hidden hover:border-yass-600 transition-colors"
+								>
+									{img ? (
 										<img
 											src={img.src}
 											alt={post.data.imageAlt}
-											class="w-full sm:w-48 h-40 sm:h-32 object-cover shrink-0"
+											loading="lazy"
+											class="w-full aspect-video object-cover"
 											style={`object-position: ${post.data.imagePosition};`}
 										/>
+									) : (
+										<div class="w-full aspect-video flex items-center justify-center bg-graphite-raised">
+											<img src={mascot.src} alt="" loading="lazy" class="w-12 h-12 object-contain" />
+										</div>
 									)}
-									<div class="p-5 sm:p-6">
-										<p class="font-mono text-faint text-sm mb-1">{formatDate(post)}</p>
-										<h2 class="text-lg sm:text-xl font-bold text-ink mb-1">{post.data.title}</h2>
-										<p class="text-sm sm:text-base text-dim leading-relaxed">{post.data.excerpt}</p>
+									<div class="p-5 flex flex-col flex-1">
+										<div class="flex flex-wrap gap-x-4 gap-y-1 mb-2">
+											{post.data.topics.map((topic) => (
+												<span class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-dim">
+													<span aria-hidden="true" class={`w-2 h-2 rounded-full ${TOPIC_DOT[topic] ?? "bg-faint"}`}></span>{topic}
+												</span>
+											))}
+										</div>
+										<h3 class="text-lg font-bold text-ink leading-snug mb-2 group-hover:text-yass-600 transition-colors">{post.data.title}</h3>
+										<p class="text-sm text-dim leading-relaxed line-clamp-3 mb-4">{post.data.excerpt}</p>
+										<p class="mt-auto font-mono text-faint text-xs">{formatDate(post)}</p>
 									</div>
-								</div>
-							</a>
+								</a>
+							</li>
 						);
 					})}
+				</ul>
+
+				<div id="blog-empty" hidden class="text-center py-16 border border-dashed border-graphite-border rounded-sm">
+					<p class="text-ink font-semibold mb-2">No posts match your search.</p>
+					<p class="text-dim text-sm mb-5">Try fewer or different words, or another topic.</p>
+					<button id="blog-clear" type="button" class="font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-sm bg-yass-600 text-on-accent hover:bg-yass-500 transition-colors">
+						Show every post
+					</button>
 				</div>
+
+				<nav id="blog-pages" aria-label="Pages" hidden class="flex flex-wrap justify-center gap-2 mt-10"></nav>
 			</div>
 		</section>
 	) : (
-		<section class="py-16 sm:py-20 px-4 sm:px-6 bg-graphite-panel/40 border-y border-graphite-border">
+		<section class="py-16 sm:py-20 px-4 sm:px-6">
 			<div class="max-w-2xl mx-auto text-center text-dim">
 				<p>No posts yet. Check back soon.</p>
 			</div>
 		</section>
 	)}
+
+	<script type="application/json" id="blog-index" set:html={JSON.stringify({ pageSize: PAGE_SIZE, posts: searchIndex })} />
 </Layout>
+
+<style>
+	.topic-filter[aria-current="true"] {
+		background: var(--color-yass-600);
+		border-color: var(--color-yass-600);
+		color: var(--color-on-accent);
+	}
+	.topic-filter[aria-current="true"] span {
+		color: inherit;
+		opacity: 0.7;
+	}
+</style>
+
+<script>
+	type IndexedPost = { id: string; topics: string[]; title: string; excerpt: string; body: string };
+
+	const data = document.getElementById("blog-index");
+	const list = document.getElementById("blog-list");
+	if (data && list) {
+		const { pageSize, posts } = JSON.parse(data.textContent ?? "{}") as { pageSize: number; posts: IndexedPost[] };
+		const cards = new Map(Array.from(list.querySelectorAll<HTMLLIElement>("li.blog-card")).map((li) => [li.dataset.id, li]));
+		const input = document.getElementById("blog-search-input") as HTMLInputElement;
+		const form = document.getElementById("blog-search") as HTMLFormElement;
+		const key = document.getElementById("blog-search-key");
+		const featured = document.getElementById("blog-featured");
+		const heading = document.getElementById("blog-list-heading");
+		const status = document.getElementById("blog-status");
+		const empty = document.getElementById("blog-empty");
+		const pages = document.getElementById("blog-pages");
+		const filters = Array.from(document.querySelectorAll<HTMLAnchorElement>(".topic-filter"));
+		const topicNames = new Map(filters.map((a) => [a.dataset.topic ?? "", a.firstChild?.textContent?.trim() ?? ""]));
+
+		/** The search, topic and page in the address. */
+		const readAddress = () => {
+			const params = new URLSearchParams(location.search);
+			const topic = params.get("topic") ?? "";
+			return {
+				q: params.get("q") ?? "",
+				topic: topicNames.has(topic) ? topic : "",
+				page: Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1),
+			};
+		};
+
+		let state = readAddress();
+
+		/** Put the state in the address: a new history entry for a topic or page, the same one while typing. */
+		const writeAddress = (push: boolean) => {
+			const params = new URLSearchParams();
+			if (state.q.trim()) params.set("q", state.q.trim());
+			if (state.topic) params.set("topic", state.topic);
+			if (state.page > 1) params.set("page", String(state.page));
+			const query = params.toString();
+			const url = `${location.pathname}${query ? `?${query}` : ""}`;
+			if (push) history.pushState(null, "", url);
+			else history.replaceState(null, "", url);
+		};
+
+		/**
+		 * The posts that match, best first. Every word must appear somewhere in the post; a word in the
+		 * title counts more than one in the summary, which counts more than one in the text.
+		 */
+		const matches = () => {
+			const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+			const scored: { post: IndexedPost; score: number; order: number }[] = [];
+			posts.forEach((post, order) => {
+				if (state.topic && !post.topics.includes(state.topic)) return;
+				let score = 0;
+				for (const word of words) {
+					if (post.title.includes(word)) score += 3;
+					else if (post.excerpt.includes(word)) score += 2;
+					else if (post.body.includes(word)) score += 1;
+					else return;
+				}
+				scored.push({ post, score, order });
+			});
+			if (words.length) scored.sort((a, b) => b.score - a.score || a.order - b.order);
+			return scored.map((s) => s.post);
+		};
+
+		/** Numbered page buttons, with the first and last always shown and gaps marked. */
+		const renderPages = (pageCount: number) => {
+			if (!pages) return;
+			pages.replaceChildren();
+			pages.hidden = pageCount <= 1;
+			if (pageCount <= 1) return;
+			const wanted = new Set([1, pageCount, state.page - 1, state.page, state.page + 1]);
+			const numbers = Array.from({ length: pageCount }, (_, i) => i + 1).filter((n) => wanted.has(n));
+			const base = "min-w-9 h-9 px-3 inline-flex items-center justify-center font-mono text-sm rounded-sm border transition-colors";
+			const button = (label: string, page: number, opts: { current?: boolean; disabled?: boolean; aria: string }) => {
+				const b = document.createElement("button");
+				b.type = "button";
+				b.textContent = label;
+				b.disabled = Boolean(opts.disabled);
+				b.setAttribute("aria-label", opts.aria);
+				if (opts.current) b.setAttribute("aria-current", "page");
+				b.className = `${base} ${
+					opts.current
+						? "bg-yass-600 border-yass-600 text-on-accent"
+						: "border-graphite-border text-dim hover:border-yass-600 hover:text-ink disabled:opacity-40 disabled:pointer-events-none"
+				}`;
+				b.addEventListener("click", () => goToPage(page));
+				pages.append(b);
+			};
+			button("←", state.page - 1, { disabled: state.page === 1, aria: "Previous page" });
+			let last = 0;
+			for (const n of numbers) {
+				if (n - last > 1) {
+					const gap = document.createElement("span");
+					gap.textContent = "…";
+					gap.className = "min-w-9 h-9 inline-flex items-center justify-center text-faint";
+					gap.setAttribute("aria-hidden", "true");
+					pages.append(gap);
+				}
+				button(String(n), n, { current: n === state.page, aria: `Page ${n}` });
+				last = n;
+			}
+			button("→", state.page + 1, { disabled: state.page === pageCount, aria: "Next page" });
+		};
+
+		const render = () => {
+			const q = state.q.trim();
+			const filtering = Boolean(q || state.topic);
+			let shown = matches();
+			// With nothing filtered, the newest post is the featured card above the grid.
+			if (!filtering) shown = shown.slice(1);
+			const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
+			state.page = Math.min(state.page, pageCount);
+			const onPage = shown.slice((state.page - 1) * pageSize, state.page * pageSize);
+
+			if (featured) featured.hidden = filtering || state.page > 1;
+			for (const li of cards.values()) li.hidden = true;
+			// Re-append in result order, so the best match comes first.
+			for (const post of onPage) {
+				const li = cards.get(post.id);
+				if (li) {
+					li.hidden = false;
+					list.append(li);
+				}
+			}
+
+			const topicName = topicNames.get(state.topic);
+			if (heading) {
+				heading.textContent = q
+					? `Results for "${q}"${state.topic ? ` in ${topicName}` : ""}`
+					: state.topic
+						? `${topicName} posts`
+						: state.page > 1
+							? "All posts"
+							: "More posts";
+			}
+			if (status) {
+				status.textContent = filtering
+					? `${shown.length} ${shown.length === 1 ? "post" : "posts"}`
+					: pageCount > 1
+						? `Page ${state.page} of ${pageCount}`
+						: "";
+			}
+			if (empty) empty.hidden = shown.length > 0;
+			list.hidden = shown.length === 0;
+
+			for (const a of filters) {
+				if ((a.dataset.topic ?? "") === state.topic) a.setAttribute("aria-current", "true");
+				else a.removeAttribute("aria-current");
+			}
+
+			renderPages(pageCount);
+			if (input.value !== state.q) input.value = state.q;
+			if (key) key.hidden = Boolean(state.q);
+		};
+
+		const goToPage = (page: number) => {
+			state.page = page;
+			writeAddress(true);
+			render();
+			heading?.scrollIntoView({ behavior: "smooth", block: "start" });
+		};
+
+		input.addEventListener("input", () => {
+			state = { ...state, q: input.value, page: 1 };
+			writeAddress(false);
+			render();
+		});
+		input.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && input.value) {
+				e.preventDefault();
+				state = { ...state, q: "", page: 1 };
+				writeAddress(false);
+				render();
+			}
+		});
+		// The search runs as you type; Enter just moves to the results.
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			input.blur();
+			heading?.scrollIntoView({ behavior: "smooth", block: "start" });
+		});
+		// "/" jumps to the search box from anywhere on the page.
+		document.addEventListener("keydown", (e) => {
+			const target = e.target as HTMLElement;
+			if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+			if (target.closest("input, textarea, select, [contenteditable]")) return;
+			e.preventDefault();
+			input.focus();
+		});
+		for (const a of filters) {
+			a.addEventListener("click", (e) => {
+				if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+				e.preventDefault();
+				state = { ...state, topic: a.dataset.topic ?? "", page: 1 };
+				writeAddress(true);
+				render();
+			});
+		}
+		document.getElementById("blog-clear")?.addEventListener("click", () => {
+			state = { q: "", topic: "", page: 1 };
+			writeAddress(true);
+			render();
+			input.focus();
+		});
+		window.addEventListener("popstate", () => {
+			state = readAddress();
+			render();
+		});
+
+		render();
+	}
+</script>

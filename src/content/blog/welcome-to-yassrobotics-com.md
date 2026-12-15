@@ -1,6 +1,7 @@
 ---
 title: "YASS has a real website now"
 sortDate: 2026-09-01
+topics: ["Community"]
 excerpt: "Everything that used to live on our Fourthwall store page and scattered across Chief Delphi now has a home at yassrobotics.com."
 logoHeader: true
 ---

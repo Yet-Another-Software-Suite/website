@@ -1,6 +1,7 @@
 ---
 title: "The YAMS docs have a new look, and the Javadocs have a new home"
 sortDate: 2026-11-02
+topics: ["YAMS"]
 excerpt: "yams.yassrobotics.com now matches the YASS website, YAMG and the YAGSL config generator: Bright Fern green, dark graphite and the YAMS pixel controller. The Java API moved to javadocs.yassrobotics.com, and the C++ API to doxygen.yassrobotics.com."
 image: "yams-docs-new-look"
 imageAlt: "The YAMS docs in their new look, on Step 1 of the Arm tutorial, with a green header, the YAMS pixel controller logo and an icon beside every page"

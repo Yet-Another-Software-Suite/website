@@ -1,12 +1,17 @@
 import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
 
+// The topics a post can be filed under, in the order the blog's topic filters show them.
+export const BLOG_TOPICS = ["YAMS", "YAGSL", "YALL", "YAMG", "FRC Plugin", "Guides", "Community"] as const;
+
 const blog = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
 	schema: z
 		.object({
 			title: z.string(),
 			sortDate: z.coerce.date(),
+			// One or more of BLOG_TOPICS, for the blog's topic filters and the labels on its cards.
+			topics: z.array(z.enum(BLOG_TOPICS)).min(1),
 			displayDate: z.string().optional(),
 			excerpt: z.string(),
 			image: z.string().optional(),
