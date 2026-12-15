@@ -95,7 +95,7 @@ Here's a secret every experienced programmer knows: **nobody knows everything.**
 
 So come back to all of these, again and again: WPILib's docs, your vendor's docs, the YAMS docs, and every other guide that helps you. Each time you return, you'll understand a little more than the last time, and you'll notice things you skipped before. That's not falling behind. That's exactly how learning works.
 
-You are **never** expected to know everything. What matters is that you keep trying, keep asking questions and keep learning. Every great robot programmer started exactly where you are now, with a blank file and a lot of curiosity. Stay curious, help the people learning beside you, and enjoy the build.
+You are **never** expected to know everything. What matters is that you keep trying, keep asking questions and keep learning. Every great robot programmer started exactly where you are now, with a blank file and a lot of curiosity.
 
 ## More resources
 
