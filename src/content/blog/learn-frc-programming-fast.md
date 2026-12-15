@@ -81,6 +81,12 @@ Tune it the way WPILib's tuning tutorials showed you: feedforward first, then fe
 Want to go further into command-based programming? These explain it from different angles:
 
 - **[FRCSoftware.org](https://frcsoftware.org):** a complete guide to learning FRC programming.
-- **[BoVLB's Best Practices for Command-Based Programming](https://bovlb.github.io/frc-tips/commands/best-practices.html):** practical tips on command factories, triggers and bindings, and the mistakes to avoid.
+- **[BoVLB's Best Practices for Command-Based Programming](https://bovlb.github.io/frc-tips/commands/best-practices.html):** practical tips on command factories, triggers and bindings, and the mistakes to avoid. Its trigger principles apply to both Commands v2 and Commands v3.
+
+BoVLB's diagram of how trigger bindings work is a handy one to keep nearby. It shows when each binding schedules and cancels its command as the trigger goes from false to true and back:
+
+![A diagram of six trigger bindings. onTrue and onFalse schedule a command when the trigger changes. whileTrue and whileFalse schedule it on one change and cancel it on the next. toggleOnTrue and toggleOnFalse schedule it on one change and cancel it on the following one.](../../assets/blog/learn-frc-programming-fast/bovlb-trigger-bindings.png)
+
+*"How trigger bindings work" by BoVLB, from [Best Practices for Command-Based Programming](https://bovlb.github.io/frc-tips/commands/best-practices.html) on [BoVLB's FRC Tips](https://bovlb.github.io/frc-tips/), used under the [GPL-3.0 license](https://github.com/bovlb/frc-tips/blob/main/LICENSE). We added the white background.*
 
 Stuck on any step? Ask on the [YASS Discord](https://discord.gg/yass). We're happy to help.
