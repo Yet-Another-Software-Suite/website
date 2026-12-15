@@ -1,7 +1,7 @@
-// A post dated in the future is scheduled: its page is built, so a direct link works, but it stays
-// out of the blog's listings (the featured card, the grid, "More from the blog" and Previous/Next)
-// until its date. The site is static, so the daily build in .github/workflows/astro.yml is what
-// brings it in on that date.
+// A post dated in the future is scheduled. It's in the blog page's grid with its date, but it isn't
+// the featured "Latest post", and it isn't in "More from the blog" or Previous/Next, until its date.
+// The site is static, so the daily build in .github/workflows/astro.yml is what features it on that
+// date.
 
 /** The start of today, UTC, the same calendar the dates on each post are shown in. */
 function startOfTodayUtc(now = new Date()) {

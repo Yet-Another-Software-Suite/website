@@ -12,11 +12,12 @@ import { isPublished } from "../../data/blogDates.js";
 import { blogImages } from "../../data/blogImages.js";
 import Layout from "../../layouts/Layout.astro";
 
-// Scheduled posts (dated in the future) stay off this page until their date: see blogDates.js.
-const posts = (await getCollection("blog", (post) => isPublished(post))).sort(
+const posts = (await getCollection("blog")).sort(
 	(a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf(),
 );
-const [featured] = posts;
+// The featured card is the newest published post. A scheduled post (dated in the future) is in the
+// grid with its date, but isn't featured until that date: see blogDates.js.
+const featured = posts.find((post) => isPublished(post));
 
 const PAGE_SIZE = 9;
 
@@ -168,10 +169,10 @@ const featuredImg = featured?.data.image ? blogImages[featured.data.image] : nul
 				</div>
 
 				<ul id="blog-list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					{posts.map((post, i) => {
+					{posts.map((post) => {
 						const img = post.data.image ? blogImages[post.data.image] : null;
 						return (
-							<li data-id={post.id} hidden={i === 0 ? true : undefined} class="blog-card">
+							<li data-id={post.id} hidden={post.id === featured?.id ? true : undefined} class="blog-card">
 								<a
 									href={`/blog/${post.id}`}
 									class="group flex flex-col h-full bg-graphite-panel border border-graphite-border rounded-sm overflow-hidden hover:border-yass-600 transition-colors"
@@ -226,7 +227,7 @@ const featuredImg = featured?.data.image ? blogImages[featured.data.image] : nul
 		</section>
 	)}
 
-	<script type="application/json" id="blog-index" set:html={JSON.stringify({ pageSize: PAGE_SIZE, posts: searchIndex })} />
+	<script type="application/json" id="blog-index" set:html={JSON.stringify({ pageSize: PAGE_SIZE, featuredId: featured?.id ?? null, posts: searchIndex })} />
 </Layout>
 
 <style>
@@ -247,7 +248,11 @@ const featuredImg = featured?.data.image ? blogImages[featured.data.image] : nul
 	const data = document.getElementById("blog-index");
 	const list = document.getElementById("blog-list");
 	if (data && list) {
-		const { pageSize, posts } = JSON.parse(data.textContent ?? "{}") as { pageSize: number; posts: IndexedPost[] };
+		const { pageSize, featuredId, posts } = JSON.parse(data.textContent ?? "{}") as {
+			pageSize: number;
+			featuredId: string | null;
+			posts: IndexedPost[];
+		};
 		const cards = new Map(Array.from(list.querySelectorAll<HTMLLIElement>("li.blog-card")).map((li) => [li.dataset.id, li]));
 		const input = document.getElementById("blog-search-input") as HTMLInputElement;
 		const form = document.getElementById("blog-search") as HTMLFormElement;
@@ -351,8 +356,8 @@ const featuredImg = featured?.data.image ? blogImages[featured.data.image] : nul
 			const q = state.q.trim();
 			const filtering = Boolean(q || state.topic);
 			let shown = matches();
-			// With nothing filtered, the newest post is the featured card above the grid.
-			if (!filtering) shown = shown.slice(1);
+			// With nothing filtered, the featured card above the grid shows the newest published post.
+			if (!filtering) shown = shown.filter((post) => post.id !== featuredId);
 			const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
 			state.page = Math.min(state.page, pageCount);
 			const onPage = shown.slice((state.page - 1) * pageSize, state.page * pageSize);
