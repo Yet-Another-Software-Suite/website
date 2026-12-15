@@ -15,9 +15,11 @@ import partnerTeams from "../assets/blog/partner-teams-2026-2027/01-hero.webp";
 import yams2027PreseasonUpdate from "../assets/blog/yams-2027-preseason-update/01-hero.png";
 
 import yall2027 from "../assets/blog/yall-2027/01-hero.png";
+import learnFrcProgrammingFast from "../assets/blog/learn-frc-programming-fast/01-hero.png";
 import yagslGuidedSetupBeta from "../assets/blog/yagsl-guided-setup-beta/01-hero.png";
 
 export const blogImages = {
+	"learn-frc-programming-fast": learnFrcProgrammingFast,
 	"yagsl-guided-setup-beta": yagslGuidedSetupBeta,
 	"yall-2027": yall2027,
 	"yams-2027-preseason-update": yams2027PreseasonUpdate,

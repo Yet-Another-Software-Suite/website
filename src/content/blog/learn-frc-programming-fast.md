@@ -3,7 +3,8 @@ title: "A fast path to learning FRC programming"
 sortDate: 2026-12-21T15:00:00Z
 topics: ["Guides"]
 excerpt: "New to FRC programming, or teaching someone who is? Here's an order to learn it in: WPILib's Zero to Robot and command-based docs, your vendor's API with YAMG beside you, WPILib's controls introduction, and only then tuning a mechanism in simulation with YAMS live tuning."
-logoHeader: true
+image: "learn-frc-programming-fast"
+imageAlt: "Rivet, the YASS frog mascot with his monocle and mustache, with a speech bubble holding </>, beside a robot with blue bumpers and an elevator holding a yellow game piece"
 ---
 
 There's a lot to learn in FRC programming, and it's easy to get lost jumping between docs, videos and forum posts. This guide gives you an order to learn it in. Each step builds on the one before, so you're never trying to tune a mechanism before you know what a command is.
