@@ -36,6 +36,21 @@ That works at **every telemetry verbosity, `LOW` included**, so you can keep it 
 
 *Elastic's swerve widget reading `Mechanisms/swerve` from a simulated YAGSL robot.*
 
+### Reading the widget
+
+Each module has an arc on its circle for its angle, and an arrow for its speed and direction:
+
+- **Blue is desired:** the angle and velocity the module was asked for, from `states/desired`.
+- **Red is measured:** the angle and velocity the module actually has, from `states/current`. Red is drawn on top, so when the module keeps up, it covers the blue.
+- **The big arrow in the middle** points to the front of the robot.
+
+The measured values come from the module's motors:
+
+- **Measured velocity** is the drive motor's encoder.
+- **Measured angle** is the azimuth motor controller's position. If your absolute encoder is plugged into or linked to the azimuth motor controller, that's the absolute encoder itself. If not, it's the azimuth motor's own encoder, which YAMS sets from the absolute encoder when the robot code starts.
+
+Blue showing past the red means the module isn't keeping up. If that doesn't go away, it's usually tuning: see [Tune PIDF gains](https://yagsl.yassrobotics.com/tune-and-extend/tune-pidf-gains).
+
 ![The Mechanisms/swerve table in AdvantageScope: .type reads SwerveDrive, then chassis, gyro, maxModuleVelocity, modules, pose, rotation and states](../../assets/blog/swerve-telemetry/yagsl-telemetry.png)
 
 A few things to check:
