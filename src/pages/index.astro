@@ -49,17 +49,6 @@ const holidayFlight = showHolidayFlight();
 					>
 						Join Discord
 					</a>
-					{holidayFlight && (
-						<a
-							id="holiday-flight-link"
-							href="/rivet/#holiday-flight"
-							data-ends={JSON.stringify(HOLIDAY_FLIGHT_ENDS_LOCAL)}
-							class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider pl-3 pr-6 py-1 rounded-sm bg-[#D7263D] text-white font-bold hover:bg-[#B91C30] transition-colors"
-						>
-							<img src={holidayRivet.src} alt="" width={holidayRivet.width} height={holidayRivet.height} class="[image-rendering:pixelated]" />
-							Check out Rivet's Holiday Flight!
-						</a>
-					)}
 				</div>
 				<div class="flex flex-wrap gap-x-10 gap-y-4 mt-12 pt-6 border-t border-graphite-border">
 					<div>
@@ -212,14 +201,84 @@ const holidayFlight = showHolidayFlight();
 			</a>
 		</div>
 	</section>
+
+	{holidayFlight && (
+		<dialog
+			id="holiday-flight-dialog"
+			aria-labelledby="holiday-flight-title"
+			data-ends={JSON.stringify(HOLIDAY_FLIGHT_ENDS_LOCAL)}
+			class="m-auto w-[calc(100%-2rem)] max-w-md rounded-sm border border-[#D7263D] bg-graphite-panel text-ink p-0 backdrop:bg-black/60"
+		>
+			<div class="relative p-6 sm:p-8 text-center">
+				<button
+					type="button"
+					id="holiday-flight-close"
+					aria-label="Close"
+					class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center text-dim hover:text-ink transition-colors text-2xl leading-none"
+				>
+					&times;
+				</button>
+				<img
+					src={holidayRivet.src}
+					alt="Rivet in a Santa hat"
+					width={holidayRivet.width * 3}
+					height={holidayRivet.height * 3}
+					class="mx-auto mb-4 [image-rendering:pixelated]"
+				/>
+				<p class="font-mono text-xs uppercase tracking-widest text-[#D7263D] mb-2">A holiday game</p>
+				<h2 id="holiday-flight-title" class="text-2xl sm:text-3xl font-bold text-ink mb-3">Check out Rivet's Holiday Flight!</h2>
+				<p class="text-dim mb-2">
+					Fly Rivet over the tools and robots, and through the goals. Every flap plays the next note of We Wish You a Merry Christmas.
+				</p>
+				<p class="font-mono text-sm font-bold text-[#D7263D] mb-6">Here until December 27</p>
+				<div class="flex flex-wrap justify-center gap-3">
+					<a
+						href="/rivet/?play#holiday-flight"
+						class="inline-block rounded-sm bg-[#D7263D] text-white font-bold font-mono text-xs uppercase tracking-wider px-6 py-3.5 hover:opacity-90 transition-opacity"
+					>
+						Play now
+					</a>
+					<button
+						type="button"
+						id="holiday-flight-later"
+						class="inline-block rounded-sm border border-faint text-ink font-mono text-xs uppercase tracking-wider px-6 py-3.5 hover:border-[#D7263D] hover:text-[#D7263D] transition-colors"
+					>
+						Maybe later
+					</button>
+				</div>
+			</div>
+		</dialog>
+	)}
 </Layout>
 
 <script>
-	// The holiday button leaves with the game on December 27, in the visitor's own time (src/data/holidayFlight.js).
-	const holidayLink = document.getElementById("holiday-flight-link");
-	if (holidayLink) {
-		const [y, m, d] = JSON.parse(holidayLink.dataset.ends ?? "[2026,11,27]");
-		if (new Date() >= new Date(y, m, d)) holidayLink.remove();
-	}
-</script>
+	// Rivet's Holiday Flight popup: once per visitor, until December 27 in their own time (src/data/holidayFlight.js).
+	const dialog = document.getElementById("holiday-flight-dialog") as HTMLDialogElement | null;
+	const storageKey = "holiday-flight-2026-dismissed";
 
+	let dismissed = false;
+	try {
+		dismissed = localStorage.getItem(storageKey) === "1";
+	} catch {}
+
+	if (dialog) {
+		const [y, m, d] = JSON.parse(dialog.dataset.ends ?? "[2026,11,27]");
+		if (new Date() >= new Date(y, m, d)) dialog.remove();
+		else if (!dismissed) dialog.showModal();
+	}
+
+	function dismiss() {
+		try {
+			localStorage.setItem(storageKey, "1");
+		} catch {}
+		dialog?.close();
+	}
+
+	document.getElementById("holiday-flight-close")?.addEventListener("click", dismiss);
+	document.getElementById("holiday-flight-later")?.addEventListener("click", dismiss);
+	dialog?.addEventListener("cancel", dismiss);
+	dialog?.addEventListener("click", (e) => {
+		if (e.target === dialog) dismiss();
+	});
+	dialog?.querySelectorAll("a").forEach((a) => a.addEventListener("click", dismiss));
+</script>

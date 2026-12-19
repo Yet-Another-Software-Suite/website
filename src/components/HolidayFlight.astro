@@ -754,5 +754,13 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 			requestAnimationFrame(loop);
 		}
 		requestAnimationFrame(loop);
+
+		// The homepage popup's "Play now" links here with ?play: open the game straight into its full screen popup.
+		const params = new URLSearchParams(location.search);
+		if (params.has("play")) {
+			params.delete("play");
+			history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
+			setFull(true);
+		}
 	}
 </script>
