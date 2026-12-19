@@ -3,7 +3,9 @@
 // goals; every flap plays the next note of "We Wish You a Merry Christmas". Everything is drawn on one 270x270
 // pixel grid, shown at a whole number scale where it fits, so every pixel stays the same size.
 //
-// Full screen puts the game in a centered overlay and stops the page scrolling until it's closed.
+// The gear opens a pixel settings menu with sound and full screen. Full screen opens the game in a popup, a <dialog>
+// like the old partner applications one, and the page can't scroll until it's closed. Once the whole song has been
+// played, flap by flap, the elevators start moving.
 //
 // It leaves on December 27; see src/data/holidayFlight.js.
 import sprite from "../assets/rivet/christmas-sprite.png";
@@ -17,47 +19,44 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 			<p class="text-base sm:text-lg text-dim leading-relaxed mb-6">
 				Fly Rivet over the tools and robots, and through the goals for bonus points. Every flap plays the next note of We Wish You a Merry Christmas.
 			</p>
-			<div id="flight-stage" class="flight-stage">
-				<div id="flight-frame" class="w-full flex justify-center">
-					<canvas
-						id="flight-canvas"
-						width="270"
-						height="270"
-						tabindex="0"
-						data-sprite={sprite.src}
-						aria-label="Rivet's Holiday Flight. Press Space, or click or tap, to flap."
-						class="flight-canvas border border-graphite-border rounded-sm"
-					></canvas>
-				</div>
-				<div class="flight-controls flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-4 text-sm text-dim font-mono">
-					<span>Click, tap or press Space to flap</span>
-					<button id="flight-sound" type="button" aria-pressed="true" class="underline underline-offset-4 hover:text-yass-600">Sound: on</button>
-					<button id="flight-full" type="button" aria-pressed="false" class="underline underline-offset-4 hover:text-yass-600">Full screen</button>
-				</div>
+			<div id="flight-frame" class="w-full flex justify-center">
+				<canvas
+					id="flight-canvas"
+					width="270"
+					height="270"
+					tabindex="0"
+					data-sprite={sprite.src}
+					aria-label="Rivet's Holiday Flight. Press Space, or click or tap, to flap. Press S for settings: sound and full screen."
+					class="flight-canvas border border-graphite-border rounded-sm"
+				></canvas>
 			</div>
+			<p class="mt-4 text-sm text-dim font-mono">Click, tap or press Space to flap. The gear, or S, opens settings.</p>
 			<p class="text-xs text-faint mt-2">Here until December 27.</p>
 		</div>
 	</section>
 	<div class="hazard-stripe"></div>
+
+	<dialog
+		id="flight-dialog"
+		aria-labelledby="flight-dialog-title"
+		class="m-auto max-w-none max-h-none rounded-sm border border-[#D7263D] bg-graphite-panel text-ink p-0 backdrop:bg-black/60"
+	>
+		<div class="relative px-3 pt-9 pb-3 sm:px-4 sm:pb-4 text-center">
+			<h2 id="flight-dialog-title" class="absolute top-3 left-3 sm:left-4 font-mono text-xs uppercase tracking-widest text-[#D7263D]">Rivet's Holiday Flight</h2>
+			<button
+				type="button"
+				id="flight-dialog-close"
+				aria-label="Close"
+				class="absolute top-0.5 right-1.5 w-8 h-8 flex items-center justify-center text-dim hover:text-ink transition-colors text-2xl leading-none"
+			>
+				&times;
+			</button>
+			<div id="flight-dialog-slot" class="flex justify-center"></div>
+		</div>
+	</dialog>
 </div>
 
 <style>
-	.flight-stage.is-full {
-		position: fixed;
-		inset: 0;
-		z-index: 100;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		padding: 12px;
-		background: rgba(6, 12, 28, 0.94);
-		overscroll-behavior: contain;
-		touch-action: none;
-	}
-	.flight-stage.is-full .flight-controls {
-		color: #e5e7eb;
-	}
 	:global(html.flight-lock),
 	:global(html.flight-lock body) {
 		overflow: hidden;
@@ -83,19 +82,18 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 	function start(root: HTMLElement) {
 		const canvas = document.getElementById("flight-canvas") as HTMLCanvasElement;
 		const frame = document.getElementById("flight-frame") as HTMLElement;
-		const soundButton = document.getElementById("flight-sound") as HTMLButtonElement;
 		const ctx = canvas.getContext("2d")!;
 		ctx.imageSmoothingEnabled = false;
 
 		const W = 270, H = 270, GROUND = 238, RIVET_X = 60;
 
-		const stage = document.getElementById("flight-stage") as HTMLElement;
-		const fullButton = document.getElementById("flight-full") as HTMLButtonElement;
+		const dialog = document.getElementById("flight-dialog") as HTMLDialogElement;
+		const slot = document.getElementById("flight-dialog-slot") as HTMLElement;
 		let full = false;
 
 		// Whole number scale where it fits, so every pixel is the same size; narrow screens fill what's there.
 		function fit() {
-			const avail = full ? Math.min(window.innerWidth - 24, window.innerHeight - 80) : frame.clientWidth;
+			const avail = full ? Math.min(window.innerWidth - 48, window.innerHeight - 72) : frame.clientWidth;
 			const scale = avail >= 540 ? Math.min(full ? 6 : 3, Math.floor(avail / 270)) : Math.max(1, avail) / 270;
 			canvas.style.width = `${Math.floor(270 * scale)}px`;
 			canvas.style.height = `${Math.floor(270 * scale)}px`;
@@ -104,29 +102,28 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 		new ResizeObserver(fit).observe(frame);
 		window.addEventListener("resize", fit);
 
-		// Full screen: the game sits centered over the page, and the page can't scroll until it's closed.
+		// Full screen: the game moves into a popup over the page, and the page can't scroll until it closes.
 		function setFull(on: boolean) {
+			if (on === full) return;
 			full = on;
-			stage.classList.toggle("is-full", on);
 			document.documentElement.classList.toggle("flight-lock", on);
-			fullButton.textContent = on ? "Exit full screen" : "Full screen";
-			fullButton.setAttribute("aria-pressed", String(on));
-			if (on) stage.setAttribute("role", "dialog"); else stage.removeAttribute("role");
-			stage.setAttribute("aria-label", "Rivet's Holiday Flight");
-			fit();
-			(on ? canvas : fullButton).focus({ preventScroll: true });
-		}
-		fullButton.addEventListener("click", () => setFull(!full));
-		document.addEventListener("keydown", (e) => {
-			if (!full) return;
-			if (e.key === "Escape") { e.preventDefault(); setFull(false); }
-			else if (e.code === "Space" && document.activeElement !== canvas && !(document.activeElement instanceof HTMLButtonElement)) {
-				e.preventDefault(); if (!e.repeat) flap();
+			if (on) {
+				slot.appendChild(canvas);
+				dialog.showModal();
+			} else {
+				frame.appendChild(canvas);
+				if (dialog.open) dialog.close();
 			}
-		});
+			fit();
+			canvas.focus({ preventScroll: true });
+		}
+		// Esc, the close button and a click on the backdrop all close it; "close" puts the game back on the page.
+		dialog.addEventListener("close", () => setFull(false));
+		document.getElementById("flight-dialog-close")!.addEventListener("click", () => setFull(false));
+		dialog.addEventListener("click", (e) => { if (e.target === dialog) setFull(false); });
 		// Touch and wheel scrolling would still move the page behind on some phones.
-		stage.addEventListener("touchmove", (e) => { if (full) e.preventDefault(); }, { passive: false });
-		stage.addEventListener("wheel", (e) => { if (full) e.preventDefault(); }, { passive: false });
+		dialog.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+		dialog.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
 
 		// ------------------------------------------------------------------------------ colors and helpers
 		const C = {
@@ -192,7 +189,7 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 			"6": "00110010001000011110100011000101110", "7": "11111000010001000100010000100001000",
 			"8": "01110100011000101110100011000101110", "9": "01110100011000101111000010001001100",
 			"+": "00000001000010011111001000010000000", "!": "00100001000010000100001000000000100",
-			"'": "00100001000100000000000000000000000", " ": "00000000000000000000000000000000000",
+			"'": "00100001000100000000000000000000000", ":": "00000011000110000000011000110000000", " ": "00000000000000000000000000000000000",
 		};
 		const textWidth = (s: string) => s.length * 6 - 1;
 		function text(x: number, y: number, s: string, c: string, outline: string | null = C.outline) {
@@ -307,6 +304,32 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 		const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 		const stars = Array.from({ length: 55 }, () => [(rand() * W) | 0, 4 + ((rand() * 146) | 0), rand() * 6.28]);
 		const flakes = Array.from({ length: 70 }, () => [rand() * W, rand() * H, 12 + rand() * 14, rand() * 6.28, rand() < 0.3 ? 2 : 1]);
+		// Santa's sleigh and three reindeer, a dark shadow against the sky, flying left. It crosses now and then,
+		// at random: every 20 to 60 seconds of play.
+		const SLEIGH = [
+			"10100000001010000000101000000000000001100000",
+			"01100000000110000000011000000000000011110000",
+			"11111110011111110011111110000000000011110000",
+			"00111111000111111000111111111111111111111000",
+			"00100101000100101000100101000000011111111110",
+			"01000010001000010001000010000000001111111100",
+			"00000000000000000000000000000000000100000100",
+			"00000000000000000000000000000000011111111111",
+		];
+		const sleigh = makeSprite(SLEIGH[0].length, SLEIGH.length, (put) =>
+			SLEIGH.forEach((row, r) => [...row].forEach((v, c) => { if (v === "1") put(c, r, "#070D1E"); })));
+		let santaStart = 15 + Math.random() * 25, santaY = 40;
+		function drawSanta(t: number) {
+			const dt = t - santaStart;
+			const x = Math.round(W + 10 - dt * 32);
+			if (dt < 0) return;
+			if (x < -sleigh.width - 10) {
+				santaStart = t + 20 + Math.random() * 40;
+				santaY = 22 + Math.round(Math.random() * 40);
+				return;
+			}
+			ctx.drawImage(sleigh, x, Math.round(santaY + 3 * Math.sin(dt * 2.2)));
+		}
 		const hill = (xw: number) => 200 + 7 * Math.sin(xw * 0.021) + 5 * Math.sin(xw * 0.047 + 1.3) + 3 * Math.sin(xw * 0.11);
 
 		function drawBackground(t: number, off: number) {
@@ -315,6 +338,7 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 				const s = Math.sin(t * 2.4 + ph);
 				if (s > -0.3 && y < hill(x) - 4) px(x, y, s > 0.6 ? C.white : "#9FB4D8");
 			}
+			drawSanta(t);
 			const o1 = off * 0.25;
 			for (let x = 0; x < W; x++) {
 				const top = hill(x + o1) | 0;
@@ -341,9 +365,12 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 
 		// ------------------------------------------------------------------------------ obstacles and goals
 		const TEAMS = ["YALL", "YAMS", "YAGSL", "YAMG"];
-		type Obstacle = { x: number; top: number; bot: number; kind: number; team: number; passed: boolean };
+		// move: how far the elevator (and the tool above it) travels up and down; 0 until the first song is done.
+		type Obstacle = { x: number; top: number; bot: number; kind: number; team: number; passed: boolean; move: number; phase: number };
 		type Goal = { x: number; y: number; h: number; red: boolean; scored: number; done: boolean };
-		const GAP = 70, SPACING = 132, GOAL_H = 46;
+		const GAP = 70, SPACING = 132, GOAL_H = 46, MOVE = 18;
+		// The gap's offset right now; the tool and the elevator move together, so the gap never gets smaller.
+		const gapOffset = (o: Obstacle) => (o.move ? Math.round(o.move * Math.sin(t * 2.6 + o.phase)) : 0);
 
 		function drawWrench(cx: number, gapTop: number) {
 			const headY = gapTop - 12;
@@ -431,11 +458,7 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 		function setSound(on: boolean) {
 			soundOn = on;
 			localStorage.setItem("rivetFlightSound", on ? "on" : "off");
-			soundButton.textContent = `Sound: ${on ? "on" : "off"}`;
-			soundButton.setAttribute("aria-pressed", String(on));
 		}
-		setSound(soundOn);
-		soundButton.addEventListener("click", () => setSound(!soundOn));
 		function ensureAudio() {
 			if (!soundOn) return false;
 			if (!audio) {
@@ -468,14 +491,19 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 			o.start(t0);
 			o.stop(t0 + dur + 0.05);
 		}
+		let songsDone = 0, elevatorsT = -10;
 		function playNextNote() {
-			if (!ensureAudio()) return;
 			const [m, beats] = melody[noteIndex];
+			const b = bass[noteIndex];
+			noteIndex = (noteIndex + 1) % melody.length;
+			if (noteIndex === 0) {
+				songsDone++;
+				if (songsDone === 1) { elevatorsT = t; chime(); }
+			}
+			if (!ensureAudio()) return;
 			tone(m + 12, Math.min(0.55, 0.22 + beats * 0.2), 0.9, "pulse");
 			tone(m, Math.min(0.55, 0.22 + beats * 0.2), 0.25, "square");
-			const b = bass[noteIndex];
 			if (b != null) tone(b, 0.5, 1.2, "triangle");
-			noteIndex = (noteIndex + 1) % melody.length;
 		}
 		function chime() {
 			if (!ensureAudio()) return;
@@ -497,7 +525,7 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 		let nextX = 0, spawned = 0;
 
 		function reset() {
-			state = "ready"; y = 115; vy = 0; dist = 0; score = 0; noteIndex = 0;
+			state = "ready"; y = 115; vy = 0; dist = 0; score = 0; noteIndex = 0; songsDone = 0; elevatorsT = -10;
 			obstacles = []; goals = []; popups = []; sparkles = [];
 			nextX = W + 30; spawned = 0; lastCenter = 120; newBest = false;
 		}
@@ -510,7 +538,8 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 				const gy = Math.round((lastCenter + center) / 2);
 				goals.push({ x: nextX - SPACING / 2, y: gy, h: GOAL_H, red: spawned % 2 === 0, scored: 0, done: false });
 			}
-			obstacles.push({ x: nextX, top, bot, kind: spawned % 2, team: spawned % TEAMS.length, passed: false });
+			obstacles.push({ x: nextX, top, bot, kind: spawned % 2, team: spawned % TEAMS.length, passed: false,
+				move: songsDone >= 1 ? MOVE : 0, phase: rand() * 6.28 });
 			lastCenter = center; nextX += SPACING; spawned++;
 		}
 
@@ -531,9 +560,10 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 			for (const o of obstacles) {
 				const sx = o.x - dist;
 				if (x1 < sx - 25 || x0 > sx + 25) continue;
+				const off = gapOffset(o);
 				const boxes = [
-					[sx - 12, -50, sx + 12, o.top],                   // tool
-					[sx - 12, o.bot, sx + 12, GROUND - 22],           // elevator and carriage
+					[sx - 12, -50, sx + 12, o.top + off],             // tool
+					[sx - 12, o.bot + off, sx + 12, GROUND - 22],     // elevator and carriage
 					[sx - 25, GROUND - 22, sx + 25, GROUND],          // chassis and bumpers
 				];
 				for (const [a, b, c, d] of boxes) if (x1 > a && x0 < c && y1 > b && y0 < d) return true;
@@ -542,6 +572,7 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 		}
 
 		function step(dt: number) {
+			if (menuOpen) return;   // paused
 			t += dt;
 			if (state === "ready") {
 				y = 115 + 3 * Math.sin(t * 2 * Math.PI * 1.2);
@@ -585,8 +616,9 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 			for (const o of obstacles) {
 				const sx = Math.round(o.x - dist);
 				if (sx < -40 || sx > W + 40) continue;
-				(o.kind === 0 ? drawWrench : drawScrewdriver)(sx, o.top);
-				drawRobot(sx, o.bot, o.team, t);
+				const off = gapOffset(o);
+				(o.kind === 0 ? drawWrench : drawScrewdriver)(sx, o.top + off);
+				drawRobot(sx, o.bot + off, o.team, t);
 			}
 			if (rivet && rivetBlink) {
 				const blink = state === "over" || t % 2.9 < 0.12;
@@ -629,11 +661,84 @@ import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 				centered(110, newBest ? "NEW BEST!" : `BEST ${best}`, newBest ? C.yellow : C.white);
 				if (t - overT > 0.6) centered(132, "TAP TO FLY AGAIN", C.white);
 			}
+			if (state === "play" && t - elevatorsT < 2.5 && ((t - elevatorsT) * 4 | 0) % 2 === 0) centered(28, "THE ELEVATORS ARE MOVING!", C.yellow);
+			drawGear();
+			if (menuOpen) drawMenu();
 		}
 
+		// ------------------------------------------------------------------------------ settings menu
+		const GEAR = { x0: 252, y0: 4, x1: 266, y1: 18 };
+		const GEAR_PIXELS = ["0101010", "1111111", "0110110", "1100011", "0110110", "1111111", "0101010"];
+		let menuOpen = false, menuSel = 0;
+		const PANEL = { x0: 60, y0: 62, x1: 210, y1: 198 };
+		function menuItems() {
+			return [
+				{ label: soundOn ? "SOUND: ON" : "SOUND: OFF", act: () => setSound(!soundOn) },
+				{ label: full ? "EXIT FULL SCREEN" : "FULL SCREEN", act: () => { menuOpen = false; setFull(!full); } },
+				{ label: "BACK", act: () => { menuOpen = false; } },
+			];
+		}
+		const itemBox = (i: number) => ({ x0: 75, y0: 94 + i * 30, x1: 195, y1: 94 + i * 30 + 20 });
+		const inside = (b: { x0: number; y0: number; x1: number; y1: number }, x: number, y: number) => x >= b.x0 && x < b.x1 && y >= b.y0 && y < b.y1;
+
+		function drawGear() {
+			orect(GEAR.x0, GEAR.y0, GEAR.x1, GEAR.y1, menuOpen ? C.red : "#2B3A55");
+			rect(GEAR.x0, GEAR.y0, GEAR.x1, GEAR.y0 + 1, menuOpen ? "#F0566B" : "#41557A");
+			GEAR_PIXELS.forEach((row, r) => [...row].forEach((v, c) => { if (v === "1") px(GEAR.x0 + 4 + c, GEAR.y0 + 4 + r, "#E5E7EB"); }));
+		}
+		function drawMenu() {
+			ctx.globalAlpha = 0.55;
+			rect(0, 0, W, H, "#000000");
+			ctx.globalAlpha = 1;
+			orect(PANEL.x0, PANEL.y0, PANEL.x1, PANEL.y1, "#1A2440");
+			rect(PANEL.x0 + 2, PANEL.y0 + 2, PANEL.x1 - 2, PANEL.y0 + 3, "#2A5292");
+			centered(PANEL.y0 + 12, "SETTINGS", C.yellow);
+			menuItems().forEach((item, i) => {
+				const b = itemBox(i), sel = i === menuSel;
+				if (sel) rect(b.x0 - 2, b.y0 - 2, b.x1 + 2, b.y1 + 2, C.yellow);
+				orect(b.x0, b.y0, b.x1, b.y1, sel ? C.red : "#2B3A55");
+				rect(b.x0, b.y0, b.x1, b.y0 + 1, sel ? "#F0566B" : "#41557A");
+				rect(b.x0, b.y1 - 1, b.x1, b.y1, sel ? "#9E1B2C" : "#1E2940");
+				text(((b.x0 + b.x1 - textWidth(item.label)) / 2) | 0, b.y0 + 7, item.label, C.white, null);
+			});
+		}
+		function openMenu() { menuOpen = true; menuSel = 0; }
+
 		// ------------------------------------------------------------------------------ input and loop
-		canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); canvas.focus({ preventScroll: true }); flap(); });
+		function toCanvas(e: PointerEvent) {
+			const r = canvas.getBoundingClientRect();
+			return [((e.clientX - r.left) * W) / r.width, ((e.clientY - r.top) * H) / r.height];
+		}
+		canvas.addEventListener("pointerdown", (e) => {
+			e.preventDefault();
+			canvas.focus({ preventScroll: true });
+			const [x, y] = toCanvas(e);
+			if (menuOpen) {
+				const items = menuItems();
+				const hitItem = items.findIndex((_, i) => inside(itemBox(i), x, y));
+				if (hitItem >= 0) { menuSel = hitItem; items[hitItem].act(); }
+				else if (!inside(PANEL, x, y) || inside(GEAR, x, y)) menuOpen = false;
+				return;
+			}
+			if (inside(GEAR, x, y)) { openMenu(); return; }
+			flap();
+		});
+		canvas.addEventListener("pointermove", (e) => {
+			const [x, y] = toCanvas(e);
+			const overItem = menuOpen ? menuItems().findIndex((_, i) => inside(itemBox(i), x, y)) : -1;
+			if (overItem >= 0) menuSel = overItem;
+			canvas.style.cursor = overItem >= 0 || inside(GEAR, x, y) ? "pointer" : "";
+		});
 		canvas.addEventListener("keydown", (e) => {
+			if (menuOpen) {
+				const n = menuItems().length;
+				if (e.code === "ArrowDown" || e.code === "Tab" && !e.shiftKey) { e.preventDefault(); menuSel = (menuSel + 1) % n; }
+				else if (e.code === "ArrowUp" || e.code === "Tab" && e.shiftKey) { e.preventDefault(); menuSel = (menuSel + n - 1) % n; }
+				else if (e.code === "Enter" || e.code === "Space") { e.preventDefault(); if (!e.repeat) menuItems()[menuSel].act(); }
+				else if (e.key === "Escape" || e.code === "KeyS") { e.preventDefault(); menuOpen = false; }
+				return;
+			}
+			if (e.code === "KeyS") { e.preventDefault(); openMenu(); return; }
 			if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") { e.preventDefault(); if (!e.repeat) flap(); }
 		});
 
