@@ -3,32 +3,37 @@
 // goals; every flap plays the next note of "We Wish You a Merry Christmas". Everything is drawn on one 270x270
 // pixel grid, shown at a whole number scale where it fits, so every pixel stays the same size.
 //
-// It leaves on December 27: the page script removes it once the visitor's own date reaches December 27, and the
-// daily build stops rendering it after that (see SHOW_UNTIL_UTC in rivet.astro).
+// Full screen puts the game in a centered overlay and stops the page scrolling until it's closed.
+//
+// It leaves on December 27; see src/data/holidayFlight.js.
 import sprite from "../assets/rivet/christmas-sprite.png";
+import { HOLIDAY_FLIGHT_ENDS_LOCAL } from "../data/holidayFlight.js";
 ---
 
-<div id="holiday-flight" data-ends="2026-12-27">
+<div id="holiday-flight" class="scroll-mt-20" data-ends={JSON.stringify(HOLIDAY_FLIGHT_ENDS_LOCAL)}>
 	<section class="py-16 sm:py-20 px-4 sm:px-6">
 		<div class="max-w-3xl mx-auto text-center">
 			<h2 class="text-3xl sm:text-4xl font-bold mb-3 text-ink">Rivet's Holiday Flight</h2>
 			<p class="text-base sm:text-lg text-dim leading-relaxed mb-6">
 				Fly Rivet over the tools and robots, and through the goals for bonus points. Every flap plays the next note of We Wish You a Merry Christmas.
 			</p>
-			<div id="flight-frame" class="w-full flex justify-center">
-				<canvas
-					id="flight-canvas"
-					width="270"
-					height="270"
-					tabindex="0"
-					data-sprite={sprite.src}
-					aria-label="Rivet's Holiday Flight. Press Space, or click or tap, to flap."
-					class="flight-canvas border border-graphite-border rounded-sm"
-				></canvas>
-			</div>
-			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-4 text-sm text-dim font-mono">
-				<span>Click, tap or press Space to flap</span>
-				<button id="flight-sound" type="button" aria-pressed="true" class="underline underline-offset-4 hover:text-yass-600">Sound: on</button>
+			<div id="flight-stage" class="flight-stage">
+				<div id="flight-frame" class="w-full flex justify-center">
+					<canvas
+						id="flight-canvas"
+						width="270"
+						height="270"
+						tabindex="0"
+						data-sprite={sprite.src}
+						aria-label="Rivet's Holiday Flight. Press Space, or click or tap, to flap."
+						class="flight-canvas border border-graphite-border rounded-sm"
+					></canvas>
+				</div>
+				<div class="flight-controls flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-4 text-sm text-dim font-mono">
+					<span>Click, tap or press Space to flap</span>
+					<button id="flight-sound" type="button" aria-pressed="true" class="underline underline-offset-4 hover:text-yass-600">Sound: on</button>
+					<button id="flight-full" type="button" aria-pressed="false" class="underline underline-offset-4 hover:text-yass-600">Full screen</button>
+				</div>
 			</div>
 			<p class="text-xs text-faint mt-2">Here until December 27.</p>
 		</div>
@@ -37,6 +42,27 @@ import sprite from "../assets/rivet/christmas-sprite.png";
 </div>
 
 <style>
+	.flight-stage.is-full {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 12px;
+		background: rgba(6, 12, 28, 0.94);
+		overscroll-behavior: contain;
+		touch-action: none;
+	}
+	.flight-stage.is-full .flight-controls {
+		color: #e5e7eb;
+	}
+	:global(html.flight-lock),
+	:global(html.flight-lock body) {
+		overflow: hidden;
+		overscroll-behavior: none;
+	}
 	.flight-canvas {
 		image-rendering: pixelated;
 		touch-action: manipulation;
@@ -47,7 +73,8 @@ import sprite from "../assets/rivet/christmas-sprite.png";
 
 <script>
 	const root = document.getElementById("holiday-flight");
-	if (root && new Date() >= new Date(2026, 11, 27)) {
+	const [endY, endM, endD] = JSON.parse(root?.dataset.ends ?? "[2026,11,27]");
+	if (root && new Date() >= new Date(endY, endM, endD)) {
 		root.remove();
 	} else if (root) {
 		start(root);
@@ -62,15 +89,44 @@ import sprite from "../assets/rivet/christmas-sprite.png";
 
 		const W = 270, H = 270, GROUND = 238, RIVET_X = 60;
 
-		// Whole number scale where it fits, so every pixel is the same size; narrow screens fill the width.
+		const stage = document.getElementById("flight-stage") as HTMLElement;
+		const fullButton = document.getElementById("flight-full") as HTMLButtonElement;
+		let full = false;
+
+		// Whole number scale where it fits, so every pixel is the same size; narrow screens fill what's there.
 		function fit() {
-			const avail = frame.clientWidth;
-			const scale = avail >= 540 ? Math.min(3, Math.floor(avail / 270)) : avail / 270;
+			const avail = full ? Math.min(window.innerWidth - 24, window.innerHeight - 80) : frame.clientWidth;
+			const scale = avail >= 540 ? Math.min(full ? 6 : 3, Math.floor(avail / 270)) : Math.max(1, avail) / 270;
 			canvas.style.width = `${Math.floor(270 * scale)}px`;
 			canvas.style.height = `${Math.floor(270 * scale)}px`;
 		}
 		fit();
 		new ResizeObserver(fit).observe(frame);
+		window.addEventListener("resize", fit);
+
+		// Full screen: the game sits centered over the page, and the page can't scroll until it's closed.
+		function setFull(on: boolean) {
+			full = on;
+			stage.classList.toggle("is-full", on);
+			document.documentElement.classList.toggle("flight-lock", on);
+			fullButton.textContent = on ? "Exit full screen" : "Full screen";
+			fullButton.setAttribute("aria-pressed", String(on));
+			if (on) stage.setAttribute("role", "dialog"); else stage.removeAttribute("role");
+			stage.setAttribute("aria-label", "Rivet's Holiday Flight");
+			fit();
+			(on ? canvas : fullButton).focus({ preventScroll: true });
+		}
+		fullButton.addEventListener("click", () => setFull(!full));
+		document.addEventListener("keydown", (e) => {
+			if (!full) return;
+			if (e.key === "Escape") { e.preventDefault(); setFull(false); }
+			else if (e.code === "Space" && document.activeElement !== canvas && !(document.activeElement instanceof HTMLButtonElement)) {
+				e.preventDefault(); if (!e.repeat) flap();
+			}
+		});
+		// Touch and wheel scrolling would still move the page behind on some phones.
+		stage.addEventListener("touchmove", (e) => { if (full) e.preventDefault(); }, { passive: false });
+		stage.addEventListener("wheel", (e) => { if (full) e.preventDefault(); }, { passive: false });
 
 		// ------------------------------------------------------------------------------ colors and helpers
 		const C = {

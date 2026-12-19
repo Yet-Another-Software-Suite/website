@@ -23,12 +23,9 @@ import pridePansexual from "../assets/rivet/pride-collection/pansexual.png";
 import prideTransgender from "../assets/rivet/pride-collection/transgender.png";
 import Layout from "../layouts/Layout.astro";
 import HolidayFlight from "../components/HolidayFlight.astro";
+import { showHolidayFlight as holidayFlightLive } from "../data/holidayFlight.js";
 
-// Rivet's Holiday Flight is on the page until December 27. The page hides it once the visitor's own date
-// reaches December 27; the daily build (just after midnight UTC) stops rendering it from December 28 UTC,
-// a day later, so no time zone loses it early.
-const SHOW_UNTIL_UTC = Date.UTC(2026, 11, 28);
-const showHolidayFlight = Date.now() < SHOW_UNTIL_UTC;
+const showHolidayFlight = holidayFlightLive();
 
 const rivetPhrases = [
 	"I lick batteries for fun.",

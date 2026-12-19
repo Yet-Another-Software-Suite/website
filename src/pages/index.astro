@@ -4,6 +4,10 @@ import InstagramFeed from "../components/InstagramFeed.astro";
 import YouTubeFeed from "../components/YouTubeFeed.astro";
 import Layout from "../layouts/Layout.astro";
 import rivetHero from "../assets/logo/rivet.png";
+import holidayRivet from "../assets/rivet/christmas-sprite.png";
+import { HOLIDAY_FLIGHT_ENDS_LOCAL, showHolidayFlight } from "../data/holidayFlight.js";
+
+const holidayFlight = showHolidayFlight();
 ---
 
 <Layout
@@ -45,6 +49,17 @@ import rivetHero from "../assets/logo/rivet.png";
 					>
 						Join Discord
 					</a>
+					{holidayFlight && (
+						<a
+							id="holiday-flight-link"
+							href="/rivet/#holiday-flight"
+							data-ends={JSON.stringify(HOLIDAY_FLIGHT_ENDS_LOCAL)}
+							class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider pl-3 pr-6 py-1 rounded-sm bg-[#D7263D] text-white font-bold hover:bg-[#B91C30] transition-colors"
+						>
+							<img src={holidayRivet.src} alt="" width={holidayRivet.width} height={holidayRivet.height} class="[image-rendering:pixelated]" />
+							Check out Rivet's Holiday Flight!
+						</a>
+					)}
 				</div>
 				<div class="flex flex-wrap gap-x-10 gap-y-4 mt-12 pt-6 border-t border-graphite-border">
 					<div>
@@ -198,4 +213,13 @@ import rivetHero from "../assets/logo/rivet.png";
 		</div>
 	</section>
 </Layout>
+
+<script>
+	// The holiday button leaves with the game on December 27, in the visitor's own time (src/data/holidayFlight.js).
+	const holidayLink = document.getElementById("holiday-flight-link");
+	if (holidayLink) {
+		const [y, m, d] = JSON.parse(holidayLink.dataset.ends ?? "[2026,11,27]");
+		if (new Date() >= new Date(y, m, d)) holidayLink.remove();
+	}
+</script>
 
