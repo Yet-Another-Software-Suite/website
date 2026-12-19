@@ -3,7 +3,10 @@ title: "The new swerve telemetry: YAMS and YAGSL in Elastic 2027"
 sortDate: 2026-12-19T07:00:00Z
 topics: ["YAMS", "YAGSL"]
 excerpt: "Elastic 2027.0.0 Beta 1 has a new swerve widget, and it reads the telemetry YAMS already publishes. If you use YAGSL, there's nothing to add: drag your drive onto the dashboard and it shows up. Here's what's published, where, and how any swerve library can publish it too."
-logoHeader: true
+image: "swerve-telemetry-elastic"
+imageAlt: "Elastic's YAGSL Swerve Drive widget beside its network tree, with swerve listed under Mechanisms: the four module arrows turn as a simulated YAGSL robot drives"
+imagePosition: "75% center"
+imageFull: true
 ---
 
 [Elastic 2027.0.0 Beta 1](https://github.com/Gold872/elastic_dashboard/releases/tag/v2027.0.0-beta1) came out yesterday, and one of its headline changes is **new swerve telemetry**. We worked with Gold872, Elastic's developer, on a format for it. YAMS has published that format since November, so YAGSL robots already send everything the widget needs.
