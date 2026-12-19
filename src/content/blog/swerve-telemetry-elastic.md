@@ -14,7 +14,7 @@ Thank you, Gold872, for working through it with us and for building Elastic for 
 
 In 2026, YAGSL published its swerve drive under `SmartDashboard/swerve`, and Elastic had a widget just for that.
 
-YAGSL 2027 is built on YAMS, and **YAMS publishes the drive under `Mechanisms/<drive name>`** instead. Elastic's YAGSL Swerve Drive widget now reads from there. Elastic also removed its other, sendable-based swerve widget, so this format is the one to use.
+YAGSL 2027 is built on YAMS, and **YAMS publishes the drive** under `Mechanisms/<drive name>` instead. Elastic's YAGSL Swerve Drive widget now reads from there. Elastic also removed its other, sendable-based swerve widget, so this format is the one to use.
 
 ## Use it with YAGSL
 
@@ -25,6 +25,13 @@ There's nothing new to write:
 3. Drag `Mechanisms/swerve` from the network tree onto your layout. Elastic sees it's a swerve drive and makes a **YAGSL Swerve Drive** widget.
 
 That works at **every telemetry verbosity, `LOW` included**, so you can keep it on in matches.
+
+<video autoplay loop muted playsinline controls preload="metadata" width="1256" style="max-width: 100%; height: auto;">
+  <source src="/blog/swerve-telemetry-elastic/elastic-swerve-widget.mp4" type="video/mp4" />
+  Elastic's YAGSL Swerve Drive widget showing a simulated YAGSL robot: each module's measured and desired arrows turn as the robot drives.
+</video>
+
+*Elastic's swerve widget reading `Mechanisms/swerve` from a simulated YAGSL robot.*
 
 ![The Mechanisms/swerve table in AdvantageScope: .type reads SwerveDrive, then chassis, gyro, maxModuleVelocity, modules, pose, rotation and states](../../assets/blog/swerve-telemetry/yagsl-telemetry.png)
 
