@@ -1,0 +1,597 @@
+---
+// Rivet's Holiday Flight: a seasonal pixel art game for the Rivet page. Fly over tools and robots and through the
+// goals; every flap plays the next note of "We Wish You a Merry Christmas". Everything is drawn on one 270x270
+// pixel grid, shown at a whole number scale where it fits, so every pixel stays the same size.
+//
+// It leaves on December 27: the page script removes it once the visitor's own date reaches December 27, and the
+// daily build stops rendering it after that (see SHOW_UNTIL_UTC in rivet.astro).
+import sprite from "../assets/rivet/christmas-sprite.png";
+---
+
+<div id="holiday-flight" data-ends="2026-12-27">
+	<section class="py-16 sm:py-20 px-4 sm:px-6">
+		<div class="max-w-3xl mx-auto text-center">
+			<h2 class="text-3xl sm:text-4xl font-bold mb-3 text-ink">Rivet's Holiday Flight</h2>
+			<p class="text-base sm:text-lg text-dim leading-relaxed mb-6">
+				Fly Rivet over the tools and robots, and through the goals for bonus points. Every flap plays the next note of We Wish You a Merry Christmas.
+			</p>
+			<div id="flight-frame" class="w-full flex justify-center">
+				<canvas
+					id="flight-canvas"
+					width="270"
+					height="270"
+					tabindex="0"
+					data-sprite={sprite.src}
+					aria-label="Rivet's Holiday Flight. Press Space, or click or tap, to flap."
+					class="flight-canvas border border-graphite-border rounded-sm"
+				></canvas>
+			</div>
+			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-4 text-sm text-dim font-mono">
+				<span>Click, tap or press Space to flap</span>
+				<button id="flight-sound" type="button" aria-pressed="true" class="underline underline-offset-4 hover:text-yass-600">Sound: on</button>
+			</div>
+			<p class="text-xs text-faint mt-2">Here until December 27.</p>
+		</div>
+	</section>
+	<div class="hazard-stripe"></div>
+</div>
+
+<style>
+	.flight-canvas {
+		image-rendering: pixelated;
+		touch-action: manipulation;
+		cursor: pointer;
+		outline-offset: 3px;
+	}
+</style>
+
+<script>
+	const root = document.getElementById("holiday-flight");
+	if (root && new Date() >= new Date(2026, 11, 27)) {
+		root.remove();
+	} else if (root) {
+		start(root);
+	}
+
+	function start(root: HTMLElement) {
+		const canvas = document.getElementById("flight-canvas") as HTMLCanvasElement;
+		const frame = document.getElementById("flight-frame") as HTMLElement;
+		const soundButton = document.getElementById("flight-sound") as HTMLButtonElement;
+		const ctx = canvas.getContext("2d")!;
+		ctx.imageSmoothingEnabled = false;
+
+		const W = 270, H = 270, GROUND = 238, RIVET_X = 60;
+
+		// Whole number scale where it fits, so every pixel is the same size; narrow screens fill the width.
+		function fit() {
+			const avail = frame.clientWidth;
+			const scale = avail >= 540 ? Math.min(3, Math.floor(avail / 270)) : avail / 270;
+			canvas.style.width = `${Math.floor(270 * scale)}px`;
+			canvas.style.height = `${Math.floor(270 * scale)}px`;
+		}
+		fit();
+		new ResizeObserver(fit).observe(frame);
+
+		// ------------------------------------------------------------------------------ colors and helpers
+		const C = {
+			outline: "#14181C", steel: "#C9CED6", steelHi: "#EEF1F5", steelLo: "#8F98A3", snow: "#EEF4FB",
+			snowShade: "#B7C7DD", red: "#D7263D", blue: "#2563EB", yellow: "#FFD23F", white: "#FFFFFF",
+			carpet: "#4A5461", carpetDark: "#3E4651", tree: "#163A52", treeDark: "#0F2B3E", trunk: "#5B3A24",
+			orange: "#F08A24", orangeDark: "#B85C10", rubber: "#2B2B2B", frame: "#9AA4AF", net: "#7C8794",
+		};
+		const SKY = ["#0B1633", "#0F1E44", "#142858", "#1A346C", "#21427F", "#2A5292"];
+
+		function px(x: number, y: number, c: string) {
+			ctx.fillStyle = c;
+			ctx.fillRect(x | 0, y | 0, 1, 1);
+		}
+		function rect(x0: number, y0: number, x1: number, y1: number, c: string) {
+			ctx.fillStyle = c;
+			ctx.fillRect(Math.round(x0), Math.round(y0), Math.round(x1) - Math.round(x0), Math.round(y1) - Math.round(y0));
+		}
+		function orect(x0: number, y0: number, x1: number, y1: number, c: string) {
+			rect(x0 - 1, y0 - 1, x1 + 1, y1 + 1, C.outline);
+			rect(x0, y0, x1, y1, c);
+		}
+		function line(x0: number, y0: number, x1: number, y1: number, c: string, w = 1) {
+			const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+			ctx.fillStyle = c;
+			for (let i = 0; i <= n; i++) {
+				const x = Math.round(x0 + ((x1 - x0) * i) / n), y = Math.round(y0 + ((y1 - y0) * i) / n);
+				ctx.fillRect(x - (w >> 1), y, w, 1);
+			}
+		}
+		// A sprite drawn once into its own canvas, pixel by pixel.
+		function makeSprite(w: number, h: number, draw: (put: (x: number, y: number, c: string) => void) => void) {
+			const s = document.createElement("canvas");
+			s.width = w; s.height = h;
+			const g = s.getContext("2d")!;
+			draw((x, y, c) => { if (x >= 0 && y >= 0 && x < w && y < h) { g.fillStyle = c; g.fillRect(x, y, 1, 1); } });
+			return s;
+		}
+		function discInto(put: (x: number, y: number, c: string) => void, cx: number, cy: number, r: number, c: string) {
+			for (let y = cy - r; y <= cy + r; y++)
+				for (let x = cx - r; x <= cx + r; x++)
+					if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r + r) put(x, y, c);
+		}
+
+		// ------------------------------------------------------------------------------ 5x7 pixel font
+		const FONT: Record<string, string> = {
+			A: "01110100011000111111100011000110001", B: "11110100011000111110100011000111110",
+			C: "01110100011000010000100001000101110", D: "11110100011000110001100011000111110",
+			E: "11111100001000011110100001000011111", F: "11111100001000011110100001000010000",
+			G: "01110100011000010111100011000101111", H: "10001100011000111111100011000110001",
+			I: "01110001000010000100001000010001110", J: "00111000100001000010000101001001100",
+			K: "10001100101010011000101001001010001", L: "10000100001000010000100001000011111",
+			M: "10001110111010110101100011000110001", N: "10001110011010110011100011000110001",
+			O: "01110100011000110001100011000101110", P: "11110100011000111110100001000010000",
+			Q: "01110100011000110001101011001001101", R: "11110100011000111110101001001010001",
+			S: "01111100001000001110000010000111110", T: "11111001000010000100001000010000100",
+			U: "10001100011000110001100011000101110", V: "10001100011000110001100010101000100",
+			W: "10001100011000110101101011010101010", X: "10001100010101000100010101000110001",
+			Y: "10001100010101000100001000010000100", Z: "11111000010001000100010001000011111",
+			"0": "01110100011001110101110011000101110", "1": "00100011000010000100001000010001110",
+			"2": "01110100010000100010001000100011111", "3": "11110000010000101110000010000111110",
+			"4": "00010001100101010010111110001000010", "5": "11111100001111000001000011000101110",
+			"6": "00110010001000011110100011000101110", "7": "11111000010001000100010000100001000",
+			"8": "01110100011000101110100011000101110", "9": "01110100011000101111000010001001100",
+			"+": "00000001000010011111001000010000000", "!": "00100001000010000100001000000000100",
+			"'": "00100001000100000000000000000000000", " ": "00000000000000000000000000000000000",
+		};
+		const textWidth = (s: string) => s.length * 6 - 1;
+		function text(x: number, y: number, s: string, c: string, outline: string | null = C.outline) {
+			const pts: [number, number][] = [];
+			[...s].forEach((ch, i) => {
+				const g = FONT[ch] ?? FONT[" "];
+				for (let k = 0; k < 35; k++) if (g[k] === "1") pts.push([x + i * 6 + (k % 5), y + ((k / 5) | 0)]);
+			});
+			if (outline) {
+				ctx.fillStyle = outline;
+				for (const [a, b] of pts) ctx.fillRect(a - 1, b - 1, 3, 3);
+			}
+			ctx.fillStyle = c;
+			for (const [a, b] of pts) ctx.fillRect(a, b, 1, 1);
+		}
+		const centered = (y: number, s: string, c: string) => text(((W - textWidth(s)) / 2) | 0, y, s, c);
+
+		// ------------------------------------------------------------------------------ Rivet
+		let rivet: HTMLCanvasElement | null = null, rivetBlink: HTMLCanvasElement | null = null;
+		let SW = 34, SH = 35;
+		const img = new Image();
+		img.onload = () => {
+			SW = img.width; SH = img.height;
+			rivet = makeSprite(SW, SH, () => {});
+			rivet.getContext("2d")!.drawImage(img, 0, 0);
+			rivetBlink = makeSprite(SW, SH, () => {});
+			const g = rivetBlink.getContext("2d")!;
+			g.drawImage(img, 0, 0);
+			const d = g.getImageData(0, 0, SW, SH);
+			const at = (x: number, y: number) => (y * SW + x) * 4;
+			const is = (i: number, r: number, gg: number, b: number) => d.data[i] === r && d.data[i + 1] === gg && d.data[i + 2] === b && d.data[i + 3] > 0;
+			for (const [x0, x1, y0, y1] of [[4, 11, 9, 16], [18, 26, 10, 17]]) {
+				let minX = 99, maxX = -1, sumY = 0, n = 0;
+				for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+					const i = at(x, y);
+					if (is(i, 0xff, 0xf9, 0xe7)) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); sumY += y; n++; }
+				}
+				if (!n) continue;
+				for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+					const i = at(x, y);
+					if (is(i, 0xff, 0xf9, 0xe7) || is(i, 0x0a, 0x32, 0x32)) { d.data[i] = 0x5a; d.data[i + 1] = 0xc8; d.data[i + 2] = 0x5a; }
+				}
+				const mid = Math.round(sumY / n);
+				for (let x = minX; x <= maxX; x++) { const i = at(x, mid); d.data[i] = 0x0a; d.data[i + 1] = 0x32; d.data[i + 2] = 0x32; d.data[i + 3] = 255; }
+			}
+			g.putImageData(d, 0, 0);
+		};
+		img.src = canvas.dataset.sprite!;
+
+		function drawArms(x: number, y: number, up: boolean) {
+			x = Math.round(x); y = Math.round(y);
+			const shapes = up
+				? [[[-3, 15], [-2, 14], [-3, 14], [-4, 13], [-4, 12]], [[SW + 2, 15], [SW + 1, 14], [SW + 2, 14], [SW + 3, 13], [SW + 3, 12]]]
+				: [[[-1, 21], [-2, 22], [-2, 23], [-1, 24]], [[SW, 21], [SW + 1, 22], [SW + 1, 23], [SW, 24]]];
+			for (const pts of shapes) {
+				ctx.fillStyle = "#0A3232";
+				for (const [a, b] of pts) ctx.fillRect(x + a - 1, y + b - 1, 3, 3);
+				ctx.fillStyle = "#5AC85A";
+				for (const [a, b] of pts) ctx.fillRect(x + a, y + b, 1, 1);
+			}
+		}
+
+		// ------------------------------------------------------------------------------ sprites and background
+		const wrenchHead = makeSprite(27, 27, (put) => {
+			discInto(put, 13, 13, 12, C.outline);
+			discInto(put, 13, 13, 11, C.steel);
+			discInto(put, 11, 11, 5, C.steelHi);
+		});
+		{ // cut the jaw opening, pointing down
+			const g = wrenchHead.getContext("2d")!;
+			g.clearRect(8, 14, 11, 13);
+			g.fillStyle = C.outline;
+			g.fillRect(7, 14, 1, 11); g.fillRect(19, 14, 1, 11); g.fillRect(8, 13, 11, 1);
+		}
+		const wheel = makeSprite(9, 9, (put) => {
+			discInto(put, 4, 4, 4, C.outline);
+			discInto(put, 4, 4, 3, C.rubber);
+			put(4, 4, C.steel);
+		});
+		const sky = makeSprite(W, H, (put) => {
+			const band = 34;
+			for (let y = 0; y < H; y++) {
+				const b = Math.min(SKY.length - 1, (y / band) | 0);
+				for (let x = 0; x < W; x++) {
+					let c = SKY[b];
+					const k = (y % band) - (band - 3);
+					if (b + 1 < SKY.length && k >= 0 && (x + y) % 2 === 0 && (k > 0 || x % 4 === 0)) c = SKY[b + 1];
+					put(x, y, c);
+				}
+			}
+			for (let y = 29; y <= 51; y++) for (let x = 207; x <= 229; x++) {
+				if ((x - 218) ** 2 + (y - 40) ** 2 <= 121) put(x, y, (x - 214) ** 2 + (y - 37) ** 2 > 8 ? "#F4F1D0" : "#DCD7AE");
+			}
+			put(214, 44, "#DCD7AE"); put(222, 36, "#DCD7AE"); put(223, 46, "#DCD7AE");
+		});
+		// The carpet repeats every 192 pixels: tape lines every 96, alternating alliance colors.
+		const carpet = makeSprite(192 + W, H - GROUND, (put) => {
+			for (let x = 0; x < 192 + W; x++) {
+				const xw = x % 192;
+				for (let y = 0; y < H - GROUND; y++) {
+					let c = C.carpet;
+					if (y < 2) c = C.snow;
+					else if (y === 2) c = "#AFC2D6";
+					else if (y >= 6 && xw % 96 < 2) c = "#E8ECF1";
+					else if (y >= 6 && (xw % 96 === 48 || xw % 96 === 49)) c = xw < 96 ? C.blue : C.red;
+					else if (y >= 4 && (xw * 7 + y * 13) % 17 === 0) c = C.carpetDark;
+					put(x, y, c);
+				}
+			}
+		});
+		let seed = 7;
+		const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+		const stars = Array.from({ length: 55 }, () => [(rand() * W) | 0, 4 + ((rand() * 146) | 0), rand() * 6.28]);
+		const flakes = Array.from({ length: 70 }, () => [rand() * W, rand() * H, 12 + rand() * 14, rand() * 6.28, rand() < 0.3 ? 2 : 1]);
+		const hill = (xw: number) => 200 + 7 * Math.sin(xw * 0.021) + 5 * Math.sin(xw * 0.047 + 1.3) + 3 * Math.sin(xw * 0.11);
+
+		function drawBackground(t: number, off: number) {
+			ctx.drawImage(sky, 0, 0);
+			for (const [x, y, ph] of stars) {
+				const s = Math.sin(t * 2.4 + ph);
+				if (s > -0.3 && y < hill(x) - 4) px(x, y, s > 0.6 ? C.white : "#9FB4D8");
+			}
+			const o1 = off * 0.25;
+			for (let x = 0; x < W; x++) {
+				const top = hill(x + o1) | 0;
+				rect(x, top, x + 1, GROUND, C.snowShade);
+				rect(x, top, x + 1, top + 2, C.snow);
+			}
+			const o2 = off * 0.5, spacing = 37;
+			const first = Math.floor((o2 - 20) / spacing);
+			for (let k = first; k < first + W / spacing + 3; k++) {
+				const tx = Math.round(k * spacing - o2 + (((k * 13) % 11) + 11) % 11);
+				const th = 22 + (((k * 7) % 12) + 12) % 12;
+				const base = GROUND - 2;
+				for (let r = 0; r < th; r++) {
+					const half = ((r * 9) / th | 0) + (r % 7 > 3 ? 1 : 0);
+					const y = base - th + r;
+					rect(tx - half, y, tx + half - 1, y + 1, C.tree);
+					rect(tx + half - 1, y, tx + half + 1, y + 1, C.treeDark);
+					if (r % 7 === 0) rect(tx - half, y, tx + half + 1, y + 1, C.snow);
+				}
+				rect(tx, base, tx + 1, base + 2, C.trunk);
+			}
+			ctx.drawImage(carpet, -Math.floor(off % 192), GROUND);
+		}
+
+		// ------------------------------------------------------------------------------ obstacles and goals
+		const TEAMS = ["YALL", "YAMS", "YAGSL", "YAMG"];
+		type Obstacle = { x: number; top: number; bot: number; kind: number; team: number; passed: boolean };
+		type Goal = { x: number; y: number; h: number; red: boolean; scored: number; done: boolean };
+		const GAP = 70, SPACING = 132, GOAL_H = 46;
+
+		function drawWrench(cx: number, gapTop: number) {
+			const headY = gapTop - 12;
+			orect(cx - 4, -2, cx + 4, headY, C.steel);
+			rect(cx - 3, 0, cx - 1, headY, C.steelHi);
+			rect(cx + 2, 0, cx + 4, headY, C.steelLo);
+			ctx.drawImage(wrenchHead, cx - 13, headY - 13);
+		}
+		function drawScrewdriver(cx: number, gapTop: number) {
+			const end = Math.min(46, gapTop - 16);
+			orect(cx - 7, -2, cx + 7, end, C.orange);
+			for (const x of [cx - 4, cx, cx + 4]) rect(x, 0, x + 1, end - 2, C.orangeDark);
+			rect(cx - 6, end - 4, cx + 6, end, C.rubber);
+			orect(cx - 2, end, cx + 2, gapTop - 4, C.steel);
+			rect(cx - 2, end, cx - 1, gapTop - 4, C.steelHi);
+			orect(cx - 3, gapTop - 4, cx + 3, gapTop, C.steelLo);
+		}
+		function drawRobot(cx: number, gapBot: number, team: number, t: number) {
+			const color = team % 2 ? C.blue : C.red;
+			const name = TEAMS[team];
+			const chassisTop = GROUND - 22;
+			const carY = Math.min(gapBot, chassisTop - 6);
+			if (carY < chassisTop - 6) {
+				for (const rx of [cx - 9, cx + 6]) orect(rx, carY + 4, rx + 3, chassisTop, C.steel);
+				for (let y = carY + 12; y < chassisTop; y += 12) rect(cx - 6, y, cx + 6, y + 1, C.steelLo);
+			}
+			orect(cx - 12, carY, cx + 12, carY + 6, C.yellow);
+			rect(cx - 11, carY, cx + 11, carY + 1, "#FFF0A8");
+			rect(cx, carY + 2, cx + 2, carY + 3, ((t * 4) | 0) % 2 ? "#FF4040" : "#40FF70");
+			orect(cx - 22, chassisTop, cx + 22, GROUND - 14, C.frame);
+			orect(cx - 25, GROUND - 14, cx + 25, GROUND - 4, color);
+			text(cx - (textWidth(name) >> 1), GROUND - 13, name, C.white, null);
+			ctx.drawImage(wheel, cx - 20, GROUND - 6);
+			ctx.drawImage(wheel, cx + 12, GROUND - 6);
+		}
+		function drawGoalHalf(g: Goal, sx: number, front: boolean, t: number) {
+			const hw = 7, hh = g.h >> 1, cx = Math.round(sx), cy = g.y;
+			const color = g.red ? C.red : C.blue;
+			const since = t - g.scored;
+			const led = g.scored && since < 0.5 && ((since * 12) | 0) % 2 === 0 ? C.white : C.yellow;
+			const s = front ? -1 : 1;
+			const pts = [[cx, cy - hh], [cx + s * hw, cy - (hh >> 1)], [cx + s * hw, cy + (hh >> 1)], [cx, cy + hh]];
+			if (!front) {
+				rect(cx - 1, cy + hh, cx + 2, GROUND, C.steelLo);
+				rect(cx - 6, GROUND - 2, cx + 7, GROUND, C.rubber);
+				for (let k = 1; k < 4; k++) line(cx + hw, cy - (hh >> 1) + k * 3, cx + hw + 8, cy - (hh >> 2) + k * 5, C.net);
+				line(cx + hw + 8, cy - (hh >> 2), cx + hw + 8, cy + (hh >> 2), C.net);
+			}
+			for (const [w, c] of [[5, C.outline], [3, color]] as [number, string][])
+				for (let i = 0; i < 3; i++) line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], c, w);
+			for (let i = 0; i < 3; i++) {
+				const [a, b] = [pts[i], pts[i + 1]];
+				const n = Math.max(Math.abs(b[1] - a[1]), 1);
+				for (let k = 0; k <= n; k += 4) px(Math.round(a[0] + ((b[0] - a[0]) * k) / n), Math.round(a[1] + ((b[1] - a[1]) * k) / n), led);
+			}
+		}
+
+		// ------------------------------------------------------------------------------ music: one note per flap
+		const melody: [number, number][] = [];
+		{
+			const N: Record<string, number> = { D4: 62, E4: 64, "F#4": 66, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74 };
+			const verse = "D4 1|G4 1|G4 .5|A4 .5|G4 .5|F#4 .5|E4 1|E4 1|E4 1|A4 1|A4 .5|B4 .5|A4 .5|G4 .5|F#4 1|D4 1|D4 1|B4 1|B4 .5|C5 .5|B4 .5|A4 .5|G4 1|E4 1|D4 .5|D4 .5|E4 1|A4 1|F#4 1|G4 2";
+			const chorus = "D4 1|G4 1|G4 1|G4 1|F#4 2|F#4 1|G4 1|F#4 1|E4 1|D4 2|A4 1|B4 1|A4 1|G4 1|D5 1|D4 1|D4 .5|D4 .5|E4 1|A4 1|F#4 1|G4 2";
+			for (const part of [verse, chorus]) for (const n of part.split("|")) {
+				const [name, beats] = n.split(" ");
+				melody.push([N[name], parseFloat(beats)]);
+			}
+		}
+		// The bass note under each melody note: its chord's root, on the notes that start a bar.
+		const bass: (number | null)[] = [];
+		{
+			const roots = [43, 36, 45, 38, 47, 40, 36, 43, 43, 38, 45, 38, 43, 43, 36, 43];
+			let beat = -1; // the pickup note starts a beat before bar 1
+			for (const [, beats] of melody) {
+				const pos = ((beat % 3) + 3) % 3;
+				const bar = Math.floor(beat / 3);
+				bass.push(beat >= 0 && Math.abs(pos) < 1e-6 ? roots[bar % roots.length] : null);
+				beat += beats;
+				if (beat >= 48) beat -= 48;
+			}
+		}
+		let audio: AudioContext | null = null, master: GainNode | null = null, pulse: PeriodicWave | null = null;
+		let soundOn = localStorage.getItem("rivetFlightSound") !== "off";
+		let noteIndex = 0;
+		function setSound(on: boolean) {
+			soundOn = on;
+			localStorage.setItem("rivetFlightSound", on ? "on" : "off");
+			soundButton.textContent = `Sound: ${on ? "on" : "off"}`;
+			soundButton.setAttribute("aria-pressed", String(on));
+		}
+		setSound(soundOn);
+		soundButton.addEventListener("click", () => setSound(!soundOn));
+		function ensureAudio() {
+			if (!soundOn) return false;
+			if (!audio) {
+				audio = new AudioContext();
+				master = audio.createGain();
+				master.gain.value = 0.18;
+				master.connect(audio.destination);
+				const n = 40, real = new Float32Array(n), imag = new Float32Array(n), duty = 0.25;
+				for (let k = 1; k < n; k++) {
+					real[k] = (2 / (k * Math.PI)) * Math.sin(2 * Math.PI * k * duty);
+					imag[k] = (2 / (k * Math.PI)) * (1 - Math.cos(2 * Math.PI * k * duty));
+				}
+				pulse = audio.createPeriodicWave(real, imag);
+			}
+			if (audio.state === "suspended") audio.resume();
+			return true;
+		}
+		const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
+		function tone(m: number, dur: number, vol: number, kind: "pulse" | "triangle" | "square", when = 0) {
+			if (!audio || !master) return;
+			const o = audio.createOscillator(), g = audio.createGain();
+			if (kind === "pulse" && pulse) o.setPeriodicWave(pulse);
+			else o.type = kind === "pulse" ? "square" : kind;
+			o.frequency.value = hz(m);
+			const t0 = audio.currentTime + when;
+			g.gain.setValueAtTime(0, t0);
+			g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+			g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+			o.connect(g).connect(master);
+			o.start(t0);
+			o.stop(t0 + dur + 0.05);
+		}
+		function playNextNote() {
+			if (!ensureAudio()) return;
+			const [m, beats] = melody[noteIndex];
+			tone(m + 12, Math.min(0.55, 0.22 + beats * 0.2), 0.9, "pulse");
+			tone(m, Math.min(0.55, 0.22 + beats * 0.2), 0.25, "square");
+			const b = bass[noteIndex];
+			if (b != null) tone(b, 0.5, 1.2, "triangle");
+			noteIndex = (noteIndex + 1) % melody.length;
+		}
+		function chime() {
+			if (!ensureAudio()) return;
+			[79, 83, 86].forEach((m, i) => tone(m, 0.12, 0.35, "pulse", i * 0.045));
+		}
+		function thud() {
+			if (!ensureAudio()) return;
+			tone(43, 0.3, 1.0, "triangle");
+			tone(38, 0.4, 1.0, "triangle", 0.12);
+		}
+
+		// ------------------------------------------------------------------------------ game state
+		let state: "ready" | "play" | "over" = "ready";
+		let y = 115, vy = 0, dist = 0, score = 0, best = Number(localStorage.getItem("rivetFlightBest") || 0);
+		let flapT = -1, overT = 0, newBest = false, t = 0, lastCenter = 120;
+		let obstacles: Obstacle[] = [], goals: Goal[] = [];
+		let popups: { x: number; y: number; s: string; c: string; t: number }[] = [];
+		let sparkles: { x: number; y: number; t: number }[] = [];
+		let nextX = 0, spawned = 0;
+
+		function reset() {
+			state = "ready"; y = 115; vy = 0; dist = 0; score = 0; noteIndex = 0;
+			obstacles = []; goals = []; popups = []; sparkles = [];
+			nextX = W + 30; spawned = 0; lastCenter = 120; newBest = false;
+		}
+		reset();
+
+		function spawn() {
+			const center = Math.max(78, Math.min(176, lastCenter + (rand() * 2 - 1) * 46));
+			const top = Math.round(center - GAP / 2), bot = Math.round(center + GAP / 2);
+			if (spawned > 0) {
+				const gy = Math.round((lastCenter + center) / 2);
+				goals.push({ x: nextX - SPACING / 2, y: gy, h: GOAL_H, red: spawned % 2 === 0, scored: 0, done: false });
+			}
+			obstacles.push({ x: nextX, top, bot, kind: spawned % 2, team: spawned % TEAMS.length, passed: false });
+			lastCenter = center; nextX += SPACING; spawned++;
+		}
+
+		function flap() {
+			if (state === "over") {
+				if (t - overT > 0.6) reset();
+				return;
+			}
+			if (state === "ready") { state = "play"; nextX = dist + W + 30; }
+			vy = -158;
+			flapT = t;
+			playNextNote();
+		}
+
+		function hit(rx: number, ry: number) {
+			const x0 = rx + 5, x1 = rx + SW - 5, y0 = ry + 6, y1 = ry + SH - 2;
+			if (y1 >= GROUND) return true;
+			for (const o of obstacles) {
+				const sx = o.x - dist;
+				if (x1 < sx - 25 || x0 > sx + 25) continue;
+				const boxes = [
+					[sx - 12, -50, sx + 12, o.top],                   // tool
+					[sx - 12, o.bot, sx + 12, GROUND - 22],           // elevator and carriage
+					[sx - 25, GROUND - 22, sx + 25, GROUND],          // chassis and bumpers
+				];
+				for (const [a, b, c, d] of boxes) if (x1 > a && x0 < c && y1 > b && y0 < d) return true;
+			}
+			return false;
+		}
+
+		function step(dt: number) {
+			t += dt;
+			if (state === "ready") {
+				y = 115 + 3 * Math.sin(t * 2 * Math.PI * 1.2);
+				dist += 40 * dt;
+				return;
+			}
+			if (state === "play") {
+				const speed = 72 + Math.min(22, score * 0.4);
+				dist += speed * dt;
+				vy = Math.min(260, vy + 560 * dt);
+				y = Math.max(-12, y + vy * dt);
+				while (nextX - dist < W + 40) spawn();
+				const cx = RIVET_X + SW / 2, cy = y + SH / 2;
+				for (const o of obstacles) if (!o.passed && o.x - dist < cx) {
+					o.passed = true; score += 1;
+					popups.push({ x: RIVET_X + 12, y: y - 8, s: "+1", c: C.white, t });
+				}
+				for (const g of goals) if (!g.done && g.x - dist < cx) {
+					g.done = true;
+					if (Math.abs(cy - g.y) <= (g.h >> 1) - 5) {
+						g.scored = t; score += 3; chime();
+						popups.push({ x: g.x - dist - 5, y: g.y - (g.h >> 1) - 12, s: "+3", c: C.yellow, t });
+						sparkles.push({ x: g.x, y: g.y, t });
+					}
+				}
+				obstacles = obstacles.filter((o) => o.x - dist > -60);
+				goals = goals.filter((g) => g.x - dist > -60);
+				if (hit(RIVET_X, y)) {
+					state = "over"; overT = t; thud();
+					if (score > best) { best = score; newBest = true; localStorage.setItem("rivetFlightBest", String(best)); }
+				}
+				return;
+			}
+			// over: Rivet drops to the ground
+			if (y + SH < GROUND) { vy = Math.min(260, vy + 560 * dt); y = Math.min(GROUND - SH, y + vy * dt); }
+		}
+
+		function draw() {
+			drawBackground(t, dist);
+			for (const g of goals) { const sx = g.x - dist; if (sx > -30 && sx < W + 30) drawGoalHalf(g, sx, false, t); }
+			for (const o of obstacles) {
+				const sx = Math.round(o.x - dist);
+				if (sx < -40 || sx > W + 40) continue;
+				(o.kind === 0 ? drawWrench : drawScrewdriver)(sx, o.top);
+				drawRobot(sx, o.bot, o.team, t);
+			}
+			if (rivet && rivetBlink) {
+				const blink = state === "over" || t % 2.9 < 0.12;
+				ctx.drawImage(blink ? rivetBlink : rivet, RIVET_X, Math.round(y));
+				drawArms(RIVET_X, y, state === "play" && t - flapT < 0.12);
+			}
+			for (const g of goals) { const sx = g.x - dist; if (sx > -30 && sx < W + 30) drawGoalHalf(g, sx, true, t); }
+			for (const s of sparkles) {
+				const dt = t - s.t;
+				if (dt > 0.7) continue;
+				for (let k = 0; k < 8; k++) {
+					const a = (k * Math.PI) / 4 + 0.4, r = 6 + dt * 50;
+					const x = Math.round(s.x - dist + Math.cos(a) * r), yy = Math.round(s.y + Math.sin(a) * r);
+					const c = k % 2 ? C.yellow : C.white, size = dt > 0.35 ? 1 : 2;
+					px(x, yy, c);
+					for (let j = 1; j <= size; j++) { px(x + j, yy, c); px(x - j, yy, c); px(x, yy + j, c); px(x, yy - j, c); }
+				}
+			}
+			for (const p of popups) {
+				const dt = t - p.t;
+				if (dt < 0.7) text(Math.round(p.x), Math.round(p.y - dt * 20), p.s, p.c);
+			}
+			popups = popups.filter((p) => t - p.t < 0.7);
+			sparkles = sparkles.filter((s) => t - s.t < 0.7);
+			for (const [x0, y0, sp, ph, size] of flakes) {
+				const fy = (y0 + t * sp) % H;
+				const fx = (((x0 - dist * 0.15 + 3 * Math.sin(t * 1.3 + ph)) % W) + W) % W;
+				rect(fx | 0, fy | 0, (fx | 0) + size, (fy | 0) + 1, C.snow);
+			}
+			if (state === "ready") {
+				centered(70, "RIVET'S HOLIDAY FLIGHT", C.yellow);
+				centered(170, "TAP TO FLAP", C.white);
+				if (best > 0) centered(184, `BEST ${best}`, C.white);
+			} else {
+				centered(10, String(score), C.white);
+			}
+			if (state === "over" && t - overT > 0.3) {
+				centered(78, "GAME OVER", C.yellow);
+				centered(96, `SCORE ${score}`, C.white);
+				centered(110, newBest ? "NEW BEST!" : `BEST ${best}`, newBest ? C.yellow : C.white);
+				if (t - overT > 0.6) centered(132, "TAP TO FLY AGAIN", C.white);
+			}
+		}
+
+		// ------------------------------------------------------------------------------ input and loop
+		canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); canvas.focus({ preventScroll: true }); flap(); });
+		canvas.addEventListener("keydown", (e) => {
+			if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") { e.preventDefault(); if (!e.repeat) flap(); }
+		});
+
+		let visible = true, last = performance.now(), acc = 0;
+		new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(canvas);
+		function loop(now: number) {
+			acc += Math.min(0.1, (now - last) / 1000);
+			last = now;
+			if (visible) {
+				while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; }
+				draw();
+			} else acc = 0;
+			requestAnimationFrame(loop);
+		}
+		requestAnimationFrame(loop);
+	}
+</script>
