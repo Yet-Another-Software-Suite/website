@@ -9,6 +9,8 @@ export interface Props {
 	description?: string;
 	image?: string;
 	url?: string;
+	/** Ask search engines not to index this page, as for a blog post that is still hidden. */
+	noindex?: boolean;
 }
 
 const {
@@ -16,6 +18,7 @@ const {
 	description = "Free, open-source FRC and FTC software: YAGSL, YAMS, YAMG, and YALL. Master programming robots in days, not years.",
 	image = "/og-image.png",
 	url = "https://yassrobotics.com",
+	noindex = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 ---
@@ -35,6 +38,7 @@ const year = new Date().getFullYear();
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta name="generator" content={Astro.generator} />
 	<meta name="description" content={description} />
+	{noindex && <meta name="robots" content="noindex" />}
 	<meta name="keywords" content="FRC, FTC, FIRST Robotics Competition, YASS, Yet Another Software Suite, YAGSL, YAMS, YAMG, YALL, swerve drive library, robot programming, WPILib, robotics software" />
 	<link rel="sitemap" href="/sitemap-index.xml" />
 

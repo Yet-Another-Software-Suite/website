@@ -20,8 +20,9 @@ const blog = defineCollection({
 			// Show the header image uncropped at its natural aspect ratio.
 			imageFull: z.boolean().default(false),
 			logoHeader: z.boolean().default(false),
-			// Keep the post off the site entirely, with no page and no card, until `sortDate` (its exact time) has
-			// passed. Without it, a post dated in the future is listed with its date: see src/data/blogDates.js.
+			// Keep the post unlisted until `sortDate` (its exact time) has passed: its page works by its link, but it has
+			// no card, isn't linked from other posts, isn't in the sitemap and isn't indexed. Without it, a post dated
+			// in the future is listed with its date: see src/data/blogDates.js.
 			hideUntilDate: z.boolean().default(false),
 			source: z.string().optional(),
 		})

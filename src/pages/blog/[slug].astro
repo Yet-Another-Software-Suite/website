@@ -6,9 +6,8 @@ import { blogImages } from "../../data/blogImages.js";
 import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
-	// A hidden post (`hideUntilDate`) gets no page until its date.
-	const posts = await getCollection("blog", (post) => isListed(post));
-	// Every other post gets a page, but only published ones are linked from other posts: a scheduled post
+	const posts = await getCollection("blog");
+	// Every post gets a page, a hidden one (`hideUntilDate`) too, so it can be shared by its link, but only published ones are linked from other posts: a scheduled post
 	// (dated in the future) isn't in "More from the blog" or Previous/Next until its date.
 	const published = posts.filter((p) => isPublished(p));
 	const chronological = [...published].sort((a, b) => a.data.sortDate.valueOf() - b.data.sortDate.valueOf());
@@ -44,6 +43,8 @@ function formatDate(p) {
 }
 
 const dateline = formatDate(post);
+// A hidden post's page isn't indexed until its date (and isn't in the sitemap: see astro.config.mjs).
+const noindex = !isListed(post);
 const img = post.data.image ? blogImages[post.data.image] : null;
 ---
 
@@ -51,6 +52,7 @@ const img = post.data.image ? blogImages[post.data.image] : null;
 	title={`${post.data.title} - YASS Blog`}
 	description={post.data.excerpt}
 	url={`https://yassrobotics.com/blog/${post.id}`}
+	noindex={noindex}
 >
 	<section class="py-16 sm:py-20 px-4 sm:px-6">
 		<div class="max-w-6xl mx-auto grid lg:grid-cols-3 gap-10">

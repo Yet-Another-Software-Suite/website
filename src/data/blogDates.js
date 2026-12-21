@@ -3,8 +3,9 @@
 // The site is static, so the daily build in .github/workflows/astro.yml is what features it on that
 // date.
 //
-// A post with `hideUntilDate: true` is hidden instead: it has no page and no card until its exact
-// `sortDate` has passed, and the build after that (the daily builds run at 00:05 and 08:05 UTC) adds it.
+// A post with `hideUntilDate: true` is unlisted instead: its page works by its link, but it has no card,
+// isn't in the sitemap and isn't indexed until its exact `sortDate` has passed. The build after that (the
+// daily builds run at 00:05 and 08:05 UTC) lists it.
 
 /** The start of today, UTC, the same calendar the dates on each post are shown in. */
 function startOfTodayUtc(now = new Date()) {
@@ -17,7 +18,7 @@ export function isPublished(post, now = new Date()) {
 	return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) <= startOfTodayUtc(now);
 }
 
-/** False while a post with `hideUntilDate` is waiting for its `sortDate`: it gets no page and no card. */
+/** False while a post with `hideUntilDate` is waiting for its `sortDate`: it gets no card and isn't indexed. */
 export function isListed(post, now = new Date()) {
 	return !post.data.hideUntilDate || post.data.sortDate.valueOf() <= now.valueOf();
 }
