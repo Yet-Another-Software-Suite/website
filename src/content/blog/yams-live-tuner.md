@@ -82,7 +82,26 @@ Something blocking the arm after a hit? Range verification stops at the obstruct
 
 ### No internet in the pits? Run it on the robot
 
-The tuner can also be installed on the SystemCore, so it's served by the robot itself. Press **Download for SystemCore (.ipk)** at the bottom of the tuner, and drag the file onto http://robot.local. Then open the **yams-tuner** tile from any computer on the robot's network.
+The tuner can also be installed on the SystemCore, so it's served by the robot itself. To install it:
+
+1. Click **Download for SystemCore (.ipk)** at the bottom of [tuning.yassrobotics.com](https://tuning.yassrobotics.com).
+2. Connect to your robot and open [http://robot.local](http://robot.local).
+3. Drag the `.ipk` onto the SystemCore web interface.
+4. Open the **yams-tuner** tile.
+
+This video from Limelight shows how to install a package on SystemCore:
+
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+  <iframe
+    src="https://player.vimeo.com/video/1095497571?dnt=1"
+    title="Installing a SystemCore package"
+    style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0.5rem;"
+    loading="lazy"
+    allow="fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
+</div>
 
 ## Safety first
 
