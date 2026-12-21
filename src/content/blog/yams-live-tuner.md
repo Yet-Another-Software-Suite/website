@@ -5,7 +5,7 @@ hideUntilDate: true
 topics: ["YAMS", "Tuning"]
 excerpt: "The YAMS Live Tuner is out at tuning.yassrobotics.com. Use it to set up a new elevator, arm or flywheel step by step, then to check every mechanism in the pits before and after each match. No robot or YAMS code yet? Its demo runs a robot right in your browser."
 image: "yams-live-tuner"
-imageAlt: "Pixel art of Rivet, the YASS frog mascot, in an FRC pit under a YAMS PIT sign, beside a robot on its cart with its elevator raised, a battery cart, and a laptop on the workbench showing the Live Tuner's graph"
+imageAlt: "Pixel art of Rivet, the YASS frog mascot, in his FRC pit under a RIVET'S PIT sign, beside a robot on its cart with its elevator raised, a battery cart, and a laptop on the workbench showing the Live Tuner's graph"
 imagePosition: "70% center"
 ---
 
