@@ -103,6 +103,12 @@ This video from Limelight shows how to install a package on SystemCore:
   ></iframe>
 </div>
 
+Once it's installed, the Live Tuner gets its own tile on the SystemCore's home page:
+
+![A mockup of the SystemCore home page with the YAMS Live Tuner installed: its yams-tuner tile, showing the YAMS logo, a tuning dial and Rivet, sits beside the VSCode, Block Programming, Elastic and Terminal tiles](../../assets/blog/yams-live-tuner/systemcore-tile.png)
+
+*A mockup of the yams-tuner tile, on the SystemCore home page from Limelight's video.*
+
 ## Safety first
 
 The tuner moves real motors. Before you use it on a robot:
