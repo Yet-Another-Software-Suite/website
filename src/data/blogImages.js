@@ -19,8 +19,10 @@ import learnFrcProgrammingFast from "../assets/blog/learn-frc-programming-fast/0
 import yagslGuidedSetupBeta from "../assets/blog/yagsl-guided-setup-beta/01-hero.png";
 import rivetHolidayFlight from "../assets/blog/rivet-holiday-flight/01-hero.png";
 import swerveTelemetryElastic from "../assets/blog/swerve-telemetry/01-hero.webp";
+import yamsLiveTuner from "../assets/blog/yams-live-tuner/01-hero.png";
 
 export const blogImages = {
+	"yams-live-tuner": yamsLiveTuner,
 	"swerve-telemetry-elastic": swerveTelemetryElastic,
 	"rivet-holiday-flight": rivetHolidayFlight,
 	"learn-frc-programming-fast": learnFrcProgrammingFast,

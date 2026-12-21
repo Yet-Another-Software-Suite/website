@@ -8,11 +8,12 @@
 import { getCollection } from "astro:content";
 import mascot from "../../assets/logo/mascot.png";
 import { BLOG_TOPICS } from "../../content.config";
-import { isPublished } from "../../data/blogDates.js";
+import { isListed, isPublished } from "../../data/blogDates.js";
 import { blogImages } from "../../data/blogImages.js";
 import Layout from "../../layouts/Layout.astro";
 
-const posts = (await getCollection("blog")).sort(
+// A hidden post (`hideUntilDate`) isn't here at all until its date.
+const posts = (await getCollection("blog", (post) => isListed(post))).sort(
 	(a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf(),
 );
 // The featured card is the newest published post. A scheduled post (dated in the future) is in the

@@ -3,10 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
-  # Every day just after midnight UTC, so a post dated today joins the blog's listings
-  # (see src/data/blogDates.js).
+  # Every day just after midnight UTC, so a post dated today joins the blog's listings, and again just
+  # after midnight Pacific time, for a hidden post dated then (see src/data/blogDates.js).
   schedule:
     - cron: "5 0 * * *"
+    - cron: "5 8 * * *"
   workflow_dispatch:
 
 permissions:
