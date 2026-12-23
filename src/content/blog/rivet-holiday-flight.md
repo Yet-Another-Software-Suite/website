@@ -2,7 +2,7 @@
 title: "Rivet's Holiday Flight: a holiday game on the Rivet page"
 sortDate: 2026-12-18T23:00:00Z
 topics: ["Community"]
-excerpt: "Rivet came back from Camber Robotics' holiday party feeling festive and made a game. Fly over tools and robots, through the goals, and play We Wish You a Merry Christmas one flap at a time. It's on the Rivet page until December 26."
+excerpt: "Rivet came back from Camber Robotics' holiday party feeling festive and made a game. Fly over tools and robots, through the goals, and play We Wish You a Merry Christmas one flap at a time. It's on the Rivet page until New Year's Day."
 image: "rivet-holiday-flight"
 imageAlt: "Pixel art of Rivet, the YASS frog mascot, in a Santa hat, flying over robots with YALL and YAMS bumpers and past a lit-up goal on a snowy night, with Santa's sleigh in the sky"
 imagePosition: "center"
@@ -42,4 +42,4 @@ Rivet also made a short video of himself flying through the song:
 
 Thank you to Camber for a great party, and for the holiday Rivet variants. The Santa hat Rivet in the game is their design.
 
-The game is on the Rivet page until December 26. Post your best score in our [Discord](https://discord.gg/yass), and happy holidays from all of us at YASS.
+The game is on the Rivet page until New Year's Day. Post your best score in our [Discord](https://discord.gg/yass), and happy holidays from all of us at YASS.

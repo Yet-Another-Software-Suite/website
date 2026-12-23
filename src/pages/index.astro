@@ -230,7 +230,7 @@ const holidayFlight = showHolidayFlight();
 				<p class="text-dim mb-2">
 					Fly Rivet over the tools and robots, and through the goals. Every flap plays the next note of We Wish You a Merry Christmas.
 				</p>
-				<p class="font-mono text-sm font-bold text-[#D7263D] mb-6">Here until December 26</p>
+				<p class="font-mono text-sm font-bold text-[#D7263D] mb-6">Here until New Year's Day</p>
 				<div class="flex flex-wrap justify-center gap-3">
 					<a
 						href="/rivet/?play#holiday-flight"
@@ -252,7 +252,7 @@ const holidayFlight = showHolidayFlight();
 </Layout>
 
 <script>
-	// Rivet's Holiday Flight popup: once per visitor, until December 26 in their own time (src/data/holidayFlight.js).
+	// Rivet's Holiday Flight popup: once per visitor, until New Year's Day in their own time (src/data/holidayFlight.js).
 	const dialog = document.getElementById("holiday-flight-dialog") as HTMLDialogElement | null;
 	const storageKey = "holiday-flight-2026-dismissed";
 
@@ -262,7 +262,7 @@ const holidayFlight = showHolidayFlight();
 	} catch {}
 
 	if (dialog) {
-		const [y, m, d] = JSON.parse(dialog.dataset.ends ?? "[2026,11,26]");
+		const [y, m, d] = JSON.parse(dialog.dataset.ends ?? "[2027,0,1]");
 		if (new Date() >= new Date(y, m, d)) dialog.remove();
 		else if (!dismissed) dialog.showModal();
 	}
