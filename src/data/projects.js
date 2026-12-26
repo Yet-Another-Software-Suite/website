@@ -51,7 +51,7 @@ export const projects = [
 		fullName: "Yet Another Pathing Library",
 		description:
 			"Drives your swerve robot to a place on the field. It plans a path around walls, follows it, and lines up at the end, with YAMS, YAGSL, CTRE or your own swerve code. Draw paths in your browser with YAPL Studio.",
-		docs: "https://yapl.yassrobotics.com",
+		docs: "https://github.com/Yet-Another-Software-Suite/YAPL/blob/main/docs/home/README.md",
 		api: [{ label: "Java API", url: "https://yet-another-software-suite.github.io/YAPL/javadoc/" }],
 		github: "https://github.com/Yet-Another-Software-Suite/YAPL",
 		extra: { label: "YAPL Studio", url: "https://yet-another-software-suite.github.io/YAPL/studio/" },
