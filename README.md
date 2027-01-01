@@ -18,7 +18,7 @@ Our libraries, our teams and our blog, in one place.</p>
 
 ---
 
-This is the source of [yassrobotics.com](https://yassrobotics.com): the home of YAGSL, YAMS, YALL, YAMG and YAPS, the teams behind them, and the YASS blog. It's a static [Astro](https://astro.build) site, styled with Tailwind CSS. Every push to `main` builds it and deploys it with GitHub Pages.
+This is the source of [yassrobotics.com](https://yassrobotics.com): the home of YAGSL, YAMS, YALL and YAMG, the teams behind them, and the YASS blog. It's a static [Astro](https://astro.build) site, styled with Tailwind CSS. Every push to `main` builds it and deploys it with GitHub Pages.
 
 <p align="center">
   <img src=".github/assets/website-home.png" width="900" alt="The yassrobotics.com home page: Yet Another Software Suite in green pixel letters, the buttons to browse GitHub, see the libraries and join the Discord, the 4 libraries, 500+ teams and 100% open source stats, and Rivet the frog mascot.">

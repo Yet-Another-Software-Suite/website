@@ -55,18 +55,4 @@ export const projects = [
 		ledColor: "var(--color-yamg)",
 		logo: yamgLogo,
 	},
-	{
-		key: "yaps",
-		name: "YAPS",
-		fullName: "Yet Another Physics Simulator",
-		description:
-			"A physics simulator for FRC robots in Java. Robots, walls and game pieces push each other on a simulated field, wheels slip and the battery sags, so you can drive your robot before it's built. YAPS is a pre-release, so its API can still change.",
-		docs: "https://github.com/Yet-Another-Software-Suite/YAPS/blob/main/docs/documentation/README.md",
-		github: "https://github.com/Yet-Another-Software-Suite/YAPS",
-		vendordep: {
-			version: "0.12.0",
-			url: "https://yet-another-software-suite.github.io/YAPS/vendordeps/YAPS.json",
-		},
-		ledColor: "var(--color-yaps)",
-	},
 ];

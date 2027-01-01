@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout
 	title="Projects - Yet Another Software Suite"
-	description="YAGSL, YAMS, YAMG, YALL, and YAPS: free, open-source libraries for FRC and FTC robot programming."
+	description="YAGSL, YAMS, YAMG, and YALL: free, open-source libraries for FRC and FTC robot programming."
 	url="https://yassrobotics.com/projects"
 >
 	<section class="py-16 sm:py-20 px-4 sm:px-6">
@@ -40,12 +40,6 @@ import Layout from "../layouts/Layout.astro";
 					<p class="text-sm sm:text-base text-dim leading-relaxed mb-6">
 						{project.description}
 					</p>
-					{project.vendordep && (
-						<p class="text-sm text-dim leading-relaxed mb-6">
-							Vendordep for version {project.vendordep.version}:{" "}
-							<a href={project.vendordep.url} target="_blank" rel="noopener noreferrer" class="font-mono text-ink break-all underline underline-offset-4 decoration-faint hover:decoration-ink">{project.vendordep.url}</a>
-						</p>
-					)}
 					<div class="flex flex-wrap gap-3">
 						{project.extra?.primary && (
 							<a
