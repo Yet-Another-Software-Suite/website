@@ -18,7 +18,7 @@ Our libraries, our teams and our blog, in one place.</p>
 
 ---
 
-This is the source of [yassrobotics.com](https://yassrobotics.com): the home of YAGSL, YAMS, YALL and YAMG, the teams behind them, and the YASS blog. It's a static [Astro](https://astro.build) site, styled with Tailwind CSS. Every push to `main` builds it and deploys it with GitHub Pages.
+This is the source of [yassrobotics.com](https://yassrobotics.com): the home of YAGSL, YAMS, YALL, YAPL and YAMG, the teams behind them, and the YASS blog. It's a static [Astro](https://astro.build) site, styled with Tailwind CSS. Every push to `main` builds it and deploys it with GitHub Pages.
 
 <p align="center">
   <img src=".github/assets/website-home.png" width="900" alt="The yassrobotics.com home page: Yet Another Software Suite in green pixel letters, the buttons to browse GitHub, see the libraries and join the Discord, the 4 libraries, 500+ teams and 100% open source stats, and Rivet the frog mascot.">
@@ -71,7 +71,7 @@ The post starts here.
 | --- | --- | --- |
 | `title` | Yes | The post's title, on the post and in the blog list. |
 | `sortDate` | Yes | Orders the posts, newest first, and is the date shown. Give a time, such as `2026-12-03T23:00:00Z`: a bare date is read as midnight UTC and shows as the day before in American time zones. |
-| `topics` | Yes | One or more of `YAMS`, `YAGSL`, `YALL`, `YAMG`, `Tuning`, `Guides` and `Community`, such as `["YAMS", "YAGSL"]`. They label the post's card and decide which topic filters on the blog page show it. The list is `BLOG_TOPICS` in [`src/content.config.ts`](src/content.config.ts): add a topic there, and it gets a filter once a post uses it. |
+| `topics` | Yes | One or more of `YAMS`, `YAGSL`, `YALL`, `YAPL`, `YAMG`, `Tuning`, `Guides` and `Community`, such as `["YAMS", "YAGSL"]`. They label the post's card and decide which topic filters on the blog page show it. The list is `BLOG_TOPICS` in [`src/content.config.ts`](src/content.config.ts): add a topic there, and it gets a filter once a post uses it. |
 | `excerpt` | Yes | The summary in the blog list, and the description in link previews. |
 | `image` | One of these two | The header image's name in [`src/data/blogImages.js`](src/data/blogImages.js) (see [Header image](#header-image)). |
 | `logoHeader` | One of these two | `true` shows the YASS logo header instead of an image. |
